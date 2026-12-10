@@ -1,0 +1,14 @@
+[package]
+name = "vigil-ipc"
+description = "Send/receive/reply messaging: QNX native message passing on QNX, Unix sockets with the same semantics on Linux."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+serde.workspace = true
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+
+[build-dependencies]
+cc = "1"

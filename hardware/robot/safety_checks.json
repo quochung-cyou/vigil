@@ -1,0 +1,679 @@
+{
+  "controller": "TI TMS570LC4357 (vigil-safety logic, no_std); robot class: personal care robot, ISO 13482:2014 (iso.org/standard/53820)",
+  "tickHz": 1000.0,
+  "limits": [
+    {
+      "label": "Room speed limit",
+      "value": 0.6000000238418579,
+      "unit": "m/s",
+      "tag": "Design",
+      "source": "PLAN §5.4"
+    },
+    {
+      "label": "Corridor speed limit",
+      "value": 1.0,
+      "unit": "m/s",
+      "tag": "Design",
+      "source": "PLAN §5.4"
+    },
+    {
+      "label": "Braking",
+      "value": 1.0,
+      "unit": "m/s²",
+      "tag": "Design",
+      "source": "PLAN §5.4"
+    },
+    {
+      "label": "Heartbeat timeout",
+      "value": 150.0,
+      "unit": "ms",
+      "tag": "Design",
+      "source": "3 missed 20 Hz requests"
+    },
+    {
+      "label": "Bumper debounce",
+      "value": 5.0,
+      "unit": "ms",
+      "tag": "Design",
+      "source": "switch bounce"
+    },
+    {
+      "label": "Cliff trip: range increase",
+      "value": 36.769554138183594,
+      "unit": "mm",
+      "tag": "Computed",
+      "source": "vigil_hw RobotDesign::cliff_trip_range: 26 mm drop (cliff_drop, the 5° step down) / cos 45° (the beam's tilt)"
+    },
+    {
+      "label": "E-stop relay delay",
+      "value": 1.5,
+      "unit": "s",
+      "tag": "Datasheet",
+      "source": "Omron G9SE-221-T05 off-delay step 1.5 s (±10 %)"
+    },
+    {
+      "label": "Overspeed: factor over the limit",
+      "value": 1.100000023841858,
+      "unit": "×",
+      "tag": "Design",
+      "source": "for 50 ms"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Bumper contact at the contact-safe speed",
+      "description": "Driving at 0.14 m/s into a wall; the controller must brake at its limit and remove torque at standstill.",
+      "trigger": "bumper contact",
+      "results": [
+        {
+          "label": "Speed at contact",
+          "value": 0.14000000059604645,
+          "unit": "m/s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Contact to braking",
+          "value": 4.99725341796875,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Peak deceleration",
+          "value": 1.0000020265579224,
+          "unit": "m/s²",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Bumper band compression needed",
+          "value": 12.415200233459473,
+          "unit": "mm",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Kinetic energy at contact",
+          "value": 0.21560000183582306,
+          "unit": "J",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Highest contact speed the band absorbs",
+          "value": 0.15535674761223964,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "v·t_d + v²/2a = travel − pretravel: 15 mm band travel, 2 mm before the switch closes [D], debounce 5 ms + 1 tick, 1.0 m/s²"
+        },
+        {
+          "label": "Contact-safe speed cap for speed and separation monitoring",
+          "value": 0.13982107285101567,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "0.90 × the absorbable speed (margin [D]); vigil_hw::RobotDesign::contact_safe_speed_m_s()"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "braking starts within 10 ms of the first switch closure (5 ms debounce)",
+          "pass": true
+        },
+        {
+          "rule": "deceleration within the braking limit",
+          "pass": true
+        },
+        {
+          "rule": "the band absorbs the whole stop",
+          "pass": true
+        },
+        {
+          "rule": "torque removed once stopped, latched until reset",
+          "pass": true
+        },
+        {
+          "rule": "resets only after the bumper is released and 2 s clear",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Bumper contact at room speed (speed monitoring failed)",
+      "description": "Driving at 0.60 m/s into a wall; the controller must brake at its limit and remove torque at standstill.",
+      "trigger": "bumper contact",
+      "results": [
+        {
+          "label": "Speed at contact",
+          "value": 0.5802008509635925,
+          "unit": "m/s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Contact to braking",
+          "value": 4.999637603759766,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Peak deceleration",
+          "value": 1.0000020265579224,
+          "unit": "m/s²",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Bumper band compression needed",
+          "value": 184.44851684570312,
+          "unit": "mm",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Kinetic energy at contact",
+          "value": 3.702963302047646,
+          "unit": "J",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Highest contact speed the band absorbs",
+          "value": 0.15535674761223964,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "v·t_d + v²/2a = travel − pretravel: 15 mm band travel, 2 mm before the switch closes [D], debounce 5 ms + 1 tick, 1.0 m/s²"
+        },
+        {
+          "label": "Contact-safe speed cap for speed and separation monitoring",
+          "value": 0.13982107285101567,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "0.90 × the absorbable speed (margin [D]); vigil_hw::RobotDesign::contact_safe_speed_m_s()"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "braking starts within 10 ms of the first switch closure (5 ms debounce)",
+          "pass": true
+        },
+        {
+          "rule": "deceleration within the braking limit",
+          "pass": true
+        },
+        {
+          "rule": "torque removed once stopped, latched until reset",
+          "pass": true
+        },
+        {
+          "rule": "resets only after the bumper is released and 2 s clear",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Stair edge at room speed",
+      "description": "A 150 mm drop across the path, approached at 0.6 m/s; 20 runs with different sensor noise.",
+      "trigger": "cliff (floor drop or no floor return)",
+      "results": [
+        {
+          "label": "Runs that stopped",
+          "value": 20.0,
+          "unit": "of 20",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Smallest margin, front caster to edge, at standstill",
+          "value": 64.49532318115234,
+          "unit": "mm",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "stops in every run",
+          "pass": true
+        },
+        {
+          "rule": "no wheel or caster crosses the edge",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Flat floor, one hour at room speed",
+      "description": "Sensor noise alone must not trip the cliff stop (oak floor, NIR reflectance from the optics material table).",
+      "trigger": "none expected",
+      "results": [
+        {
+          "label": "False cliff stops",
+          "value": 0.0,
+          "unit": "per hour",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Floor reflectance",
+          "value": 0.3499999940395355,
+          "unit": "",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Trip range increase",
+          "value": 36.76955262170046,
+          "unit": "mm",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "no false cliff stop in an hour",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Dark floor (NIR reflectance 0.10)",
+      "description": "Too little light returns: the cliff sensors report invalid, which the controller treats as a drop.",
+      "trigger": "cliff (floor drop or no floor return)",
+      "results": [
+        {
+          "label": "Distance moved before stopping",
+          "value": 0.0,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Darkest floor the cliff sensors range on",
+          "value": 0.16051502525806427,
+          "unit": "reflectance",
+          "tag": "Computed",
+          "source": "DS13812 Table 16 (450 mm at 17 %) scaled by inverse square, 45° incidence: site floors must be measured [M]"
+        },
+        {
+          "label": "Ranging limit on this floor",
+          "value": 0.2902221381664276,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "fails safe: the robot does not drive on",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Main computer stops (crash) at room speed",
+      "description": "No more motion requests after the last one: the heartbeat watchdog must stop the robot.",
+      "trigger": "main computer heartbeat lost",
+      "results": [
+        {
+          "label": "Last request to braking",
+          "value": 100.99267578125,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Distance from the last request to standstill",
+          "value": 0.23974204063415527,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "braking starts within the heartbeat timeout + 10 ms",
+          "pass": true
+        },
+        {
+          "rule": "stopped and torque removed",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "E-stop at corridor speed",
+      "description": "The button is pressed at 1.0 m/s; the delay relay opens motor power after the controlled stop.",
+      "trigger": "e-stop pressed",
+      "results": [
+        {
+          "label": "Press to standstill",
+          "value": 0.9999277591705322,
+          "unit": "s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Press to motor power open",
+          "value": 1.5498878955841064,
+          "unit": "s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Stopping distance",
+          "value": 0.49954795837402344,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "controlled stop finishes before the relay opens",
+          "pass": true
+        },
+        {
+          "rule": "motor power opens",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "E-stop with one contact welded closed",
+      "description": "One of the two normally-closed contacts stays closed when pressed: the robot must still stop and report the wiring fault.",
+      "trigger": "e-stop pressed",
+      "results": [
+        {
+          "label": "Press to wiring fault reported",
+          "value": 99.99275207519531,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "stops on the healthy contact",
+          "pass": true
+        },
+        {
+          "rule": "discrepancy reported within 100 ms",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Motor driver runs away at 0.8 m/s in a room",
+      "description": "A failed driver ignores its command: the encoders show overspeed, the braking ramp is not followed, torque is removed and the spring-applied holding brakes stop the base.",
+      "trigger": "measured speed above the limit",
+      "results": [
+        {
+          "label": "Fault to overspeed detected",
+          "value": 51.99623107910156,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Fault to torque removed",
+          "value": 151.98898315429688,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Torque off to standstill (holding brakes, ROBA-stop-M size 2)",
+          "value": 0.10110950469970703,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Total distance from the fault",
+          "value": 0.25901973247528076,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "overspeed detected within 60 ms",
+          "pass": true
+        },
+        {
+          "rule": "torque removed within 0.2 s of the fault",
+          "pass": true
+        },
+        {
+          "rule": "ramp-monitor fault reported",
+          "pass": true
+        },
+        {
+          "rule": "the brakes stop it within 0.2 m of torque off [D]",
+          "pass": true
+        },
+        {
+          "rule": "stopped",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "One drive wheel runs away at 0.8 m/s, the other stopped",
+      "description": "While the robot cruises at 0.6 m/s, the left wheel's driver fails and holds 0.8 m/s and the right one holds 0, whatever they are told. The mean wheel speed, the linear overspeed check's input, stays under its limit, so the yaw-rate check (the wheels' difference / 2r against 1.1 × the yaw-rate limit) must catch it; then the per-wheel ramp monitor removes torque. The body's yaw without drive torque falls at the drive's yaw-acceleration limit (a model limit: the holding brakes are not applied to yaw here).",
+      "trigger": "measured speed above the limit",
+      "results": [
+        {
+          "label": "Mean wheel speed in the fault (the linear check's input)",
+          "value": 0.4000000059604645,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "(left + right) / 2"
+        },
+        {
+          "label": "Linear overspeed threshold",
+          "value": 0.6600000262260437,
+          "unit": "m/s",
+          "tag": "Computed",
+          "source": "overspeed_factor × room limit"
+        },
+        {
+          "label": "Yaw rate in the fault",
+          "value": 2.222222089767456,
+          "unit": "rad/s",
+          "tag": "Computed",
+          "source": "(right − left) / (2 × wheel_offset)"
+        },
+        {
+          "label": "Yaw-rate overspeed threshold",
+          "value": 1.6500000953674316,
+          "unit": "rad/s",
+          "tag": "Computed",
+          "source": "overspeed_factor × omega_max"
+        },
+        {
+          "label": "Fault to overspeed detected",
+          "value": 51.99623107910156,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Fault to torque removed",
+          "value": 151.98898315429688,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Rotation from the fault to standstill",
+          "value": 1.3221083879470825,
+          "unit": "rad",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Distance from the fault to standstill",
+          "value": 0.09509705007076263,
+          "unit": "m",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "the linear check alone does not catch it (mean under its threshold)",
+          "pass": true
+        },
+        {
+          "rule": "overspeed detected within 60 ms",
+          "pass": true
+        },
+        {
+          "rule": "torque removed within 0.2 s of the fault",
+          "pass": true
+        },
+        {
+          "rule": "ramp-monitor fault reported",
+          "pass": true
+        },
+        {
+          "rule": "an Overspeed stop, latched until an operator reset",
+          "pass": true
+        },
+        {
+          "rule": "stopped",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Neck clutch slips while driving",
+      "description": "Someone grabs the head: the clutch releases and its switch stops the robot.",
+      "trigger": "neck clutch slipped",
+      "results": [
+        {
+          "label": "Speed 1.5 s later",
+          "value": 0.0,
+          "unit": "m/s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "stopped, torque removed",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Turning on the spot at the yaw limit, stop",
+      "description": "The robot turns on the spot at 1.5 rad/s (each wheel at 0.27 m/s, the mean wheel speed zero) when the neck clutch slips. The yaw command must ramp down at the yaw-acceleration limit (2.5 rad/s²), and torque must come off only once both wheels, measured and commanded, are below the standstill speed: the stop's ramp is monitored wheel by wheel. The body's yaw without drive torque falls at the same limit (a model limit: the holding brakes are not applied to yaw here).",
+      "trigger": "neck clutch slipped",
+      "results": [
+        {
+          "label": "Yaw rate when the stop comes",
+          "value": 1.5,
+          "unit": "rad/s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Clutch switch to braking",
+          "value": 0.9999275207519531,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Braking to torque removed",
+          "value": 577.9581298828125,
+          "unit": "ms",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Yaw ramp to standstill at the yaw-acceleration limit",
+          "value": 577.7778029441833,
+          "unit": "ms",
+          "tag": "Computed",
+          "source": "(ω·r − standstill_m_s) / (alpha·r)"
+        },
+        {
+          "label": "Wheel speed when torque came off",
+          "value": 0.009898110292851925,
+          "unit": "m/s",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Peak yaw deceleration with torque",
+          "value": 2.5000572204589844,
+          "unit": "rad/s²",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "braking starts within 2 ticks of the clutch switch",
+          "pass": true
+        },
+        {
+          "rule": "the turn ramps down within the yaw-acceleration limit",
+          "pass": true
+        },
+        {
+          "rule": "torque removed only once both wheels are below the standstill speed",
+          "pass": true
+        },
+        {
+          "rule": "torque removed at the end of the yaw ramp (+ 3 ticks)",
+          "pass": true
+        },
+        {
+          "rule": "stopped, torque removed",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Charging at the dock from 20 %",
+      "description": "CC-CV at 4.2 A per string (Molicel P42A standard charge) while on night watch.",
+      "trigger": "none",
+      "results": [
+        {
+          "label": "20 % to 80 %",
+          "value": 0.6002777814865112,
+          "unit": "h",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "20 % to charge complete",
+          "value": 1.2997221946716309,
+          "unit": "h",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        },
+        {
+          "label": "Charge current at 50 %",
+          "value": 8.4,
+          "unit": "A",
+          "tag": "MeasuredSim",
+          "source": "vigil_safety_check: RobotBody + vigil-safety controller"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "charges to full within the standard charge time",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+BLOCK   D-07 provenance: qnx/manifest.json:code/crates/vigil-nodes/src/bin/care-node.rs: input sha256 does not match (D-07 is open, but this instance is new)
+BLOCK   D-07 provenance: qnx/manifest.json:code/crates/vigil-nodes/src/bin/ceiling-node.rs: input sha256 does not match (D-07 is open, but this instance is new)
+BLOCK   D-07 provenance: qnx/manifest.json:code/crates/vigil-nodes/src/bin/gateway.rs: input sha256 does not match (D-07 is open, but this instance is new)
+BLOCK   D-07 provenance: qnx/manifest.json:code/crates/vigil-nodes/src/bin/robot-node.rs: input sha256 does not match (D-07 is open, but this instance is new)
+BLOCK   D-21 devices-sync: web/public/devices/manifest.json: tools/devices/sync_web.py --check failed: check: FAIL (D-21 is open, but this instance is new)
+BLOCK   D-21 devices-sync: web/public/devices/supervisor_rcu.json: tools/devices/sync_web.py --check failed: check: FAIL (D-21 is open, but this instance is new)
+BLOCK   D-21 provenance: devices/manifest.json:code/crates/vigil-supervisor/plans/rcu.json: input sha256 does not match (D-21 is open, but this instance is new)

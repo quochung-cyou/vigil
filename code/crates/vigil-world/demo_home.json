@@ -1,0 +1,145 @@
+{
+  "about": "The demo home's commissioned care values: the site's dispatch policy (signed off by the home's admin) and each resident's alarm thresholds (signed off by a nurse), the values of their commissioning items (vigil_contract::HomeCommissioning). Every simulated room node is provisioned from this file through the product's mapping (vigil_nodes::msg::CarePlanMsg::commissioned: vigil-world, vigil-wing, vigil-hil resim, vigil-day), and vigil_cloud's Demo tenant is commissioned with it through the commissioning API (vigil_cloud::demo::seed). The values reproduce what the simulation did before the commissioned policy was applied (audit ledger N-24); `sources` says where each comes from.",
+  "dispatchPolicy": {
+    "callStaffFor": ["LongBathroomStay"],
+    "assignment": "NearestFree",
+    "escalateAfterS": 120.0
+  },
+  "residents": [
+    {
+      "residentId": "resident-1",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 1 [D]"
+      }
+    },
+    {
+      "residentId": "resident-2",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 2 [D]"
+      }
+    },
+    {
+      "residentId": "resident-3",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 3 [D]"
+      }
+    },
+    {
+      "residentId": "resident-4",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 4 [D]"
+      }
+    },
+    {
+      "residentId": "resident-5",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 5 [D]"
+      }
+    },
+    {
+      "residentId": "resident-6",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": true,
+        "bedExitCallAtNight": true,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 6 (wander risk) [D]"
+      }
+    },
+    {
+      "residentId": "resident-7",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 7 [D]"
+      }
+    },
+    {
+      "residentId": "resident-8",
+      "alarmThresholds": {
+        "nightStart": "21:00",
+        "nightEnd": "07:00",
+        "debounceS": null,
+        "aidReachM": null,
+        "longBathroomMin": 10.0,
+        "wanderRisk": false,
+        "bedExitCallAtNight": false,
+        "apartmentDoorAlert": true,
+        "exitDwellS": null,
+        "carePlanRef": "Simulated care plan, resident 8 [D]"
+      }
+    }
+  ],
+  "sources": {
+    "dispatchPolicy.callStaffFor": "[D] LongBathroomStay only: what the simulated night staff answered besides every Alarm before the home's policy was applied (vigil-wing staff.rs needs_staff, removed with N-24), so the demo nights keep their calls. Every Alarm calls whatever the list says, so falls, walking without the walking aid (an Alarm in the care rules) and a wander-risk resident leaving at night always call. AidOutOfReach, SittingOnBedEdge, BedExit, AtApartmentDoor and an Alert-severity LeftApartment stay out: the demo home has not chosen to call staff for them for everyone (resident 6's night-time bed exit calls through bedExitCallAtNight).",
+    "dispatchPolicy.assignment": "[D] NearestFree: the simulated staff's rule before this file (vigil-wing staff.rs: a call goes to the nearest free worker, or waits in a queue).",
+    "dispatchPolicy.escalateAfterS": "[D] 120 s: the room node's escalation time before the policy was applied (the then vigil_care EpisodeConfig::default, escalate_after_s 120; the product's defaults keep it, vigil_care::defaults DEFAULT_ESCALATE_AFTER_S).",
+    "alarmThresholds.nightStart": "[D] 21:00 for every resident: the product's default night window (the then vigil_care CareConfig::default, 21:00 to 07:00; the product's defaults keep it, vigil_care::defaults), which every simulated room node ran with before this file.",
+    "alarmThresholds.nightEnd": "[D] 07:00 for every resident: see nightStart.",
+    "alarmThresholds.debounceS": "null for every resident: the product default, 0.5 s (vigil_care DEFAULT_DEBOUNCE_S [D]).",
+    "alarmThresholds.aidReachM": "null for every resident: the product default, 1.0 m (vigil_care DEFAULT_AID_REACH_M, the 1 m rule [T]).",
+    "alarmThresholds.longBathroomMin": "[D] 10 min for every resident: the wing's care plans' night-time bathroom check before this file (vigil-wing plan.rs LONG_BATHROOM_S, 600 s). The day simulation (vigil-day) used the product's 20-min default until then; one care plan per resident now serves both.",
+    "alarmThresholds.wanderRisk": "[D] true for resident-6 only: the wing's one resident with a wander risk before this file (vigil-wing plan.rs WANDER_RISK_RESIDENT 6). Leaving the apartment at night is then an Alarm.",
+    "alarmThresholds.bedExitCallAtNight": "true for resident-6 only, the wander-risk resident; false for the other seven. Which residents is [D]: the simulated night staff went to resident 6's bed exit before this file (needs_staff), and to nobody else's. That it is decided per resident, from their falls assessment and care plan, follows care practice: NICE NG249 1.3.20 (residential care settings): 'Ensure that interventions to reduce the risk of falls are tailored to the individual so they promptly address any fall risk factors' (https://www.nice.org.uk/guidance/ng249/chapter/Recommendations); NICE NG249 evidence review G, committee discussion: 'Bed alarms are sometimes used for certain patients such as those unable to stand' (https://www.nice.org.uk/guidance/ng249/evidence/g-interventions-for-prevention-of-falls-in-hospital-settings-pdf-15308399925). More in docs/CLOUD.md, Dispatch policy.",
+    "alarmThresholds.apartmentDoorAlert": "[D] true for every resident: every simulated room node was provisioned with its site map's exit zone (the door rule) before this file.",
+    "alarmThresholds.exitDwellS": "null for every resident: the product default, 10 s (vigil_care DEFAULT_EXIT_DWELL_S [D]).",
+    "alarmThresholds.carePlanRef": "[D] the demo home has no written care plans: each names the simulated resident's."
+  }
+}

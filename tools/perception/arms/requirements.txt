@@ -1,0 +1,9 @@
+# The arms venv (Python 3.12; MediaPipe has no wheel for the perception venv's 3.14):
+#   uv venv ~/tools/venvs/vigil-arms --python 3.12
+#   uv pip install --python ~/tools/venvs/vigil-arms/bin/python --index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchvision==0.26.0
+#   uv pip install --python ~/tools/venvs/vigil-arms/bin/python -r tools/perception/arms/requirements.txt
+# CPU-only builds: the arms never use the GPU.
+onnxruntime==1.31.1
+mediapipe==1.2.3
+numpy==2.5.4
+opencv-contrib-python==5.0.0.93

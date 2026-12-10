@@ -1,0 +1,619 @@
+{
+  "spec": {
+    "model": "VigilNet2 INT8 (static PTQ, QDQ, per-channel weights; Percentile, activations UINT8 asymmetric, first and output convs FP32)",
+    "inputSize": [
+      320,
+      192
+    ],
+    "rateHz": 5.0,
+    "int8": true,
+    "params": 808767,
+    "macs": 660357120,
+    "classes": [
+      "floor",
+      "bed",
+      "furniture",
+      "person",
+      "walker",
+      "robot",
+      "wall",
+      "chair"
+    ],
+    "keypoints": [
+      "head",
+      "neck",
+      "left_shoulder",
+      "right_shoulder",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist",
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "runtime": "tract-onnx 0.23 (pure Rust, CPU, single thread)",
+    "modelSha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc"
+  },
+  "postureClasses": [
+    "LyingInBed",
+    "SittingInBed",
+    "SittingOnBedEdge",
+    "Standing",
+    "Walking",
+    "SittingInChair",
+    "LyingOnFloor",
+    "SittingOnFloor"
+  ],
+  "datasetFrames": [
+    0,
+    0,
+    2000
+  ],
+  "testSplit": "Held-out furniture arrangement v2 (armchair against the east wall between the doors, lamp by the south wall, plant beside the wardrobe; fixed before v2 was trained) and its own random seeds for people, robot, walker, camera mount, LED and moonlight.",
+  "variants": [
+    {
+      "variant": "fp32",
+      "segmentationIou": [
+        {
+          "class": "floor",
+          "value": 0.8070378
+        },
+        {
+          "class": "bed",
+          "value": 0.79922706
+        },
+        {
+          "class": "furniture",
+          "value": 0.809658
+        },
+        {
+          "class": "person",
+          "value": 0.7765405
+        },
+        {
+          "class": "walker",
+          "value": 0.3132249
+        },
+        {
+          "class": "robot",
+          "value": 0.6966117
+        },
+        {
+          "class": "wall",
+          "value": 0.93215764
+        },
+        {
+          "class": "chair",
+          "value": 0.6218347
+        }
+      ],
+      "meanIou": 0.71953654,
+      "pck005": 0.7815624,
+      "pck010": 0.89173615,
+      "postureAccuracy": 0.9073276,
+      "postureConfusion": [
+        [
+          213,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          191,
+          0,
+          1,
+          8,
+          0,
+          0,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          212,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          381,
+          53,
+          0,
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          31,
+          459,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          226,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          217,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          5,
+          206,
+          26
+        ]
+      ],
+      "latencyMsP50": 31.219349,
+      "latencyMsP95": 44.40379,
+      "depth": {
+        "absRel": 0.08847951,
+        "rmseM": 0.39164186,
+        "delta1": 0.95062864,
+        "cells": 28800000,
+        "personAbsRel": 0.1171214,
+        "personRmseM": 0.4163116,
+        "personDelta1": 0.88539255,
+        "personCells": 656275,
+        "perClass": [
+          {
+            "class": "floor",
+            "cells": 7262230,
+            "absRel": 0.025604615,
+            "rmseM": 0.15197472,
+            "delta1": 0.9963199
+          },
+          {
+            "class": "bed",
+            "cells": 1306064,
+            "absRel": 0.05761209,
+            "rmseM": 0.33747503,
+            "delta1": 0.9880481
+          },
+          {
+            "class": "furniture",
+            "cells": 2842251,
+            "absRel": 0.16342995,
+            "rmseM": 0.66400313,
+            "delta1": 0.94919693
+          },
+          {
+            "class": "person",
+            "cells": 656275,
+            "absRel": 0.1171214,
+            "rmseM": 0.4163116,
+            "delta1": 0.88539255
+          },
+          {
+            "class": "walker",
+            "cells": 148287,
+            "absRel": 0.15561296,
+            "rmseM": 0.5552682,
+            "delta1": 0.77807224
+          },
+          {
+            "class": "robot",
+            "cells": 316761,
+            "absRel": 0.09037607,
+            "rmseM": 0.36111426,
+            "delta1": 0.93725556
+          },
+          {
+            "class": "wall",
+            "cells": 14529968,
+            "absRel": 0.09025302,
+            "rmseM": 0.36961603,
+            "delta1": 0.9661452
+          },
+          {
+            "class": "chair",
+            "cells": 1738164,
+            "absRel": 0.22009952,
+            "rmseM": 0.61714834,
+            "delta1": 0.64603055
+          }
+        ]
+      }
+    },
+    {
+      "variant": "int8",
+      "segmentationIou": [
+        {
+          "class": "floor",
+          "value": 0.8082818
+        },
+        {
+          "class": "bed",
+          "value": 0.80026436
+        },
+        {
+          "class": "furniture",
+          "value": 0.80928606
+        },
+        {
+          "class": "person",
+          "value": 0.7759197
+        },
+        {
+          "class": "walker",
+          "value": 0.31428373
+        },
+        {
+          "class": "robot",
+          "value": 0.69710076
+        },
+        {
+          "class": "wall",
+          "value": 0.9320686
+        },
+        {
+          "class": "chair",
+          "value": 0.6284353
+        }
+      ],
+      "meanIou": 0.72070503,
+      "pck005": 0.7800394,
+      "pck010": 0.89030594,
+      "postureAccuracy": 0.90689653,
+      "postureConfusion": [
+        [
+          213,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          190,
+          0,
+          1,
+          10,
+          0,
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          0,
+          213,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          379,
+          55,
+          0,
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          460,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          226,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          217,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          5,
+          206,
+          26
+        ]
+      ],
+      "latencyMsP50": 43.99238,
+      "latencyMsP95": 63.978413,
+      "depth": {
+        "absRel": 0.08834534,
+        "rmseM": 0.3918547,
+        "delta1": 0.95104784,
+        "cells": 28800000,
+        "personAbsRel": 0.11722546,
+        "personRmseM": 0.41671455,
+        "personDelta1": 0.8851259,
+        "personCells": 656275,
+        "perClass": [
+          {
+            "class": "floor",
+            "cells": 7262230,
+            "absRel": 0.025785109,
+            "rmseM": 0.15259637,
+            "delta1": 0.9962739
+          },
+          {
+            "class": "bed",
+            "cells": 1306064,
+            "absRel": 0.057474803,
+            "rmseM": 0.3365947,
+            "delta1": 0.9883268
+          },
+          {
+            "class": "furniture",
+            "cells": 2842251,
+            "absRel": 0.16309945,
+            "rmseM": 0.6633252,
+            "delta1": 0.94848907
+          },
+          {
+            "class": "person",
+            "cells": 656275,
+            "absRel": 0.11722546,
+            "rmseM": 0.41671455,
+            "delta1": 0.8851259
+          },
+          {
+            "class": "walker",
+            "cells": 148287,
+            "absRel": 0.15625444,
+            "rmseM": 0.5563698,
+            "delta1": 0.77666956
+          },
+          {
+            "class": "robot",
+            "cells": 316761,
+            "absRel": 0.090211384,
+            "rmseM": 0.36104873,
+            "delta1": 0.93752706
+          },
+          {
+            "class": "wall",
+            "cells": 14529968,
+            "absRel": 0.090364836,
+            "rmseM": 0.37136886,
+            "delta1": 0.9662572
+          },
+          {
+            "class": "chair",
+            "cells": 1738164,
+            "absRel": 0.21676707,
+            "rmseM": 0.611295,
+            "delta1": 0.6533515
+          }
+        ]
+      }
+    }
+  ],
+  "falls": {
+    "episodes": 70,
+    "falls": 35,
+    "detected": 35,
+    "falseAlarms": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "medianTimeToDetectS": 0.40000153,
+    "activityHours": 0.6193343,
+    "falseAlarmsPerNight": 0.0
+  },
+  "cpu": "AMD EPYC 7R13 Processor",
+  "realDataset": [
+    {
+      "name": "UR Fall Detection Dataset, ceiling camera (fp32)",
+      "url": "http://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+      "protocol": "30 fall sequences, camera 1 (ceiling-mounted Kinect) RGB converted to grey, central 16:9 band resized to 320x180; per-frame labels of camera 0 by frame index (-1 not lying, 1 lying on the ground; 0 'falling' frames excluded). Frame level: any detected person with an on-the-floor posture (confidence >= 0.5). Sequence level: the full perceiver at 5 Hz (every 6th frame); detected if the floor state starts within 30 s of the first 'lying' frame. No training or tuning on this data.",
+      "metrics": [
+        {
+          "class": "frames scored",
+          "value": 2095.0
+        },
+        {
+          "class": "frame precision (on the floor)",
+          "value": 0.43807107
+        },
+        {
+          "class": "frame recall (on the floor)",
+          "value": 0.9557032
+        },
+        {
+          "class": "frame F1",
+          "value": 0.60076576
+        },
+        {
+          "class": "frame accuracy",
+          "value": 0.45250598
+        },
+        {
+          "class": "sequences",
+          "value": 30.0
+        },
+        {
+          "class": "sequences with the fall detected",
+          "value": 6.0
+        },
+        {
+          "class": "sequences with a fall alarm within 30 s (care engine)",
+          "value": 3.0
+        },
+        {
+          "class": "false alarms before the fall",
+          "value": 0.0
+        },
+        {
+          "class": "share of scored frames lying (base rate)",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'always on the floor': precision",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'always on the floor': recall",
+          "value": 1.0
+        },
+        {
+          "class": "baseline 'always on the floor': F1",
+          "value": 0.6024016
+        },
+        {
+          "class": "baseline 'anyone detected': precision",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'anyone detected': recall",
+          "value": 1.0
+        },
+        {
+          "class": "baseline 'anyone detected': F1",
+          "value": 0.6024016
+        }
+      ],
+      "notes": "Zero-shot transfer from simulated 850 nm active-IR fisheye images of rigged human meshes to real visible-light Kinect RGB (57 degree rectilinear lens) of real people: a large domain gap in modality, optics, viewpoint and appearance. ADL sequences have no ceiling camera, so false alarms are only counted before the fall within fall sequences. The dataset's two cameras are not strictly synchronized (its documentation) and camera 1 has no timestamps, so camera 1 frames take camera 0's labels by frame number; the offset near the fall onset is unknown. The trivial baselines ('always on the floor', 'anyone detected') are scored on the same frames."
+    },
+    {
+      "name": "UR Fall Detection Dataset, ceiling camera (int8)",
+      "url": "http://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+      "protocol": "30 fall sequences, camera 1 (ceiling-mounted Kinect) RGB converted to grey, central 16:9 band resized to 320x180; per-frame labels of camera 0 by frame index (-1 not lying, 1 lying on the ground; 0 'falling' frames excluded). Frame level: any detected person with an on-the-floor posture (confidence >= 0.5). Sequence level: the full perceiver at 5 Hz (every 6th frame); detected if the floor state starts within 30 s of the first 'lying' frame. No training or tuning on this data.",
+      "metrics": [
+        {
+          "class": "frames scored",
+          "value": 2095.0
+        },
+        {
+          "class": "frame precision (on the floor)",
+          "value": 0.43670565
+        },
+        {
+          "class": "frame recall (on the floor)",
+          "value": 0.95127356
+        },
+        {
+          "class": "frame F1",
+          "value": 0.5986063
+        },
+        {
+          "class": "frame accuracy",
+          "value": 0.45011935
+        },
+        {
+          "class": "sequences",
+          "value": 30.0
+        },
+        {
+          "class": "sequences with the fall detected",
+          "value": 7.0
+        },
+        {
+          "class": "sequences with a fall alarm within 30 s (care engine)",
+          "value": 3.0
+        },
+        {
+          "class": "false alarms before the fall",
+          "value": 0.0
+        },
+        {
+          "class": "share of scored frames lying (base rate)",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'always on the floor': precision",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'always on the floor': recall",
+          "value": 1.0
+        },
+        {
+          "class": "baseline 'always on the floor': F1",
+          "value": 0.6024016
+        },
+        {
+          "class": "baseline 'anyone detected': precision",
+          "value": 0.43102625
+        },
+        {
+          "class": "baseline 'anyone detected': recall",
+          "value": 1.0
+        },
+        {
+          "class": "baseline 'anyone detected': F1",
+          "value": 0.6024016
+        }
+      ],
+      "notes": "Zero-shot transfer from simulated 850 nm active-IR fisheye images of rigged human meshes to real visible-light Kinect RGB (57 degree rectilinear lens) of real people: a large domain gap in modality, optics, viewpoint and appearance. ADL sequences have no ceiling camera, so false alarms are only counted before the fall within fall sequences. The dataset's two cameras are not strictly synchronized (its documentation) and camera 1 has no timestamps, so camera 1 frames take camera 0's labels by frame number; the offset near the fall onset is unknown. The trivial baselines ('always on the floor', 'anyone detected') are scored on the same frames."
+    }
+  ]
+}

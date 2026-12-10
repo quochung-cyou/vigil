@@ -1,0 +1,906 @@
+{
+ "characters": {
+  "resident_female": {
+   "label": "Resident, female, 78",
+   "role": "resident",
+   "ageYears": 78,
+   "heightM": 1.58,
+   "files": {
+    "lod0": {
+     "file": "resident_female.glb",
+     "triangles": 24245,
+     "decimate": 0.545,
+     "bytes": 1469964,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 2481084,
+      "worstVertexM": 0.000791
+     }
+    },
+    "lod1": {
+     "file": "resident_female_lod1.glb",
+     "triangles": 8727,
+     "decimate": 0.136,
+     "bytes": 1345900,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1956440,
+      "worstVertexM": 0.000639
+     }
+    },
+    "lod2": {
+     "file": "resident_female_lod2.glb",
+     "triangles": 2366,
+     "decimate": 0.053,
+     "bytes": 297516,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 730072,
+      "worstVertexM": 0.000758
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 0.876,
+     "cycleS": 1.3,
+     "speedMps": 0.674
+    },
+    "WalkingWithAid": {
+     "strideM": 0.758,
+     "cycleS": 1.5,
+     "speedMps": 0.505
+    },
+    "WalkingBrisk": {
+     "strideM": 1.013,
+     "cycleS": 1.1,
+     "speedMps": 0.921
+    }
+   },
+   "previews": [
+    "previews/resident_female_Standing.png",
+    "previews/resident_female_SittingOnBedEdge.png",
+    "previews/resident_female_WalkingWithAid.png",
+    "previews/resident_female_LyingLeft.png"
+   ],
+   "surfaces": {
+    "base": "skin_light",
+    "bob_curled_under": "hair_silver",
+    "eyebrow010": "hair_silver",
+    "eyelashes02": "hair_silver",
+    "low-poly": "eyes",
+    "pants_harem": "cotton_dyed",
+    "shoes02": "felt",
+    "sweater_fisherman": "cotton_dyed"
+   },
+   "sex": "female",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "resident_male": {
+   "label": "Resident, male, 82",
+   "role": "resident",
+   "ageYears": 82,
+   "heightM": 1.7,
+   "files": {
+    "lod0": {
+     "file": "resident_male.glb",
+     "triangles": 24245,
+     "decimate": 0.658,
+     "bytes": 882800,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1885340,
+      "worstVertexM": 0.00072
+     }
+    },
+    "lod1": {
+     "file": "resident_male_lod1.glb",
+     "triangles": 8725,
+     "decimate": 0.152,
+     "bytes": 756356,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1359604,
+      "worstVertexM": 0.00104
+     }
+    },
+    "lod2": {
+     "file": "resident_male_lod2.glb",
+     "triangles": 2368,
+     "decimate": 0.058,
+     "bytes": 257192,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 684800,
+      "worstVertexM": 0.000755
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 1.005,
+     "cycleS": 1.3,
+     "speedMps": 0.773
+    },
+    "WalkingWithAid": {
+     "strideM": 0.871,
+     "cycleS": 1.5,
+     "speedMps": 0.58
+    },
+    "WalkingBrisk": {
+     "strideM": 1.159,
+     "cycleS": 1.1,
+     "speedMps": 1.054
+    }
+   },
+   "previews": [
+    "previews/resident_male_Standing.png",
+    "previews/resident_male_SittingOnBedEdge.png",
+    "previews/resident_male_WalkingWithAid.png",
+    "previews/resident_male_LyingLeft.png"
+   ],
+   "surfaces": {
+    "base": "skin_light",
+    "eyebrow001": "hair_silver",
+    "eyelashes01": "hair_silver",
+    "low-poly": "eyes",
+    "pants_wool": "cotton_dyed",
+    "shoes02": "felt",
+    "short02": "hair_silver",
+    "t_shirt_basic_tucked": "cotton_dyed"
+   },
+   "sex": "male",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "caregiver": {
+   "label": "Care worker, 34",
+   "role": "staff",
+   "ageYears": 34,
+   "heightM": 1.66,
+   "files": {
+    "lod0": {
+     "file": "caregiver.glb",
+     "triangles": 24246,
+     "decimate": 0.606,
+     "bytes": 824344,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1875032,
+      "worstVertexM": 0.00078
+     }
+    },
+    "lod1": {
+     "file": "caregiver_lod1.glb",
+     "triangles": 8727,
+     "decimate": 0.07,
+     "bytes": 693212,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1346540,
+      "worstVertexM": 0.00108
+     }
+    },
+    "lod2": {
+     "file": "caregiver_lod2.glb",
+     "triangles": 2371,
+     "decimate": 0.055,
+     "bytes": 275476,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 716836,
+      "worstVertexM": 0.00115
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 0.941,
+     "cycleS": 1.3,
+     "speedMps": 0.724
+    },
+    "WalkingWithAid": {
+     "strideM": 0.813,
+     "cycleS": 1.5,
+     "speedMps": 0.542
+    },
+    "WalkingBrisk": {
+     "strideM": 1.089,
+     "cycleS": 1.1,
+     "speedMps": 0.99
+    }
+   },
+   "previews": [
+    "previews/caregiver_StandingUpright.png",
+    "previews/caregiver_WalkingBrisk.png",
+    "previews/caregiver_KneelToHelp.png"
+   ],
+   "surfaces": {
+    "Polo_t-shirt": "cotton_dyed",
+    "base": "skin_dark",
+    "cargo_pants": "cotton_dyed",
+    "eyebrow006": "hair_dark",
+    "eyelashes02": "hair_dark",
+    "low-poly": "eyes",
+    "ponytail01": "hair_dark",
+    "shoes06": "leather"
+   },
+   "sex": "female",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "resident_female_2": {
+   "label": "Resident, female, 88",
+   "role": "resident",
+   "ageYears": 88,
+   "heightM": 1.52,
+   "files": {
+    "lod0": {
+     "file": "resident_female_2.glb",
+     "triangles": 24246,
+     "decimate": 0.662,
+     "bytes": 1013652,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 2038884,
+      "worstVertexM": 0.000713
+     }
+    },
+    "lod1": {
+     "file": "resident_female_2_lod1.glb",
+     "triangles": 8726,
+     "decimate": 0.179,
+     "bytes": 888060,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1513520,
+      "worstVertexM": 0.00105
+     }
+    },
+    "lod2": {
+     "file": "resident_female_2_lod2.glb",
+     "triangles": 2373,
+     "decimate": 0.058,
+     "bytes": 273160,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 709444,
+      "worstVertexM": 0.000673
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 0.865,
+     "cycleS": 1.3,
+     "speedMps": 0.665
+    },
+    "WalkingWithAid": {
+     "strideM": 0.749,
+     "cycleS": 1.5,
+     "speedMps": 0.499
+    },
+    "WalkingBrisk": {
+     "strideM": 0.998,
+     "cycleS": 1.1,
+     "speedMps": 0.907
+    }
+   },
+   "previews": [
+    "previews/resident_female_2_Standing.png",
+    "previews/resident_female_2_SittingOnBedEdge.png",
+    "previews/resident_female_2_WalkingWithAid.png",
+    "previews/resident_female_2_LyingLeft.png"
+   ],
+   "surfaces": {
+    "base": "skin_light",
+    "bob02": "hair_silver",
+    "eyebrow011": "hair_silver",
+    "eyelashes02": "hair_silver",
+    "low-poly": "eyes",
+    "pants_wool": "cotton_dyed",
+    "shoes02": "felt",
+    "sweater_fisherman": "cotton_dyed"
+   },
+   "sex": "female",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "resident_male_2": {
+   "label": "Resident, male, 74",
+   "role": "resident",
+   "ageYears": 74,
+   "heightM": 1.72,
+   "files": {
+    "lod0": {
+     "file": "resident_male_2.glb",
+     "triangles": 24246,
+     "decimate": 0.619,
+     "bytes": 1028212,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 2082720,
+      "worstVertexM": 0.000773
+     }
+    },
+    "lod1": {
+     "file": "resident_male_2_lod1.glb",
+     "triangles": 8729,
+     "decimate": 0.135,
+     "bytes": 897788,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1555144,
+      "worstVertexM": 0.00105
+     }
+    },
+    "lod2": {
+     "file": "resident_male_2_lod2.glb",
+     "triangles": 2370,
+     "decimate": 0.058,
+     "bytes": 290144,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 731052,
+      "worstVertexM": 0.000934
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 1.026,
+     "cycleS": 1.3,
+     "speedMps": 0.789
+    },
+    "WalkingWithAid": {
+     "strideM": 0.89,
+     "cycleS": 1.5,
+     "speedMps": 0.593
+    },
+    "WalkingBrisk": {
+     "strideM": 1.184,
+     "cycleS": 1.1,
+     "speedMps": 1.076
+    }
+   },
+   "previews": [
+    "previews/resident_male_2_Standing.png",
+    "previews/resident_male_2_SittingOnBedEdge.png",
+    "previews/resident_male_2_WalkingWithAid.png",
+    "previews/resident_male_2_LyingLeft.png"
+   ],
+   "surfaces": {
+    "Polo_t-shirt": "cotton_dyed",
+    "base": "skin_dark",
+    "eyebrow003": "hair_silver",
+    "eyelashes01": "hair_silver",
+    "low-poly": "eyes",
+    "pants_wool": "cotton_dyed",
+    "shoes02": "felt",
+    "short01": "hair_silver"
+   },
+   "sex": "male",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "resident_female_3": {
+   "label": "Resident, female, 84",
+   "role": "resident",
+   "ageYears": 84,
+   "heightM": 1.56,
+   "files": {
+    "lod0": {
+     "file": "resident_female_3.glb",
+     "triangles": 24243,
+     "decimate": 0.645,
+     "bytes": 1548444,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 2619684,
+      "worstVertexM": 0.000955
+     }
+    },
+    "lod1": {
+     "file": "resident_female_3_lod1.glb",
+     "triangles": 8725,
+     "decimate": 0.176,
+     "bytes": 1437132,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 2096644,
+      "worstVertexM": 0.000789
+     }
+    },
+    "lod2": {
+     "file": "resident_female_3_lod2.glb",
+     "triangles": 2368,
+     "decimate": 0.058,
+     "bytes": 315100,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 760264,
+      "worstVertexM": 0.000915
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 0.859,
+     "cycleS": 1.3,
+     "speedMps": 0.66
+    },
+    "WalkingWithAid": {
+     "strideM": 0.743,
+     "cycleS": 1.5,
+     "speedMps": 0.495
+    },
+    "WalkingBrisk": {
+     "strideM": 0.992,
+     "cycleS": 1.1,
+     "speedMps": 0.902
+    }
+   },
+   "previews": [
+    "previews/resident_female_3_Standing.png",
+    "previews/resident_female_3_SittingOnBedEdge.png",
+    "previews/resident_female_3_WalkingWithAid.png",
+    "previews/resident_female_3_LyingLeft.png"
+   ],
+   "surfaces": {
+    "afro01": "hair_silver",
+    "base": "skin_dark",
+    "crudefemaletshirt": "cotton_dyed",
+    "eyebrow005": "hair_silver",
+    "eyelashes02": "hair_silver",
+    "low-poly": "eyes",
+    "pants_harem": "cotton_dyed",
+    "shoes02": "felt"
+   },
+   "sex": "female",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "caregiver_male": {
+   "label": "Care worker, male, 45",
+   "role": "staff",
+   "ageYears": 45,
+   "heightM": 1.78,
+   "files": {
+    "lod0": {
+     "file": "caregiver_male.glb",
+     "triangles": 24247,
+     "decimate": 0.722,
+     "bytes": 736936,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1738188,
+      "worstVertexM": 0.000997
+     }
+    },
+    "lod1": {
+     "file": "caregiver_male_lod1.glb",
+     "triangles": 8727,
+     "decimate": 0.194,
+     "bytes": 611324,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1213136,
+      "worstVertexM": 0.000931
+     }
+    },
+    "lod2": {
+     "file": "caregiver_male_lod2.glb",
+     "triangles": 2372,
+     "decimate": 0.058,
+     "bytes": 260216,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 690072,
+      "worstVertexM": 0.00103
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 1.061,
+     "cycleS": 1.3,
+     "speedMps": 0.816
+    },
+    "WalkingWithAid": {
+     "strideM": 0.917,
+     "cycleS": 1.5,
+     "speedMps": 0.611
+    },
+    "WalkingBrisk": {
+     "strideM": 1.228,
+     "cycleS": 1.1,
+     "speedMps": 1.116
+    }
+   },
+   "previews": [
+    "previews/caregiver_male_StandingUpright.png",
+    "previews/caregiver_male_WalkingBrisk.png",
+    "previews/caregiver_male_KneelToHelp.png"
+   ],
+   "surfaces": {
+    "Polo_t-shirt": "cotton_dyed",
+    "base": "skin_light",
+    "cargo_pants": "cotton_dyed",
+    "eyebrow002": "hair_dark",
+    "eyelashes01": "hair_dark",
+    "low-poly": "eyes",
+    "shoes06": "leather",
+    "short03": "hair_dark"
+   },
+   "sex": "male",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  },
+  "caregiver_2": {
+   "label": "Care worker, 26",
+   "role": "staff",
+   "ageYears": 26,
+   "heightM": 1.6,
+   "files": {
+    "lod0": {
+     "file": "caregiver_2.glb",
+     "triangles": 24247,
+     "decimate": 0.691,
+     "bytes": 892032,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1905680,
+      "worstVertexM": 0.000822
+     }
+    },
+    "lod1": {
+     "file": "caregiver_2_lod1.glb",
+     "triangles": 8729,
+     "decimate": 0.163,
+     "bytes": 765172,
+     "meshes": 8,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 1380552,
+      "worstVertexM": 0.000708
+     }
+    },
+    "lod2": {
+     "file": "caregiver_2_lod2.glb",
+     "triangles": 2373,
+     "decimate": 0.058,
+     "bytes": 267616,
+     "meshes": 6,
+     "pack": {
+      "tool": "gltfpack 1.3 -cc -kn -km -vtf -ar 16",
+      "buildBytes": 699336,
+      "worstVertexM": 0.000894
+     }
+    }
+   },
+   "clips": [
+    "KneelToHelp",
+    "Kneeling",
+    "LyingInBed",
+    "LyingLeft",
+    "LyingOnFloor",
+    "LyingProne",
+    "LyingRight",
+    "SittingInBed",
+    "SittingInChair",
+    "SittingOnBedEdge",
+    "SittingOnFloor",
+    "Standing",
+    "StandingUpright",
+    "Walking",
+    "WalkingBrisk",
+    "WalkingWithAid"
+   ],
+   "aliases": {
+    "SittingInWheelchair": "SittingInChair"
+   },
+   "gait": {
+    "Walking": {
+     "strideM": 0.907,
+     "cycleS": 1.3,
+     "speedMps": 0.698
+    },
+    "WalkingWithAid": {
+     "strideM": 0.784,
+     "cycleS": 1.5,
+     "speedMps": 0.523
+    },
+    "WalkingBrisk": {
+     "strideM": 1.049,
+     "cycleS": 1.1,
+     "speedMps": 0.953
+    }
+   },
+   "previews": [
+    "previews/caregiver_2_StandingUpright.png",
+    "previews/caregiver_2_WalkingBrisk.png",
+    "previews/caregiver_2_KneelToHelp.png"
+   ],
+   "surfaces": {
+    "Polo_t-shirt": "cotton_dyed",
+    "base": "skin_light",
+    "bob_blunt": "hair_dark",
+    "cargo_pants": "cotton_dyed",
+    "eyebrow009": "hair_dark",
+    "eyelashes02": "hair_dark",
+    "low-poly": "eyes",
+    "shoes06": "leather"
+   },
+   "sex": "female",
+   "nirAlbedo": {
+    "skin_light": 0.638,
+    "skin_dark": 0.566,
+    "cotton_dyed": 0.65,
+    "felt": 0.55,
+    "leather": 0.4,
+    "hair_silver": 0.45,
+    "hair_dark": 0.2,
+    "eyes": 0.1
+   }
+  }
+ },
+ "budgets": {
+  "triangles": {
+   "lod0": 25000,
+   "lod1": 9000,
+   "lod2": 2500
+  },
+  "maxGlbBytes": 3000000,
+  "skinFloorTriangles": {
+   "lod1": 1200,
+   "lod2": 800
+  }
+ },
+ "requiredClips": [
+  "LyingInBed",
+  "SittingOnBedEdge",
+  "Standing",
+  "Walking",
+  "WalkingWithAid",
+  "SittingInChair",
+  "SittingOnFloor",
+  "LyingOnFloor",
+  "KneelToHelp"
+ ],
+ "requiredLods": [
+  "lod0",
+  "lod1",
+  "lod2"
+ ],
+ "lodUse": {
+  "lod0": "close-ups (twin, resident page)",
+  "lod1": "room views",
+  "lod2": "care-home overviews (no brows or lashes, 256 px textures)"
+ }
+}

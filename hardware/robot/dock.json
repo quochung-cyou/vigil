@@ -1,0 +1,92 @@
+{
+  "about": "The robot's charging dock (vigil-hw charge::dock_blocks): what tools/scene/parametric.py robot_dock builds the scene asset from.",
+  "blocks": [
+    {
+      "id": "housing",
+      "strip": false,
+      "u": [
+        0.0,
+        0.08
+      ],
+      "v": [
+        -0.25,
+        0.25
+      ],
+      "z": [
+        0.0,
+        0.103
+      ]
+    },
+    {
+      "id": "lip",
+      "strip": false,
+      "u": [
+        0.0,
+        0.093
+      ],
+      "v": [
+        -0.25,
+        0.25
+      ],
+      "z": [
+        0.103,
+        0.135
+      ]
+    },
+    {
+      "id": "plate",
+      "strip": false,
+      "u": [
+        0.08,
+        0.13
+      ],
+      "v": [
+        -0.25,
+        0.25
+      ],
+      "z": [
+        0.0,
+        0.012
+      ]
+    },
+    {
+      "id": "strip_minus",
+      "strip": true,
+      "u": [
+        0.093,
+        0.094
+      ],
+      "v": [
+        -0.1,
+        0.1
+      ],
+      "z": [
+        0.1055,
+        0.1145
+      ]
+    },
+    {
+      "id": "strip_plus",
+      "strip": true,
+      "u": [
+        0.093,
+        0.094
+      ],
+      "v": [
+        -0.1,
+        0.1
+      ],
+      "z": [
+        0.1205,
+        0.1295
+      ]
+    }
+  ],
+  "frame": "dock frame: u out from the wall face the dock stands against, v to the left looking out, z up; origin on the floor at the wall face, on the dock's centre line; metres",
+  "generator": "vigil_robot_files --out (code/crates/vigil-hw, charge::dock_json); --check compares byte for byte",
+  "sizeM": [
+    0.5,
+    0.13,
+    0.135
+  ]
+}

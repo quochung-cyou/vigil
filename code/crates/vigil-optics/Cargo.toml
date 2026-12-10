@@ -1,0 +1,51 @@
+[package]
+name = "vigil-optics"
+description = "Physically based night-vision renderer for the ceiling camera (Camera Module 3 Wide NoIR + 850 nm LEDs): single-bounce radiometric ray casting, camera equation, sensor noise and ADC. Writes the website's simulated sensor images. Linux simulation only."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-contract = { path = "../vigil-contract" }
+vigil-body = { path = "../vigil-body" }
+vigil-core.workspace = true
+vigil-hw = { path = "../vigil-hw" }
+# The scene manifest's physical materials (assets/scene): the door leaf's.
+vigil-scene = { path = "../vigil-scene" }
+serde.workspace = true
+serde_json = "1"
+rand.workspace = true
+rand_distr.workspace = true
+rand_chacha.workspace = true
+rayon = "1"
+png = "0.18"
+sha2 = "0.10"
+# Site copies of recordings are gzipped (stream::source).
+flate2 = "1"
+# GPU backend (`gpu` module): wgpu compute on Vulkan, f64 shaders.
+wgpu = { version = "30", optional = true }
+pollster = { version = "0.4", optional = true }
+bytemuck = { version = "1", optional = true }
+# The shader compiler wgpu itself uses, to add SPIR-V NoContraction (gpu/spirv.rs).
+naga = { version = "30", optional = true, features = ["wgsl-in", "spv-out"] }
+
+[features]
+# The GPU renderer (wgpu/Vulkan). Off by default: vigil-perception, which the
+# room node's product build (code/tools/qnx/build.sh) compiles for QNX,
+# depends on this crate. The simulator turns it on (vigil-world,
+# vigil-perception-lab); it runs only when selected (VIGIL_OPTICS_BACKEND=gpu
+# or `backend::set`), and the CPU path is the reference.
+default = []
+gpu = ["dep:wgpu", "dep:pollster", "dep:bytemuck", "dep:naga"]
+
+[dev-dependencies]
+# This crate's own tests always build the GPU backend, so `cargo test
+# -p vigil-optics` runs the parity tests (dev-dependencies never reach the
+# QNX product build).
+vigil-optics = { path = ".", features = ["gpu"] }
+# The door fixture its leaf tests draw (vigil-contract door::two_rooms).
+vigil-contract = { path = "../vigil-contract", features = ["fixtures"] }
+
+[[bin]]
+name = "vigil_gpu_bench"
+required-features = ["gpu"]

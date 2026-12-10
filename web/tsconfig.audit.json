@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.audit.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  "include": ["audit", "vitest.audit.config.ts"]
+}

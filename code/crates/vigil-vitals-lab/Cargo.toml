@@ -1,0 +1,29 @@
+[package]
+name = "vigil-vitals-lab"
+description = "Breathing-radar validation (Linux only): seeded bedroom scenes with the physiological respiration model, the product pipeline, Bland-Altman scoring, the ceiling-radar coverage study and validation on a public clinical radar dataset."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-dsp.workspace = true
+vigil-radar.workspace = true
+vigil-sim.workspace = true
+# The head radar's scenes: the World's lying torso and breathing, the robot's
+# head pose (its URDF mounts), the mission's aim and the robot's design.
+vigil-world = { path = "../vigil-world" }
+vigil-optics = { path = "../vigil-optics" }
+vigil-robot = { path = "../vigil-robot" }
+vigil-hw = { path = "../vigil-hw" }
+vigil-contract = { path = "../vigil-contract" }
+# The command a generated file records, without machine paths.
+vigil-provenance = { path = "../vigil-provenance" }
+rand.workspace = true
+rand_chacha.workspace = true
+rand_distr.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# MAT v5 compressed elements of the public dataset (miCOMPRESSED is zlib).
+flate2 = "1"
+sha2 = "0.10"

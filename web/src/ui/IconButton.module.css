@@ -1,0 +1,63 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--ink-secondary);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.button:hover {
+  color: var(--ink-primary);
+  background: var(--hover-wash);
+}
+
+.button:active {
+  transform: scale(0.96);
+  background: var(--press-wash);
+}
+
+.button[aria-pressed='true'] {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ghost {
+  background: transparent;
+}
+
+.solid {
+  background: var(--ink-primary);
+  color: var(--ink-on-accent);
+}
+
+.solid:hover {
+  background: #ffffff;
+  color: var(--ink-on-accent);
+}
+
+.sm {
+  width: 28px;
+  height: 28px;
+}
+
+.md {
+  width: 34px;
+  height: 34px;
+}
+
+.lg {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+}

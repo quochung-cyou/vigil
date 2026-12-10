@@ -1,0 +1,31 @@
+[package]
+name = "vigil-perception"
+description = "Room-node camera perception: people, posture and state from the ceiling IR camera (product code, pure Rust)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-contract = { path = "../vigil-contract" }
+# The reference walker's geometry (walkers::WALKER), to locate the aid in the camera image.
+vigil-hw = { path = "../vigil-hw" }
+tract-onnx = "0.23"
+# The model's sidecar JSON and its file's sha256 (pure Rust; software SHA on QNX aarch64).
+serde_json = "1"
+sha2 = "0.10"
+# Only for the simulator's checkpoint (feature sim-checkpoint).
+serde = { workspace = true, optional = true }
+
+[features]
+# State export/import for the simulator's checkpoint (vigil-wing, through vigil-nodes): never
+# in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = ["dep:serde"]
+# G*'s truth oracle (`BirthOracle`), the lab's feasibility bound on the G plan's bars: only
+# vigil-perception-lab turns it on. It turns sim-checkpoint on, so gate check DEP-02 stops any
+# shipped build that resolves it.
+lab-oracle = ["sim-checkpoint"]
+
+[dev-dependencies]
+vigil-optics = { path = "../vigil-optics" }

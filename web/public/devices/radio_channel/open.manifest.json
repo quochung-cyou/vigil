@@ -1,0 +1,294 @@
+{
+ "tool": "tools/radio/fdtd869.py",
+ "command": "fdtd869.py --inputs radio_inputs.open.json --out radio-open --device cuda --gpu-gate vram --gpu 0 --gpu-wait-max-s 3600 --commit fff4afe3a1a5de03980a014f81401eeaecc7a0b2",
+ "commit": "fff4afe3a1a5de03980a014f81401eeaecc7a0b2",
+ "toolSha256": "55c08091844e12aee79eb7bee6e9bba955f7355832c74fa2d62bdb622232e918",
+ "radioInputs": {
+  "file": "docs/devices/radio_channel/radio_inputs.open.json",
+  "sha256": "014e2156d93e06f487bad04c7e1c6ad79705a5db541d049c5943d6396d73f29a",
+  "layoutFingerprint": "014e2156d93e06f487bad04c7e1c6ad79705a5db541d049c5943d6396d73f29a",
+  "apartmentFingerprints": {
+   "apt-1": "b60d371b94c940d7032e3338b3055e835f2c774324bec78278b999947c54e961",
+   "apt-2": "be91815fa3a2ca3df199e73a3920778338b88cc69dd1523b7864f40cd2304153",
+   "apt-3": "3bee31353aeb588147e30248796ac0edb194c27c75856bf4505f57eded06e843",
+   "apt-4": "f262237b2dee02d53cc115a695894c58acddd160aed3573cca91e1ac043b9eed",
+   "apt-5": "549d9c598da9571123312925dd1650246f589f875df149db35ac2d606b3b8827",
+   "apt-6": "83aeaddce4fa9313bef1362d095828d4a00b8d83e28f5974a6a197a26b73fb38",
+   "apt-7": "269c926d49bec85f6860c24fd2842d878738f875b06dec2dee0c5777afb8b547",
+   "apt-8": "09ed1856d319b4eba95f1e8ee3c03008830c7d1d1817518684ee10b41a880098"
+  },
+  "interiorDoors": "open",
+  "source": {
+   "command": "vigil_radio_inputs --wing fixtures/wing/layout.json --interior-doors open --out radio_inputs.open.json",
+   "recording": "fixtures/wing/layout.json",
+   "sha256": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab"
+  }
+ },
+ "inputs": {
+  "docs/devices/radio_channel/radio_inputs.open.json": "014e2156d93e06f487bad04c7e1c6ad79705a5db541d049c5943d6396d73f29a",
+  "docs/devices/radio_channel/radio_inputs.open.json.fingerprints.json": "2ec2fde2f4967282a1be349816f1a092164d7d212cc3d3fa7170fe8c73d6ab65"
+ },
+ "frequencyHz": 869225000.0,
+ "dxM": 0.025,
+ "periods": 420,
+ "heightsM": [
+  0.15,
+  0.6,
+  1.2
+ ],
+ "materials": {
+  "concrete": {
+   "epsR": 5.24,
+   "sigmaSm": 0.041402940758724104,
+   "source": "ITU-R P.2040-4 Table 3"
+  },
+  "plasterboard": {
+   "epsR": 2.73,
+   "sigmaSm": 0.0074513272235258235,
+   "source": "ITU-R P.2040-4 Table 3"
+  },
+  "wood": {
+   "epsR": 1.99,
+   "sigmaSm": 0.004044452686087087,
+   "source": "ITU-R P.2040-4 Table 3"
+  },
+  "glass": {
+   "epsR": 6.31,
+   "sigmaSm": 0.0029838444621918068,
+   "source": "ITU-R P.2040-4 Table 3"
+  }
+ },
+ "materialRules": {
+  "solid walls (Wall.construction Concrete)": "concrete, the one layer of the wall's own thickness the construction states, drawn as max(1, round(thickness / dx)) whole cells centred on the wall line: 0.12 m is 5 cells at 2.5 cm, wherever the wall sits [D]",
+  "stud walls (Wall.construction Plasterboard)": "plasterboard, the construction's boards together (layers x board thickness; the cavity between them is air), drawn as max(1, round(boards / dx)) whole cells centred on the wall line: two 12.5 mm boards are 1 cell at 2.5 cm [D]",
+  "door leaves": "only the layout's (Opening.leaf): wood (door::DOOR_LEAF_MATERIAL, ITU-R P.2040-4 wood), in the box door::leaf_box gives at the leaf's angle in the set (interior doors); a cell is wood if its centre lies in the box, and a box thinner than a cell takes the nearest layer of cells, at least one, so a leaf never vanishes [D]. A latched leaf, which no one passes (door::passable), is its closed wood leaf, not wall. A closed 4 cm wood leaf costs 0.58 dB at normal incidence (slab_transmission_db, ITU-R P.2040-4 wood)",
+  "openings without a leaf": "air in both sets, as the layout has them: a doorway the layout gives no leaf [D]",
+  "interior doors": "every leaf at its night rest angle (door::rest_rad(leaf, true)) in both sets: a self-closing, latched or hold-open leaf closed (0), a free-swing leaf at the angle it is left at; the apartment's one leaf without a rest angle (door::varied_leaf, the en-suite door; door::check_leaves allows one) closed (0) in the closed set and open square to its wall (pi/2) in the open set, one solve per state (interiorDoors); a part-open varied leaf takes the worse of the two sets per cell [D]",
+  "resting states": "someone passing a self-closing door opens it briefly, a transient the maps don't model: the radio uses each leaf's rest [D]; a transmission while a leaf is away from its rest uses the rest-state maps [D]; no run records the doors' openings yet (`NightTruth::door_openings` was dropped until a scorer needs it). The maps are the night rest's, when the E-Call matters most: the corridor's hold-open fire doors closed, as the wing's night programme closes them. Their day-open state (the hold-open angle) is not solved; closed is the conservative case for it",
+  "windows": "uncoated glazing, transparent at 869 MHz (not modelled) [D]",
+  "floor and ceiling slabs": "concrete, 0.2 m, below z = 0 and above the ceiling height [D]",
+  "beds": "steel care-bed frame, perfect conductor sheet 0.30-0.35 m above the floor over the bed footprint [D]",
+  "receivers": "each apartment's receiver antenna (vigil_hw::room::INSTALL.antenna, placed), a point source in the cell that holds it, found in whole millimetres, (receiver - grid origin) // cell, so a receiver exactly on a cell face belongs to the cell above, the same on every machine [D]",
+  "where walls meet": "a solid wall runs through the junction and a stud wall stops at its face; an opening clears only its own wall, and a leaf fills only what no wall covers [D]",
+  "not modelled": "furniture other than the steel bed frame, the robot and its dock, people's bodies (body loss is a swept parameter), window glass: not modelled [D]",
+  "not modelled: window glass": "a single uncoated pane of 4 mm or 6 mm [D] passes a plane wave at normal incidence with 0.18 dB or 0.37 dB of loss (slab_transmission_db, ITU-R P.2040-4 glass), against 5.42 dB for a 0.12 m concrete wall; low-E (metal-coated) glazing is not uncoated glass and is not covered: an open gap if the building has it",
+  "not modelled: wooden furniture": "an 18 mm wood panel [D] costs 0.22 dB per panel at normal incidence (slab_transmission_db, ITU-R P.2040-4 wood); its scattering is unquantified [D]",
+  "not modelled: metal furniture and fittings": "radiators, a fridge, metal bed parts other than the frame sheet: unquantified [D]",
+  "not modelled: people's bodies": "the wearer's body loss is a swept parameter (vigil_ecall::link LinkParams.body_loss_db); other people in the room are unquantified [D]",
+  "not modelled: the robot and its dock": "an OPEN PHYSICS GAP: a metal object of the robot's size within a wavelength or two (0.34-0.69 m at 869.225 MHz) of the receiver can change the map, and it is not solved"
+ },
+ "sourceAxis": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "tag": "",
+ "runtime": {
+  "python": "3.14.9",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA H100 80GB HBM3",
+  "threads": 8,
+  "gpuGate": "vram"
+ },
+ "receivers": [
+  {
+   "apartment": "apt-1",
+   "positionM": [
+    4.38,
+    0.12,
+    2.2
+   ],
+   "file": "apt-1.f32",
+   "sha256": "5f02463cf098c16868c3b1a0d5c87ea7028c3956201cf0e85396748ed312ac62",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.0007781982421875,
+   "seconds": 314.0373167991638,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-2",
+   "positionM": [
+    4.38,
+    5.04,
+    2.2
+   ],
+   "file": "apt-2.f32",
+   "sha256": "9c49e6b37cf720e1934596a412ab19f8bc3637aaee65e40be3fb4f0e953086b9",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.0006256103515625,
+   "seconds": 790.0588054656982,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-3",
+   "positionM": [
+    4.38,
+    9.96,
+    2.2
+   ],
+   "file": "apt-3.f32",
+   "sha256": "28c1b9ea272f47a1eed9df4b9fff4c3a4f541a0555fee8f21ce4b64e95c90e24",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.00058746337890625,
+   "seconds": 396.6696186065674,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-4",
+   "positionM": [
+    4.38,
+    14.88,
+    2.2
+   ],
+   "file": "apt-4.f32",
+   "sha256": "e6ad487ddffad74fca912a5d8d5bffb449c1ad75174754cff946ede9f11c97a4",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.000701904296875,
+   "seconds": 313.8073253631592,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-5",
+   "positionM": [
+    15.02,
+    4.6,
+    2.2
+   ],
+   "file": "apt-5.f32",
+   "sha256": "43990af4edd40edff90675fc9eb2d8388de8bbd045c1d94967d6141ad51a3dbc",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.000732421875,
+   "seconds": 313.6307656764984,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-6",
+   "positionM": [
+    15.02,
+    9.52,
+    2.2
+   ],
+   "file": "apt-6.f32",
+   "sha256": "d4cfc6b94c2734d6b1534d00d67305f27c1195135a5becfed4509dd05610b7f2",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.0006103515625,
+   "seconds": 313.5384931564331,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-7",
+   "positionM": [
+    15.02,
+    14.44,
+    2.2
+   ],
+   "file": "apt-7.f32",
+   "sha256": "1d19f3f8d891a6966fc549639322eca635422bdea060243ff25a0aba574f3516",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.00060272216796875,
+   "seconds": 313.59117341041565,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  },
+  {
+   "apartment": "apt-8",
+   "positionM": [
+    15.02,
+    19.36,
+    2.2
+   ],
+   "file": "apt-8.f32",
+   "sha256": "2a9f159972be85af3ac29b27bb445eddc0c1fd1730323ba1dedabac875579b7c",
+   "shape": [
+    3,
+    1412,
+    848
+   ],
+   "originM": [
+    -0.9,
+    -6.9
+   ],
+   "convergenceMedianDb": 0.00069427490234375,
+   "seconds": 313.54655361175537,
+   "device": "NVIDIA H100 80GB HBM3",
+   "estimatedBytes": 16370524672,
+   "peakVramBytes": 14949661696
+  }
+ ],
+ "faults": [],
+ "reference": {
+  "r0M": 2.0,
+  "pathGainDb": -35.49011471823654,
+  "note": "PG(x) = PG_ref * (|E(x)|^2 / 3) / |E_ref(r0)|^2: random pendant polarisation, isotropic"
+ }
+}

@@ -1,0 +1,66 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(120% 90% at 70% 0%, #17130f 0%, transparent 60%), var(--page);
+  overflow: hidden;
+}
+
+/* One column, never wider than the shell's: the top bar's scenario line ends in its own box
+   rather than widening the column past the viewport at 760 px (#228). */
+.main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* The top bar's row as tall as the bar (60 px, or two rows when its scenario wraps). */
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.content {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.dock {
+  position: relative;
+  z-index: var(--z-chrome);
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+/* Immersive pages: the content fills the whole column and the chrome floats over it. */
+.main[data-immersive] {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.main[data-immersive] .content {
+  grid-row: 1;
+  grid-column: 1;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.main[data-immersive] .dock {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  pointer-events: none;
+}
+
+.main[data-immersive] .dock > * {
+  pointer-events: auto;
+}
+
+/* A phone in portrait, below 600 px (NavRail.module.css): the rail is a bar across the top and the
+   page fills the width under it. */
+@media (max-width: 599px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

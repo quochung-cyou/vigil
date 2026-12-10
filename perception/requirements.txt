@@ -1,0 +1,7 @@
+# Training and export of VigilNet (torch from https://download.pytorch.org/whl/cu128).
+torch==2.11.0
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime==1.31.1
+pillow==11.3.0
+matplotlib==3.11.2

@@ -1,0 +1,16 @@
+{
+  "command": "vigil_render --recording ../web/public/recordings/wing_night_apt-1.json.gz --site-files ../web/public/recordings/manifest.json --stream --out ../web/public/renders/stream/wing_night_apt-1 --check --write-provenance",
+  "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+  "generator": "vigil-optics 0.1.0 (vigil_render --stream)",
+  "inputs": {
+    "web/public/recordings/manifest.json#wing_night_apt-1.json.gz": "a3df9409d2b46f6440634cca093f70b99db95c9d9d902facd91c1db49d33ad85",
+    "web/public/recordings/wing_night_apt-1.json.gz": "32c117fbb58ab2f58b4a27e7980d27e62c75486a1447e3cfdf27170d3c503388"
+  },
+  "outputs": {
+    "episode-apt-1-1p1/ir.mp4": "a7173a31238b3edc1171321ddedb1cfdee12052aa73156454a114793dfb071c1",
+    "episode-apt-1-1p2/ir.mp4": "4cdd37cad57acdbc9670cf27a5ad154c432fa036a6ba606f7f6383af6b75b657",
+    "hero/ir.mp4": "8add912d4180c659b5dce3c3f3f86d6500369782fc59243e62838282f3b096a1",
+    "stream.json": "b94fc894ced03f7419f602e3308d73541bb5390817ca9128211260cf86c6f2c9"
+  },
+  "renderCommit": "46dc78bc297119d9117ca5b90e0905725e0f2420"
+}

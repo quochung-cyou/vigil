@@ -1,0 +1,16 @@
+[package]
+name = "vigil-insights-lab"
+description = "Simulation side of vigil-insights: replays recorded product outputs through the room node's insights, scores them against the simulator's truth, fits the sleep model on validation nights, and writes the website's insight files with their provenance."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+sha2 = "0.10"
+vigil-core = { path = "../vigil-core" }
+vigil-contract = { path = "../vigil-contract" }
+vigil-insights = { path = "../vigil-insights" }
+# The generated files' source record (command, git commit, dirty tree, input sha256s): the one helper the labs share.
+vigil-vitals-lab = { path = "../vigil-vitals-lab" }

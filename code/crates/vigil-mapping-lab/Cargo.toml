@@ -1,0 +1,29 @@
+[package]
+name = "vigil-mapping-lab"
+description = "Simulator side of the onboarding map: drives the real mapping mission (vigil-mapping) through the simulated apartment's physics (robot body, wheel slip, LiDAR, depth camera), scores the map against the authored ground truth, writes the website's mapping replay. Linux only."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-contract = { path = "../vigil-contract" }
+vigil-mapping = { path = "../vigil-mapping" }
+vigil-nav = { path = "../vigil-nav" }
+vigil-sim.workspace = true
+vigil-world = { path = "../vigil-world" }
+# The D435 model (depth.rs) and the product's depth mount (run.rs).
+vigil-optics = { path = "../vigil-optics" }
+vigil-robot = { path = "../vigil-robot" }
+# The product's robot node in process (vigil_localisation_traverse).
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-wing = { path = "../vigil-wing" }
+rand.workspace = true
+rand_chacha.workspace = true
+rand_distr.workspace = true
+serde.workspace = true
+serde_json = "1"
+sha2 = "0.10"
+# Depth images of the public datasets (recon.rs).
+png = "0.18"

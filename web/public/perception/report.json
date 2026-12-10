@@ -1,0 +1,3608 @@
+{
+ "generator": "tools/perception/sync_web.py",
+ "sources": [
+  {
+   "path": "perception/models/perception_eval.json",
+   "sha256": "02c4751f34f15441742aa75265ac01d7095e37422d53cbdc0e8110d22acb9dc3",
+   "bytes": 15235
+  },
+  {
+   "path": "docs/results/perception_v2.md",
+   "sha256": "244d7f60b8ba2009bf111d17156badb8942da50acb3c5fb60f603574a45cd0c6",
+   "bytes": 14141
+  },
+  {
+   "path": "web/src/data/contract/generated/perceptionScoresNote.json",
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "bytes": 3
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round1.json",
+   "sha256": "bdf505e4ed59ee06c514b4dc96ec5163b9f87873eb6599114b9da79f567fc435",
+   "bytes": 7566
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round2.json",
+   "sha256": "642475f4e97cb3ffb5a9fd2e9ab4a4de82f3f359a720d13b4c4cdaaa4d23bd7c",
+   "bytes": 7555
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round3.json",
+   "sha256": "3a4b359e421355ce982a9671ab3cc7f5579a6c559e489e8a7a7f840764859414",
+   "bytes": 7549
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round4.json",
+   "sha256": "9090477113f6ccff8ff1070a66b357be41a5793084612bbf3c3f11b6ba7f2a6a",
+   "bytes": 8594
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round5.json",
+   "sha256": "6ac5f34c633b54475718041dbb667441dce0f4e7cbb9f4ea2b00d27628b9391c",
+   "bytes": 9275
+  },
+  {
+   "path": "perception/models/perception_v2_validation_round6.json",
+   "sha256": "944e94dfa5c2d18c2f45dc5e172763924cb0dbc3183f8b4b7bfe02b6556d55e9",
+   "bytes": 9269
+  },
+  {
+   "path": "perception/models/vigilnet_fp32.onnx",
+   "sha256": "2adc0033dc2d36fa07033a845d059a0bb6dc45f8f2aedf657ee8471376c4c089",
+   "bytes": 3241594
+  },
+  {
+   "path": "perception/models/vigilnet_fp32.json",
+   "sha256": "3d1bcc02dc5935e3f584db724540e14582c764f9bd5b3ee7dbb3fd4ebec2397b",
+   "bytes": 244
+  },
+  {
+   "path": "perception/models/vigilnet_int8.onnx",
+   "sha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc",
+   "bytes": 876883
+  },
+  {
+   "path": "perception/models/vigilnet_int8.json",
+   "sha256": "b95c5b18367cc1659449fb21eb8f4637caac3697d255c131968c38dda90b0c9d",
+   "bytes": 353
+  },
+  {
+   "path": "perception/runs/urfall_trace_int8.jsonl",
+   "sha256": "5297606a5207ce4aa00bf8bc5b4d36b7494f397e47ec08b017868eb5d9a5372e",
+   "bytes": 379756
+  },
+  {
+   "path": "perception/models/perception_v2_floor_exit_test.json",
+   "sha256": "77993a50626530aba23e6802651bad425ab1ed4aa05fbcb546e917ce1a4fad12",
+   "bytes": 10432
+  },
+  {
+   "path": "perception/models/perception_v2_validation_head.json",
+   "sha256": "8768cee522ff6a565ff1d717cd28b7470f2c08bd569faa5853127d357a33a743",
+   "bytes": 9598
+  },
+  {
+   "path": "docs/results/perception_v2_validation_head.md",
+   "sha256": "8dc6649d61943f60ad766769f066579ec32ca9a546093efa3678cad5ec854c66",
+   "bytes": 3777
+  },
+  {
+   "path": "perception/models/perception_v2_floor_exit_val.json",
+   "sha256": "f8e23abbe0835f71abb502e1992602d3f98418641b3a1e197fdee8550841c8d9",
+   "bytes": 5379
+  }
+ ],
+ "eval": {
+  "spec": {
+   "model": "VigilNet2 INT8 (static PTQ, QDQ, per-channel weights; Percentile, activations UINT8 asymmetric, first and output convs FP32)",
+   "inputSize": [
+    320,
+    192
+   ],
+   "rateHz": 5.0,
+   "int8": true,
+   "params": 808767,
+   "macs": 660357120,
+   "classes": [
+    "floor",
+    "bed",
+    "furniture",
+    "person",
+    "walker",
+    "robot",
+    "wall",
+    "chair"
+   ],
+   "keypoints": [
+    "head",
+    "neck",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "runtime": "tract-onnx 0.23 (pure Rust, CPU, single thread)",
+   "modelSha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc"
+  },
+  "postureClasses": [
+   "LyingInBed",
+   "SittingInBed",
+   "SittingOnBedEdge",
+   "Standing",
+   "Walking",
+   "SittingInChair",
+   "LyingOnFloor",
+   "SittingOnFloor"
+  ],
+  "datasetFrames": [
+   0,
+   0,
+   2000
+  ],
+  "testSplit": "Held-out furniture arrangement v2 (armchair against the east wall between the doors, lamp by the south wall, plant beside the wardrobe; fixed before v2 was trained) and its own random seeds for people, robot, walker, camera mount, LED and moonlight.",
+  "variants": [
+   {
+    "variant": "fp32",
+    "segmentationIou": [
+     {
+      "class": "floor",
+      "value": 0.8070378
+     },
+     {
+      "class": "bed",
+      "value": 0.79922706
+     },
+     {
+      "class": "furniture",
+      "value": 0.809658
+     },
+     {
+      "class": "person",
+      "value": 0.7765405
+     },
+     {
+      "class": "walker",
+      "value": 0.3132249
+     },
+     {
+      "class": "robot",
+      "value": 0.6966117
+     },
+     {
+      "class": "wall",
+      "value": 0.93215764
+     },
+     {
+      "class": "chair",
+      "value": 0.6218347
+     }
+    ],
+    "meanIou": 0.71953654,
+    "pck005": 0.7815624,
+    "pck010": 0.89173615,
+    "postureAccuracy": 0.9073276,
+    "postureConfusion": [
+     [
+      213,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      191,
+      0,
+      1,
+      8,
+      0,
+      0,
+      31,
+      0
+     ],
+     [
+      0,
+      0,
+      212,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      381,
+      53,
+      0,
+      0,
+      0,
+      15
+     ],
+     [
+      0,
+      0,
+      0,
+      31,
+      459,
+      0,
+      0,
+      0,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      226,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      217,
+      12,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      4,
+      0,
+      5,
+      206,
+      26
+     ]
+    ],
+    "latencyMsP50": 31.219349,
+    "latencyMsP95": 44.40379,
+    "depth": {
+     "absRel": 0.08847951,
+     "rmseM": 0.39164186,
+     "delta1": 0.95062864,
+     "cells": 28800000,
+     "personAbsRel": 0.1171214,
+     "personRmseM": 0.4163116,
+     "personDelta1": 0.88539255,
+     "personCells": 656275,
+     "perClass": [
+      {
+       "class": "floor",
+       "cells": 7262230,
+       "absRel": 0.025604615,
+       "rmseM": 0.15197472,
+       "delta1": 0.9963199
+      },
+      {
+       "class": "bed",
+       "cells": 1306064,
+       "absRel": 0.05761209,
+       "rmseM": 0.33747503,
+       "delta1": 0.9880481
+      },
+      {
+       "class": "furniture",
+       "cells": 2842251,
+       "absRel": 0.16342995,
+       "rmseM": 0.66400313,
+       "delta1": 0.94919693
+      },
+      {
+       "class": "person",
+       "cells": 656275,
+       "absRel": 0.1171214,
+       "rmseM": 0.4163116,
+       "delta1": 0.88539255
+      },
+      {
+       "class": "walker",
+       "cells": 148287,
+       "absRel": 0.15561296,
+       "rmseM": 0.5552682,
+       "delta1": 0.77807224
+      },
+      {
+       "class": "robot",
+       "cells": 316761,
+       "absRel": 0.09037607,
+       "rmseM": 0.36111426,
+       "delta1": 0.93725556
+      },
+      {
+       "class": "wall",
+       "cells": 14529968,
+       "absRel": 0.09025302,
+       "rmseM": 0.36961603,
+       "delta1": 0.9661452
+      },
+      {
+       "class": "chair",
+       "cells": 1738164,
+       "absRel": 0.22009952,
+       "rmseM": 0.61714834,
+       "delta1": 0.64603055
+      }
+     ]
+    }
+   },
+   {
+    "variant": "int8",
+    "segmentationIou": [
+     {
+      "class": "floor",
+      "value": 0.8082818
+     },
+     {
+      "class": "bed",
+      "value": 0.80026436
+     },
+     {
+      "class": "furniture",
+      "value": 0.80928606
+     },
+     {
+      "class": "person",
+      "value": 0.7759197
+     },
+     {
+      "class": "walker",
+      "value": 0.31428373
+     },
+     {
+      "class": "robot",
+      "value": 0.69710076
+     },
+     {
+      "class": "wall",
+      "value": 0.9320686
+     },
+     {
+      "class": "chair",
+      "value": 0.6284353
+     }
+    ],
+    "meanIou": 0.72070503,
+    "pck005": 0.7800394,
+    "pck010": 0.89030594,
+    "postureAccuracy": 0.90689653,
+    "postureConfusion": [
+     [
+      213,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      190,
+      0,
+      1,
+      10,
+      0,
+      0,
+      30,
+      0
+     ],
+     [
+      0,
+      0,
+      213,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      379,
+      55,
+      0,
+      0,
+      0,
+      15
+     ],
+     [
+      0,
+      0,
+      0,
+      32,
+      460,
+      0,
+      0,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      226,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      217,
+      12,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      4,
+      0,
+      5,
+      206,
+      26
+     ]
+    ],
+    "latencyMsP50": 43.99238,
+    "latencyMsP95": 63.978413,
+    "depth": {
+     "absRel": 0.08834534,
+     "rmseM": 0.3918547,
+     "delta1": 0.95104784,
+     "cells": 28800000,
+     "personAbsRel": 0.11722546,
+     "personRmseM": 0.41671455,
+     "personDelta1": 0.8851259,
+     "personCells": 656275,
+     "perClass": [
+      {
+       "class": "floor",
+       "cells": 7262230,
+       "absRel": 0.025785109,
+       "rmseM": 0.15259637,
+       "delta1": 0.9962739
+      },
+      {
+       "class": "bed",
+       "cells": 1306064,
+       "absRel": 0.057474803,
+       "rmseM": 0.3365947,
+       "delta1": 0.9883268
+      },
+      {
+       "class": "furniture",
+       "cells": 2842251,
+       "absRel": 0.16309945,
+       "rmseM": 0.6633252,
+       "delta1": 0.94848907
+      },
+      {
+       "class": "person",
+       "cells": 656275,
+       "absRel": 0.11722546,
+       "rmseM": 0.41671455,
+       "delta1": 0.8851259
+      },
+      {
+       "class": "walker",
+       "cells": 148287,
+       "absRel": 0.15625444,
+       "rmseM": 0.5563698,
+       "delta1": 0.77666956
+      },
+      {
+       "class": "robot",
+       "cells": 316761,
+       "absRel": 0.090211384,
+       "rmseM": 0.36104873,
+       "delta1": 0.93752706
+      },
+      {
+       "class": "wall",
+       "cells": 14529968,
+       "absRel": 0.090364836,
+       "rmseM": 0.37136886,
+       "delta1": 0.9662572
+      },
+      {
+       "class": "chair",
+       "cells": 1738164,
+       "absRel": 0.21676707,
+       "rmseM": 0.611295,
+       "delta1": 0.6533515
+      }
+     ]
+    }
+   }
+  ],
+  "falls": {
+   "episodes": 70,
+   "falls": 35,
+   "detected": 35,
+   "falseAlarms": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "medianTimeToDetectS": 0.40000153,
+   "activityHours": 0.6193343,
+   "falseAlarmsPerNight": 0.0
+  },
+  "cpu": "AMD EPYC 7R13 Processor",
+  "realDataset": [
+   {
+    "name": "UR Fall Detection Dataset, ceiling camera (fp32)",
+    "url": "http://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+    "protocol": "30 fall sequences, camera 1 (ceiling-mounted Kinect) RGB converted to grey, central 16:9 band resized to 320x180; per-frame labels of camera 0 by frame index (-1 not lying, 1 lying on the ground; 0 'falling' frames excluded). Frame level: any detected person with an on-the-floor posture (confidence >= 0.5). Sequence level: the full perceiver at 5 Hz (every 6th frame); detected if the floor state starts within 30 s of the first 'lying' frame. No training or tuning on this data.",
+    "metrics": [
+     {
+      "class": "frames scored",
+      "value": 2095.0
+     },
+     {
+      "class": "frame precision (on the floor)",
+      "value": 0.43807107
+     },
+     {
+      "class": "frame recall (on the floor)",
+      "value": 0.9557032
+     },
+     {
+      "class": "frame F1",
+      "value": 0.60076576
+     },
+     {
+      "class": "frame accuracy",
+      "value": 0.45250598
+     },
+     {
+      "class": "sequences",
+      "value": 30.0
+     },
+     {
+      "class": "sequences with the fall detected",
+      "value": 6.0
+     },
+     {
+      "class": "sequences with a fall alarm within 30 s (care engine)",
+      "value": 3.0
+     },
+     {
+      "class": "false alarms before the fall",
+      "value": 0.0
+     },
+     {
+      "class": "share of scored frames lying (base rate)",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'always on the floor': precision",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'always on the floor': recall",
+      "value": 1.0
+     },
+     {
+      "class": "baseline 'always on the floor': F1",
+      "value": 0.6024016
+     },
+     {
+      "class": "baseline 'anyone detected': precision",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'anyone detected': recall",
+      "value": 1.0
+     },
+     {
+      "class": "baseline 'anyone detected': F1",
+      "value": 0.6024016
+     }
+    ],
+    "notes": "Zero-shot transfer from simulated 850 nm active-IR fisheye images of rigged human meshes to real visible-light Kinect RGB (57 degree rectilinear lens) of real people: a large domain gap in modality, optics, viewpoint and appearance. ADL sequences have no ceiling camera, so false alarms are only counted before the fall within fall sequences. The dataset's two cameras are not strictly synchronized (its documentation) and camera 1 has no timestamps, so camera 1 frames take camera 0's labels by frame number; the offset near the fall onset is unknown. The trivial baselines ('always on the floor', 'anyone detected') are scored on the same frames."
+   },
+   {
+    "name": "UR Fall Detection Dataset, ceiling camera (int8)",
+    "url": "http://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+    "protocol": "30 fall sequences, camera 1 (ceiling-mounted Kinect) RGB converted to grey, central 16:9 band resized to 320x180; per-frame labels of camera 0 by frame index (-1 not lying, 1 lying on the ground; 0 'falling' frames excluded). Frame level: any detected person with an on-the-floor posture (confidence >= 0.5). Sequence level: the full perceiver at 5 Hz (every 6th frame); detected if the floor state starts within 30 s of the first 'lying' frame. No training or tuning on this data.",
+    "metrics": [
+     {
+      "class": "frames scored",
+      "value": 2095.0
+     },
+     {
+      "class": "frame precision (on the floor)",
+      "value": 0.43670565
+     },
+     {
+      "class": "frame recall (on the floor)",
+      "value": 0.95127356
+     },
+     {
+      "class": "frame F1",
+      "value": 0.5986063
+     },
+     {
+      "class": "frame accuracy",
+      "value": 0.45011935
+     },
+     {
+      "class": "sequences",
+      "value": 30.0
+     },
+     {
+      "class": "sequences with the fall detected",
+      "value": 7.0
+     },
+     {
+      "class": "sequences with a fall alarm within 30 s (care engine)",
+      "value": 3.0
+     },
+     {
+      "class": "false alarms before the fall",
+      "value": 0.0
+     },
+     {
+      "class": "share of scored frames lying (base rate)",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'always on the floor': precision",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'always on the floor': recall",
+      "value": 1.0
+     },
+     {
+      "class": "baseline 'always on the floor': F1",
+      "value": 0.6024016
+     },
+     {
+      "class": "baseline 'anyone detected': precision",
+      "value": 0.43102625
+     },
+     {
+      "class": "baseline 'anyone detected': recall",
+      "value": 1.0
+     },
+     {
+      "class": "baseline 'anyone detected': F1",
+      "value": 0.6024016
+     }
+    ],
+    "notes": "Zero-shot transfer from simulated 850 nm active-IR fisheye images of rigged human meshes to real visible-light Kinect RGB (57 degree rectilinear lens) of real people: a large domain gap in modality, optics, viewpoint and appearance. ADL sequences have no ceiling camera, so false alarms are only counted before the fall within fall sequences. The dataset's two cameras are not strictly synchronized (its documentation) and camera 1 has no timestamps, so camera 1 frames take camera 0's labels by frame number; the offset near the fall onset is unknown. The trivial baselines ('always on the floor', 'anyone detected') are scored on the same frames."
+   }
+  ]
+ },
+ "falls": [
+  {
+   "variant": "fp32",
+   "falls": 35,
+   "detected": 35,
+   "recall": 1.0,
+   "falseAlarms": 0,
+   "precision": 1.0,
+   "medianTimeToDetectS": 0.4,
+   "falseAlarmsPerNight": 0.0
+  },
+  {
+   "variant": "int8",
+   "falls": 35,
+   "detected": 35,
+   "recall": 1.0,
+   "falseAlarms": 0,
+   "precision": 1.0,
+   "medianTimeToDetectS": 0.4,
+   "falseAlarmsPerNight": 0.0
+  }
+ ],
+ "events": [
+  {
+   "variant": "fp32",
+   "stateAgreement": 0.822,
+   "stateFrames": 17942,
+   "bedExitsDetected": 58,
+   "trueBedExits": 58,
+   "falseBedExits": 0,
+   "falseWithoutAid": 9
+  },
+  {
+   "variant": "int8",
+   "stateAgreement": 0.822,
+   "stateFrames": 17942,
+   "bedExitsDetected": 58,
+   "trueBedExits": 58,
+   "falseBedExits": 0,
+   "falseWithoutAid": 10
+  }
+ ],
+ "validation": {
+  "weights": {
+   "missedFall": 10,
+   "missedBedExit": 3,
+   "falseEvent": 1
+  },
+  "nightRules": [
+   "posture-family split",
+   "head split",
+   "placement",
+   "walker adjacency",
+   "aid hold",
+   "floor gate",
+   "plausibility rule"
+  ],
+  "nightRulesOn": [
+   "posture-family split",
+   "head split",
+   "walker adjacency",
+   "aid hold"
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "source": "perception/models/perception_v2_validation_round1.json",
+    "doc": "docs/results/perception_v2_validation_round1.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.8109951019287109,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 18,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.7751203775405884,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 30,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 34,
+      "costStated": true,
+      "falseEvents": 31,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.8127806782722473,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement TorsoPlane",
+      "stateAgreement": 0.8114279508590698,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency 12 px",
+      "stateAgreement": 0.8084519505500793,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.800984799861908,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 35,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 38,
+      "costStated": true,
+      "falseEvents": 35,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.7903252243995667,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 38,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.6000022888183594,
+      "cost": 80,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8008224368095398,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 39,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 79,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.8109951019287109,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 18,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.8089389204978943,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 18,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8034197092056274,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 18,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8631026744842529,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 53,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 56,
+      "costStated": true,
+      "falseEvents": 53,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.8453546762466431,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 35,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 38,
+      "costStated": true,
+      "falseEvents": 35,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.8295005559921265,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 64 px",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.80428546667099,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.7968724370002747,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 32,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.8168930411338806,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 29,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "source": "perception/models/perception_v2_validation_round2.json",
+    "doc": "docs/results/perception_v2_validation_round2.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.7792327404022217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 14,
+      "falseWithoutAid": 39,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 53,
+      "costStated": true,
+      "falseEvents": 53,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.8320437073707581,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 20,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 20,
+      "costStated": true,
+      "falseEvents": 20,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement TorsoPlane",
+      "stateAgreement": 0.8323142528533936,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 21,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 21,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency 12 px",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.8200314044952393,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 39,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 39,
+      "costStated": true,
+      "falseEvents": 39,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.8240895867347717,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 21,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 21,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8263080716133118,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 21,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 21,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.8291758894920349,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8241437077522278,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8838807344436646,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 58,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 58,
+      "costStated": true,
+      "falseEvents": 58,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.865862250328064,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 41,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 41,
+      "costStated": true,
+      "falseEvents": 41,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8161354660987854,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 22,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.8295005559921265,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.8240895867347717,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 20,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 20,
+      "costStated": true,
+      "falseEvents": 20,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.814349889755249,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 29,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.8168930411338806,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 29,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules off (v1)",
+      "stateAgreement": 0.8109951019287109,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 18,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 18,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "source": "perception/models/perception_v2_validation_round3.json",
+    "doc": "docs/results/perception_v2_validation_round3.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.776094377040863,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 13,
+      "falseWithoutAid": 23,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 36,
+      "costStated": true,
+      "falseEvents": 36,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.829284131526947,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement TorsoPlane",
+      "stateAgreement": 0.829230010509491,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency off",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.8226827383041382,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 33,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 33,
+      "costStated": true,
+      "falseEvents": 33,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.8210594654083252,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8233861923217773,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.826524555683136,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8216546773910522,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8804177045822144,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 38,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 38,
+      "costStated": true,
+      "falseEvents": 38,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.8629403114318848,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 27,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 27,
+      "costStated": true,
+      "falseEvents": 27,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8135923147201538,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 20,
+      "costStated": true,
+      "falseEvents": 17,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8136464357376099,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8136464357376099,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.8277149796485901,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.8211677074432373,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 17,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 17,
+      "costStated": true,
+      "falseEvents": 17,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.8119149208068848,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 26,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.8145121932029724,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 26,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules off (v1)",
+      "stateAgreement": 0.8084519505500793,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   },
+   {
+    "round": 4,
+    "source": "perception/models/perception_v2_validation_round4.json",
+    "doc": "docs/results/perception_v2_validation_round4.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.776094377040863,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 13,
+      "falseWithoutAid": 23,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 36,
+      "costStated": true,
+      "falseEvents": 36,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.829284131526947,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement TorsoPlane",
+      "stateAgreement": 0.829230010509491,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency off",
+      "stateAgreement": 0.8325307369232178,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 19,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 19,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.8226827383041382,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 33,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 33,
+      "costStated": true,
+      "falseEvents": 33,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.8210594654083252,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8233861923217773,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.826524555683136,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8216546773910522,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8804177045822144,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 38,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 38,
+      "costStated": true,
+      "falseEvents": 38,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.8629403114318848,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 27,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 27,
+      "costStated": true,
+      "falseEvents": 27,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8135923147201538,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 20,
+      "costStated": true,
+      "falseEvents": 17,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8136464357376099,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8136464357376099,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.8277149796485901,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.8211677074432373,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 17,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 17,
+      "costStated": true,
+      "falseEvents": 17,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.8119149208068848,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 26,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.8145121932029724,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 26,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules off (v1)",
+      "stateAgreement": 0.8084519505500793,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 16,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 19,
+      "costStated": true,
+      "falseEvents": 16,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m, held 10 s beside the robot",
+      "stateAgreement": 0.8299334645271301,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.8 m, held 10 s beside the robot",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   },
+   {
+    "round": 5,
+    "source": "perception/models/perception_v2_validation_round5.json",
+    "doc": "docs/results/perception_v2_validation_round5.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.776581346988678,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 13,
+      "falseWithoutAid": 21,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 34,
+      "costStated": true,
+      "falseEvents": 34,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement TorsoPlane",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency off",
+      "stateAgreement": 0.8330177068710327,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 21,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 21,
+      "costStated": true,
+      "falseEvents": 21,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.8236026167869568,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 30,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 30,
+      "costStated": true,
+      "falseEvents": 30,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.8215464353561401,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8238731622695923,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.8270115256309509,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8221416473388672,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8810670375823975,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 34,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 34,
+      "costStated": true,
+      "falseEvents": 34,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.8634272813796997,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 24,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 24,
+      "costStated": true,
+      "falseEvents": 24,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8140793442726135,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 18,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8141334056854248,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8141334056854248,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.828201949596405,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.8216546773910522,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.8124019503593445,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 24,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.8149991631507874,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 24,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules off (v1)",
+      "stateAgreement": 0.8089389204978943,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 17,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m, held 10 s beside the robot",
+      "stateAgreement": 0.8299334645271301,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 1.2 m, held 10 s beside the robot",
+      "stateAgreement": 0.830366313457489,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.8 m, held 20 s beside the robot",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track off",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   },
+   {
+    "round": 6,
+    "source": "perception/models/perception_v2_validation_round6.json",
+    "doc": "docs/results/perception_v2_validation_round6.md",
+    "configurations": [
+     {
+      "configuration": "candidate (current defaults)",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "posture-family split off",
+      "stateAgreement": 0.776581346988678,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 13,
+      "falseWithoutAid": 20,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 33,
+      "costStated": true,
+      "falseEvents": 33,
+      "nightRule": "posture-family split"
+     },
+     {
+      "configuration": "head split at 7 cells",
+      "stateAgreement": 0.829771101474762,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": "head split"
+     },
+     {
+      "configuration": "placement Joints",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": "placement"
+     },
+     {
+      "configuration": "walker adjacency off",
+      "stateAgreement": 0.833666980266571,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 20,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 20,
+      "costStated": true,
+      "falseEvents": 20,
+      "nightRule": "walker adjacency"
+     },
+     {
+      "configuration": "aid hold off",
+      "stateAgreement": 0.8239272832870483,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 29,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 29,
+      "costStated": true,
+      "falseEvents": 29,
+      "nightRule": "aid hold"
+     },
+     {
+      "configuration": "floor gate 0.6 m",
+      "stateAgreement": 0.8238731622695923,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "floor gate 0.9 m",
+      "stateAgreement": 0.8267951011657715,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": "floor gate"
+     },
+     {
+      "configuration": "plausibility rule 10 frames",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": "plausibility rule"
+     },
+     {
+      "configuration": "fall after 5 frames",
+      "stateAgreement": 0.8270115256309509,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "fall after 8 frames",
+      "stateAgreement": 0.8221416473388672,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 1.4000053405761719,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 2 frames",
+      "stateAgreement": 0.8809047341346741,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 34,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 34,
+      "costStated": true,
+      "falseEvents": 34,
+      "nightRule": null
+     },
+     {
+      "configuration": "confirm after 3 frames",
+      "stateAgreement": 0.8634272813796997,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 23,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 23,
+      "costStated": true,
+      "falseEvents": 23,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 2 s",
+      "stateAgreement": 0.8144040107727051,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 1,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 17,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 5 s",
+      "stateAgreement": 0.8144580721855164,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "state hold 10 s",
+      "stateAgreement": 0.8144580721855164,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 5 s with hand-over within 40 px",
+      "stateAgreement": 0.8284183740615845,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "hold 10 s with hand-over within 64 px",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 0.8 m",
+      "stateAgreement": 0.8214923143386841,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 14,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 14,
+      "costStated": true,
+      "falseEvents": 14,
+      "nightRule": null
+     },
+     {
+      "configuration": "door staff within 1.2 m",
+      "stateAgreement": 0.8117526173591614,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 23,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules on (hold 5 s, hand-over 64 px, door staff 1 m)",
+      "stateAgreement": 0.81489098072052,
+      "falls": 30,
+      "fallsDetected": 29,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 23,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "identity rules off (v1)",
+      "stateAgreement": 0.8089389204978943,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 59,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 16,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m",
+      "stateAgreement": 0.829230010509491,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.5 m, held 10 s beside the robot",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 1.2 m, held 10 s beside the robot",
+      "stateAgreement": 0.829825222492218,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 13,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 13,
+      "costStated": true,
+      "falseEvents": 13,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track within 0.8 m, held 20 s beside the robot",
+      "stateAgreement": 0.8302581310272217,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 12,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 12,
+      "costStated": true,
+      "falseEvents": 12,
+      "nightRule": null
+     },
+     {
+      "configuration": "walker track off",
+      "stateAgreement": 0.829230010509491,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 0,
+      "falseWithoutAid": 15,
+      "medianTimeToDetectS": 0.40000152587890625,
+      "cost": 15,
+      "costStated": true,
+      "falseEvents": 15,
+      "nightRule": null
+     },
+     {
+      "configuration": "first design (every rule off)",
+      "stateAgreement": 0.7967642545700073,
+      "falls": 30,
+      "fallsDetected": 30,
+      "falseFalls": 0,
+      "trueBedExits": 60,
+      "bedExitsDetected": 60,
+      "falseBedExits": 1,
+      "falseWithoutAid": 85,
+      "medianTimeToDetectS": 0.8000030517578125,
+      "cost": 86,
+      "costStated": true,
+      "falseEvents": 86,
+      "nightRule": null
+     }
+    ]
+   }
+  ]
+ },
+ "models": [
+  {
+   "variant": "fp32",
+   "name": "VigilNet2 FP32",
+   "int8": false,
+   "file": "perception/models/vigilnet_fp32.onnx",
+   "bytes": 3241594,
+   "sha256": "2adc0033dc2d36fa07033a845d059a0bb6dc45f8f2aedf657ee8471376c4c089"
+  },
+  {
+   "variant": "int8",
+   "name": "VigilNet2 INT8 (static PTQ, QDQ, per-channel weights; Percentile, activations UINT8 asymmetric, first and output convs FP32)",
+   "int8": true,
+   "file": "perception/models/vigilnet_int8.onnx",
+   "bytes": 876883,
+   "sha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc"
+  }
+ ],
+ "urFallTrace": {
+  "source": "perception/runs/urfall_trace_int8.jsonl",
+  "variant": "int8",
+  "modelSha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc",
+  "steps": 513,
+  "sequences": 30,
+  "peoplePerStepMedian": 6.0,
+  "peoplePerStepMax": 13,
+  "peoplePerStep": [
+   {
+    "people": 0,
+    "steps": 21
+   },
+   {
+    "people": 1,
+    "steps": 10
+   },
+   {
+    "people": 2,
+    "steps": 14
+   },
+   {
+    "people": 3,
+    "steps": 37
+   },
+   {
+    "people": 4,
+    "steps": 69
+   },
+   {
+    "people": 5,
+    "steps": 78
+   },
+   {
+    "people": 6,
+    "steps": 80
+   },
+   {
+    "people": 7,
+    "steps": 87
+   },
+   {
+    "people": 8,
+    "steps": 57
+   },
+   {
+    "people": 9,
+    "steps": 35
+   },
+   {
+    "people": 10,
+    "steps": 18
+   },
+   {
+    "people": 11,
+    "steps": 5
+   },
+   {
+    "people": 13,
+    "steps": 2
+   }
+  ],
+  "detections": 2936,
+  "detectionsByRole": [
+   {
+    "role": "Resident",
+    "count": 218
+   },
+   {
+    "role": "Staff",
+    "count": 2718
+   }
+  ],
+  "detectionsByPosture": [
+   {
+    "posture": "LyingInBed",
+    "count": 58
+   },
+   {
+    "posture": "LyingOnFloor",
+    "count": 1016
+   },
+   {
+    "posture": "SittingInBed",
+    "count": 1
+   },
+   {
+    "posture": "SittingInChair",
+    "count": 4
+   },
+   {
+    "posture": "SittingOnBedEdge",
+    "count": 1
+   },
+   {
+    "posture": "SittingOnFloor",
+    "count": 350
+   },
+   {
+    "posture": "Standing",
+    "count": 375
+   },
+   {
+    "posture": "Walking",
+    "count": 1131
+   }
+  ],
+  "residentStates": [
+   {
+    "state": "LyingInBed",
+    "steps": 165
+   },
+   {
+    "state": "LyingOnFloor",
+    "steps": 20
+   },
+   {
+    "state": "OutOfView",
+    "steps": 284
+   },
+   {
+    "state": "SittingOnFloor",
+    "steps": 5
+   },
+   {
+    "state": "Standing",
+    "steps": 12
+   },
+   {
+    "state": "Walking",
+    "steps": 24
+   },
+   {
+    "state": "WalkingWithAid",
+    "steps": 3
+   }
+  ]
+ },
+ "rescore": {
+  "source": "perception/models/perception_v2_floor_exit_test.json",
+  "doc": "docs/results/perception_v2_floor_exit_test.md",
+  "commit": "2fc6488",
+  "episodes": 70,
+  "frames": 18644,
+  "frameSource": {
+   "renderedAt": "d6e42e6",
+   "sha256": "114c604989f1df5f7c51f7d0ad83a7fe81ecd3e71f7b50dd79357a6a4095209a",
+   "checkedAt": "2fc6488",
+   "checkedEpisodes": [
+    "ep00",
+    "ep01",
+    "ep02",
+    "ep03",
+    "ep04",
+    "ep05",
+    "ep06"
+   ],
+   "checkedFrames": 1834
+  },
+  "variants": [
+   {
+    "variant": "fp32",
+    "reproduced": false,
+    "off": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 20,
+     "falseEvents": 20,
+     "stateAgreement": 0.8020274639129639,
+     "stateFrames": 18644
+    },
+    "on": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 19,
+     "falseEvents": 19,
+     "stateAgreement": 0.8027247190475464,
+     "stateFrames": 18644
+    },
+    "published": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.4000000059604645,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 15,
+     "stateAgreement": 0.8100000023841858
+    },
+    "framesScored": 18644,
+    "framesDiffer": 123,
+    "onRightOffWrong": 34,
+    "offRightOnWrong": 21,
+    "bothWrong": 68
+   },
+   {
+    "variant": "int8",
+    "reproduced": false,
+    "off": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 19,
+     "falseEvents": 19,
+     "stateAgreement": 0.8044947385787964,
+     "stateFrames": 18644
+    },
+    "on": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 18,
+     "falseEvents": 18,
+     "stateAgreement": 0.8052456378936768,
+     "stateFrames": 18644
+    },
+    "published": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.4000000059604645,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 16,
+     "stateAgreement": 0.8130000233650208
+    },
+    "framesScored": 18644,
+    "framesDiffer": 122,
+    "onRightOffWrong": 34,
+    "offRightOnWrong": 20,
+    "bothWrong": 68
+   }
+  ],
+  "validation": {
+   "doc": "docs/results/perception_v2_validation_head.md",
+   "onOffDoc": "docs/results/perception_v2_floor_exit_val.md",
+   "commit": "2fc6488",
+   "frameSource": {
+    "renderedAt": "d6e42e6",
+    "sha256": "50bef31d4f2f30502ead0c019604d876a9b15cd9024b0269447e66d85cb84915",
+    "checkedAt": "2fc6488",
+    "checkedEpisodes": [
+     "ep00",
+     "ep01",
+     "ep02",
+     "ep03",
+     "ep04",
+     "ep05",
+     "ep06"
+    ],
+    "checkedFrames": 1869
+   },
+   "candidate": {
+    "configuration": "candidate (current defaults)",
+    "cost": 11,
+    "stateAgreement": 0.8232113122940063
+   },
+   "floorExitOff": {
+    "configuration": "floor-exit rule off",
+    "cost": 13,
+    "stateAgreement": 0.832459032535553
+   },
+   "keepsFloorExit": true,
+   "bestChange": {
+    "configuration": "placement Joints",
+    "cost": 10,
+    "stateAgreement": 0.8238061666488647
+   },
+   "fixedPoint": false,
+   "deployed": {
+    "variant": "int8",
+    "off": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 13,
+     "falseEvents": 13,
+     "stateAgreement": 0.832459032535553,
+     "stateFrames": 18491
+    },
+    "on": {
+     "falls": 30,
+     "fallsDetected": 30,
+     "medianTimeToDetectS": 0.40000152587890625,
+     "falseFalls": 0,
+     "trueBedExits": 60,
+     "bedExitsDetected": 60,
+     "falseBedExits": 0,
+     "falseWithoutAid": 11,
+     "falseEvents": 11,
+     "stateAgreement": 0.8232113122940063,
+     "stateFrames": 18491
+    },
+    "floorHeld": {
+     "byKind": {
+      "assisted-return-aid": 81
+     },
+     "frames": 81,
+     "longestS": 5.400000095367432,
+     "runs": 7
+    },
+    "floorMisread": {
+     "frames": 96
+    },
+    "agreeLostByKind": {
+     "assisted-return": 46,
+     "assisted-return-aid": 77,
+     "carer-visit": 0,
+     "chair": 0,
+     "fall": 48,
+     "robot-aid": 0,
+     "up-and-back": 0
+    },
+    "framesScored": 18491,
+    "framesDiffer": 284,
+    "onRightOffWrong": 6,
+    "offRightOnWrong": 177,
+    "bothWrong": 101
+   }
+  },
+  "dated": {
+   "model": "M0",
+   "modelSha256": {
+    "fp32": "ad58e04de2112d0fc4ec569789e87ec0bf26b9a9af116c8b6b16f035a7241293",
+    "int8": "afb194527efa58dcccda418a5d7d10a08754b6879892c993c8c84da39d69ba30"
+   }
+  }
+ }
+}

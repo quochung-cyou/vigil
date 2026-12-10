@@ -1,0 +1,23 @@
+{
+  "durationS": 190.0,
+  "localWallS": 290.674208549,
+  "match": {
+    "breathing_a": 6,
+    "breathing_b": 6,
+    "breathing_identical": 6,
+    "breathing_max_abs_diff_bpm": 0.0,
+    "event_mismatches": [],
+    "events_a": 22,
+    "events_b": 22,
+    "events_equal": 22,
+    "first_perception_divergence_t": null,
+    "first_robot_divergence_t": null,
+    "frames_compared": 1900,
+    "pass": true,
+    "perceived_state_mismatches": 0,
+    "perception_frames": 950,
+    "robot_max_position_diff_m": 0.0
+  },
+  "nodesOs": "linux x86_64",
+  "qnxWallS": 284.073587355
+}

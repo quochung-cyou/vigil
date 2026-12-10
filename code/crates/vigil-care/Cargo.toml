@@ -1,0 +1,20 @@
+[package]
+name = "vigil-care"
+description = "Alarm rules on the device: debounced state changes -> care alerts. Product code: must build for QNX."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+# DeviceEvent goes on the wire as it is (vigil-ecall / vigil-audio -> the care node).
+serde.workspace = true
+
+[features]
+# State export/import for the simulator's checkpoint (vigil-wing, through vigil-nodes): never
+# in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = []
+
+[dev-dependencies]
+# The checkpoint tests' state bytes (feature sim-checkpoint).
+postcard = { version = "1", default-features = false, features = ["use-std"] }

@@ -1,0 +1,11 @@
+[package]
+name = "vigil-provenance"
+description = "The commit, inputs (by content) and command a generated file is stamped with (ledger N-29). Host tooling: no product crate depends on it."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+# The stamp's JSON fields; the tests read tools/provenance/stamp_vectors.json.
+serde_json = "1"

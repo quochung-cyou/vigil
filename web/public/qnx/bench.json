@@ -1,0 +1,113 @@
+{
+  "count": 2000,
+  "results": [
+    {
+      "node": "vigil-ceiling-1",
+      "payloadBytes": 16,
+      "roundTrip": {
+        "max_us": 896.707,
+        "mean_us": 112.279969,
+        "n": 2000,
+        "p50_us": 92.498,
+        "p90_us": 165.141,
+        "p99_us": 239.325
+      }
+    },
+    {
+      "node": "vigil-care",
+      "payloadBytes": 16,
+      "roundTrip": {
+        "max_us": 6655.456,
+        "mean_us": 157.0838,
+        "n": 2000,
+        "p50_us": 149.679,
+        "p90_us": 190.53,
+        "p99_us": 320.585
+      }
+    },
+    {
+      "node": "vigil-robot",
+      "payloadBytes": 16,
+      "roundTrip": {
+        "max_us": 484.685,
+        "mean_us": 116.3910315,
+        "n": 2000,
+        "p50_us": 116.876,
+        "p90_us": 154.163,
+        "p99_us": 232.43
+      }
+    },
+    {
+      "node": "vigil-ceiling-1",
+      "payloadBytes": 1024,
+      "roundTrip": {
+        "max_us": 546.511,
+        "mean_us": 218.1312185,
+        "n": 2000,
+        "p50_us": 204.73,
+        "p90_us": 276.833,
+        "p99_us": 357.782
+      }
+    },
+    {
+      "node": "vigil-care",
+      "payloadBytes": 1024,
+      "roundTrip": {
+        "max_us": 1397.664,
+        "mean_us": 242.668526,
+        "n": 2000,
+        "p50_us": 232.36,
+        "p90_us": 305.514,
+        "p99_us": 408.889
+      }
+    },
+    {
+      "node": "vigil-robot",
+      "payloadBytes": 1024,
+      "roundTrip": {
+        "max_us": 723.78,
+        "mean_us": 181.5655055,
+        "n": 2000,
+        "p50_us": 164.861,
+        "p90_us": 237.034,
+        "p99_us": 329.902
+      }
+    },
+    {
+      "node": "vigil-ceiling-1",
+      "payloadBytes": 16384,
+      "roundTrip": {
+        "max_us": 2099.398,
+        "mean_us": 1196.6974675000001,
+        "n": 2000,
+        "p50_us": 1124.243,
+        "p90_us": 1471.818,
+        "p99_us": 1661.207
+      }
+    },
+    {
+      "node": "vigil-care",
+      "payloadBytes": 16384,
+      "roundTrip": {
+        "max_us": 2963.822,
+        "mean_us": 1641.4828455000002,
+        "n": 2000,
+        "p50_us": 1515.591,
+        "p90_us": 2151.996,
+        "p99_us": 2335.111
+      }
+    },
+    {
+      "node": "vigil-robot",
+      "payloadBytes": 16384,
+      "roundTrip": {
+        "max_us": 4555.467,
+        "mean_us": 1190.5257725,
+        "n": 2000,
+        "p50_us": 1109.493,
+        "p90_us": 1437.534,
+        "p99_us": 1640.112
+      }
+    }
+  ]
+}

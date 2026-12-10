@@ -1,0 +1,587 @@
+{
+ "format": "vigil-skin-nist/1",
+ "generator": "tools/optics/skin_nist.py",
+ "source": {
+  "paper": "Cooksey CC, Allen DW, Tsai BK (2017) Reference Data Set of Human Skin Reflectance. J Res NIST 122:26, https://doi.org/10.6028/jres.122.026",
+  "dataDoi": "https://doi.org/10.18434/M38597",
+  "url": "https://s3.amazonaws.com/nist-midas/1832_Data_JResNIST_skinrefl%20v3.txt",
+  "sha256": "ce9aac735d9d83b4b874b98d45f1ebda682cdc0e652f804efe00ab2fce0c25d9",
+  "site": "inside of the right forearm, a sun-protected site: exposed skin (face, hands) may run a little darker; no correction is applied, as no source gives one",
+  "geometry": "8°/hemispherical (directional-hemispherical) reflectance factor: hemispherical detection collects the specular reflection too (no specular exclusion is described), so this is the total reflectance; a renderer with a separate specular lobe must take that lobe's hemispherical reflectance off it",
+  "expandedUncertaintyK2": 0.0048,
+  "measurand": "8°/hemispherical reflectance factor, inside of the right forearm, mean of 3 scans"
+ },
+ "weighting": "SFH 4715AS relative spectral emission (code/crates/vigil-optics/data/sfh4715as.json)",
+ "subjects": 100,
+ "nirRange": {
+  "min": 0.4848,
+  "p10": 0.5574,
+  "median": 0.6068,
+  "p90": 0.643,
+  "max": 0.6649
+ },
+ "choices": {
+  "skin_light": {
+   "albedo": 0.638,
+   "rule": "median LED-weighted reflectance of the 20 subjects with the lightest skin (mean 400-700 nm reflectance), measured on the inside of the right forearm",
+   "subjects": [
+    "Subject 92",
+    "Subject 50",
+    "Subject 89",
+    "Subject 54",
+    "Subject 35",
+    "Subject 21",
+    "Subject 13",
+    "Subject 63",
+    "Subject 95",
+    "Subject 77",
+    "Subject 2",
+    "Subject 16",
+    "Subject 56",
+    "Subject 23",
+    "Subject 74",
+    "Subject 22",
+    "Subject 30",
+    "Subject 88",
+    "Subject 14",
+    "Subject 42"
+   ],
+   "visibleRange": [
+    0.4206,
+    0.4775
+   ]
+  },
+  "skin_dark": {
+   "albedo": 0.566,
+   "rule": "median LED-weighted reflectance of the 20 subjects with the darkest skin (mean 400-700 nm reflectance), measured on the inside of the right forearm",
+   "subjects": [
+    "Subject 44",
+    "Subject 6",
+    "Subject 98",
+    "Subject 17",
+    "Subject 61",
+    "Subject 72",
+    "Subject 41",
+    "Subject 8",
+    "Subject 96",
+    "Subject 70",
+    "Subject 39",
+    "Subject 37",
+    "Subject 3",
+    "Subject 90",
+    "Subject 29",
+    "Subject 84",
+    "Subject 9",
+    "Subject 76",
+    "Subject 85",
+    "Subject 97"
+   ],
+   "visibleRange": [
+    0.1529,
+    0.3458
+   ]
+  }
+ },
+ "table": [
+  {
+   "subject": "Subject 44",
+   "nir": 0.4848,
+   "visible": 0.1529
+  },
+  {
+   "subject": "Subject 6",
+   "nir": 0.5407,
+   "visible": 0.1815
+  },
+  {
+   "subject": "Subject 98",
+   "nir": 0.5365,
+   "visible": 0.1944
+  },
+  {
+   "subject": "Subject 17",
+   "nir": 0.5671,
+   "visible": 0.2073
+  },
+  {
+   "subject": "Subject 61",
+   "nir": 0.5525,
+   "visible": 0.2318
+  },
+  {
+   "subject": "Subject 72",
+   "nir": 0.571,
+   "visible": 0.2417
+  },
+  {
+   "subject": "Subject 41",
+   "nir": 0.5189,
+   "visible": 0.2439
+  },
+  {
+   "subject": "Subject 8",
+   "nir": 0.6128,
+   "visible": 0.2677
+  },
+  {
+   "subject": "Subject 96",
+   "nir": 0.6014,
+   "visible": 0.2934
+  },
+  {
+   "subject": "Subject 70",
+   "nir": 0.5749,
+   "visible": 0.3008
+  },
+  {
+   "subject": "Subject 39",
+   "nir": 0.5443,
+   "visible": 0.3133
+  },
+  {
+   "subject": "Subject 37",
+   "nir": 0.5394,
+   "visible": 0.3267
+  },
+  {
+   "subject": "Subject 3",
+   "nir": 0.5644,
+   "visible": 0.3297
+  },
+  {
+   "subject": "Subject 90",
+   "nir": 0.6116,
+   "visible": 0.3299
+  },
+  {
+   "subject": "Subject 29",
+   "nir": 0.5276,
+   "visible": 0.33
+  },
+  {
+   "subject": "Subject 84",
+   "nir": 0.5649,
+   "visible": 0.3318
+  },
+  {
+   "subject": "Subject 9",
+   "nir": 0.607,
+   "visible": 0.336
+  },
+  {
+   "subject": "Subject 76",
+   "nir": 0.5977,
+   "visible": 0.345
+  },
+  {
+   "subject": "Subject 85",
+   "nir": 0.6144,
+   "visible": 0.3457
+  },
+  {
+   "subject": "Subject 97",
+   "nir": 0.6159,
+   "visible": 0.3458
+  },
+  {
+   "subject": "Subject 99",
+   "nir": 0.6066,
+   "visible": 0.3461
+  },
+  {
+   "subject": "Subject 31",
+   "nir": 0.6018,
+   "visible": 0.3512
+  },
+  {
+   "subject": "Subject 57",
+   "nir": 0.6001,
+   "visible": 0.3544
+  },
+  {
+   "subject": "Subject 27",
+   "nir": 0.5616,
+   "visible": 0.3548
+  },
+  {
+   "subject": "Subject 75",
+   "nir": 0.5678,
+   "visible": 0.3556
+  },
+  {
+   "subject": "Subject 45",
+   "nir": 0.5619,
+   "visible": 0.3581
+  },
+  {
+   "subject": "Subject 34",
+   "nir": 0.5617,
+   "visible": 0.3629
+  },
+  {
+   "subject": "Subject 87",
+   "nir": 0.5834,
+   "visible": 0.365
+  },
+  {
+   "subject": "Subject 28",
+   "nir": 0.614,
+   "visible": 0.3651
+  },
+  {
+   "subject": "Subject 40",
+   "nir": 0.5966,
+   "visible": 0.3664
+  },
+  {
+   "subject": "Subject 64",
+   "nir": 0.6025,
+   "visible": 0.3664
+  },
+  {
+   "subject": "Subject 49",
+   "nir": 0.6043,
+   "visible": 0.3675
+  },
+  {
+   "subject": "Subject 33",
+   "nir": 0.5574,
+   "visible": 0.3698
+  },
+  {
+   "subject": "Subject 58",
+   "nir": 0.5865,
+   "visible": 0.3706
+  },
+  {
+   "subject": "Subject 32",
+   "nir": 0.5947,
+   "visible": 0.3722
+  },
+  {
+   "subject": "Subject 26",
+   "nir": 0.5948,
+   "visible": 0.3738
+  },
+  {
+   "subject": "Subject 38",
+   "nir": 0.5935,
+   "visible": 0.3742
+  },
+  {
+   "subject": "Subject 7",
+   "nir": 0.5868,
+   "visible": 0.3748
+  },
+  {
+   "subject": "Subject 18",
+   "nir": 0.6209,
+   "visible": 0.3755
+  },
+  {
+   "subject": "Subject 73",
+   "nir": 0.6286,
+   "visible": 0.3757
+  },
+  {
+   "subject": "Subject 11",
+   "nir": 0.5865,
+   "visible": 0.3771
+  },
+  {
+   "subject": "Subject 46",
+   "nir": 0.588,
+   "visible": 0.3812
+  },
+  {
+   "subject": "Subject 10",
+   "nir": 0.599,
+   "visible": 0.3833
+  },
+  {
+   "subject": "Subject 24",
+   "nir": 0.6044,
+   "visible": 0.3849
+  },
+  {
+   "subject": "Subject 1",
+   "nir": 0.5911,
+   "visible": 0.3851
+  },
+  {
+   "subject": "Subject 94",
+   "nir": 0.6094,
+   "visible": 0.3865
+  },
+  {
+   "subject": "Subject 71",
+   "nir": 0.5889,
+   "visible": 0.3889
+  },
+  {
+   "subject": "Subject 55",
+   "nir": 0.6481,
+   "visible": 0.3899
+  },
+  {
+   "subject": "Subject 91",
+   "nir": 0.6215,
+   "visible": 0.3929
+  },
+  {
+   "subject": "Subject 20",
+   "nir": 0.5984,
+   "visible": 0.3932
+  },
+  {
+   "subject": "Subject 68",
+   "nir": 0.6023,
+   "visible": 0.3944
+  },
+  {
+   "subject": "Subject 83",
+   "nir": 0.5569,
+   "visible": 0.3982
+  },
+  {
+   "subject": "Subject 59",
+   "nir": 0.6185,
+   "visible": 0.3993
+  },
+  {
+   "subject": "Subject 65",
+   "nir": 0.6228,
+   "visible": 0.3993
+  },
+  {
+   "subject": "Subject 82",
+   "nir": 0.6271,
+   "visible": 0.3995
+  },
+  {
+   "subject": "Subject 93",
+   "nir": 0.5998,
+   "visible": 0.4011
+  },
+  {
+   "subject": "Subject 69",
+   "nir": 0.6145,
+   "visible": 0.4022
+  },
+  {
+   "subject": "Subject 4",
+   "nir": 0.6288,
+   "visible": 0.4036
+  },
+  {
+   "subject": "Subject 78",
+   "nir": 0.5866,
+   "visible": 0.4039
+  },
+  {
+   "subject": "Subject 15",
+   "nir": 0.6218,
+   "visible": 0.404
+  },
+  {
+   "subject": "Subject 25",
+   "nir": 0.5543,
+   "visible": 0.4055
+  },
+  {
+   "subject": "Subject 81",
+   "nir": 0.6283,
+   "visible": 0.4057
+  },
+  {
+   "subject": "Subject 66",
+   "nir": 0.5727,
+   "visible": 0.407
+  },
+  {
+   "subject": "Subject 67",
+   "nir": 0.6001,
+   "visible": 0.4088
+  },
+  {
+   "subject": "Subject 48",
+   "nir": 0.6209,
+   "visible": 0.4091
+  },
+  {
+   "subject": "Subject 51",
+   "nir": 0.6096,
+   "visible": 0.4095
+  },
+  {
+   "subject": "Subject 52",
+   "nir": 0.608,
+   "visible": 0.4117
+  },
+  {
+   "subject": "Subject 5",
+   "nir": 0.6523,
+   "visible": 0.4118
+  },
+  {
+   "subject": "Subject 43",
+   "nir": 0.6007,
+   "visible": 0.4118
+  },
+  {
+   "subject": "Subject 62",
+   "nir": 0.6113,
+   "visible": 0.412
+  },
+  {
+   "subject": "Subject 60",
+   "nir": 0.6071,
+   "visible": 0.4132
+  },
+  {
+   "subject": "Subject 19",
+   "nir": 0.5885,
+   "visible": 0.4152
+  },
+  {
+   "subject": "Subject 100",
+   "nir": 0.6079,
+   "visible": 0.4155
+  },
+  {
+   "subject": "Subject 12",
+   "nir": 0.6334,
+   "visible": 0.4176
+  },
+  {
+   "subject": "Subject 53",
+   "nir": 0.6616,
+   "visible": 0.4186
+  },
+  {
+   "subject": "Subject 36",
+   "nir": 0.6369,
+   "visible": 0.4189
+  },
+  {
+   "subject": "Subject 80",
+   "nir": 0.6235,
+   "visible": 0.4192
+  },
+  {
+   "subject": "Subject 86",
+   "nir": 0.6183,
+   "visible": 0.4193
+  },
+  {
+   "subject": "Subject 47",
+   "nir": 0.6269,
+   "visible": 0.4197
+  },
+  {
+   "subject": "Subject 79",
+   "nir": 0.6083,
+   "visible": 0.4203
+  },
+  {
+   "subject": "Subject 92",
+   "nir": 0.6415,
+   "visible": 0.4206
+  },
+  {
+   "subject": "Subject 50",
+   "nir": 0.6549,
+   "visible": 0.4217
+  },
+  {
+   "subject": "Subject 89",
+   "nir": 0.6388,
+   "visible": 0.4224
+  },
+  {
+   "subject": "Subject 54",
+   "nir": 0.6181,
+   "visible": 0.4226
+  },
+  {
+   "subject": "Subject 35",
+   "nir": 0.621,
+   "visible": 0.4232
+  },
+  {
+   "subject": "Subject 21",
+   "nir": 0.6115,
+   "visible": 0.4236
+  },
+  {
+   "subject": "Subject 13",
+   "nir": 0.6159,
+   "visible": 0.4239
+  },
+  {
+   "subject": "Subject 63",
+   "nir": 0.6028,
+   "visible": 0.4265
+  },
+  {
+   "subject": "Subject 95",
+   "nir": 0.6005,
+   "visible": 0.4282
+  },
+  {
+   "subject": "Subject 77",
+   "nir": 0.6394,
+   "visible": 0.4363
+  },
+  {
+   "subject": "Subject 2",
+   "nir": 0.6528,
+   "visible": 0.4456
+  },
+  {
+   "subject": "Subject 16",
+   "nir": 0.616,
+   "visible": 0.4466
+  },
+  {
+   "subject": "Subject 56",
+   "nir": 0.643,
+   "visible": 0.4473
+  },
+  {
+   "subject": "Subject 23",
+   "nir": 0.6564,
+   "visible": 0.4483
+  },
+  {
+   "subject": "Subject 74",
+   "nir": 0.6375,
+   "visible": 0.4485
+  },
+  {
+   "subject": "Subject 22",
+   "nir": 0.6489,
+   "visible": 0.4486
+  },
+  {
+   "subject": "Subject 30",
+   "nir": 0.6141,
+   "visible": 0.4554
+  },
+  {
+   "subject": "Subject 88",
+   "nir": 0.6649,
+   "visible": 0.4621
+  },
+  {
+   "subject": "Subject 14",
+   "nir": 0.6306,
+   "visible": 0.4669
+  },
+  {
+   "subject": "Subject 42",
+   "nir": 0.644,
+   "visible": 0.4775
+  }
+ ]
+}

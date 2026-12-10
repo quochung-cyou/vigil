@@ -1,0 +1,533 @@
+{
+  "about": "Breathing support lift per clip (vigil-body breath::support_lift): metres the figure rises per metre of rib-cage and abdomen excursion so the skin resting on the support is not pushed into it. Written by `vigil_body breath`.",
+  "characters": {
+    "caregiver": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        0.0,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.6382,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.5355,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.6374,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "caregiver_2": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        0.0002,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.6381,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.5345,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.6361,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "caregiver_male": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        0.004,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.5904,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.4947,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.5897,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        0.0,
+        0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "resident_female": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        0.0018,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.5472,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.4921,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.5523,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "resident_female_2": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.5132,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.4146,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.5126,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "resident_female_3": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.6522,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.5109,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.6522,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "resident_male": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.5826,
+        -0.0
+      ],
+      "LyingOnFloor": [
+        0.5376,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.5668,
+        -0.0
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    },
+    "resident_male_2": {
+      "KneelToHelp": [
+        0.0,
+        0.0
+      ],
+      "Kneeling": [
+        0.0,
+        0.0
+      ],
+      "LyingInBed": [
+        0.0013,
+        -0.0
+      ],
+      "LyingLeft": [
+        0.6119,
+        0.0003
+      ],
+      "LyingOnFloor": [
+        0.5507,
+        -0.0
+      ],
+      "LyingProne": [
+        1.0,
+        1.0
+      ],
+      "LyingRight": [
+        0.6113,
+        0.0003
+      ],
+      "SittingInBed": [
+        -0.0,
+        -0.0
+      ],
+      "SittingInChair": [
+        0.0,
+        0.0
+      ],
+      "SittingOnBedEdge": [
+        0.0,
+        0.0
+      ],
+      "SittingOnFloor": [
+        -0.0,
+        -0.0
+      ],
+      "Standing": [
+        0.0,
+        0.0
+      ],
+      "StandingUpright": [
+        0.0,
+        0.0
+      ],
+      "Walking": [
+        0.0,
+        0.0
+      ],
+      "WalkingBrisk": [
+        0.0,
+        0.0
+      ],
+      "WalkingWithAid": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

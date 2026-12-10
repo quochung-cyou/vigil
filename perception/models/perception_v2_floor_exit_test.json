@@ -1,0 +1,332 @@
+{
+  "commit": "2fc6488",
+  "configurations": {
+    "off": "PerceptionConfig { decode: DecodeConfig { split_head_cells: 4.0, split_family_share: 0.2 }, gate_px: 48.0, gate_m: inf, state: StateConfig { confirm_frames: 5, floor_confirm_frames: 3, implausible_confirm_frames: 5, gone_frames: 3, bathroom_door_m: 1.0, floor_exit: false, rise_min_frames: 16, floor_exit_escape_frames: 50 }, with_aid_m: 0.9, aid_adjacent_px: 12.0, aid_hold_s: 1.5, walker: WalkerConfig { continuity_m: 0.8, occluded_hold_s: 10.0 }, placement: TorsoPlane, identity: IdentityConfig { hold_s: 5.0, handover_px: 64.0, door_staff_m: -1.0 } }",
+    "on": "PerceptionConfig { decode: DecodeConfig { split_head_cells: 4.0, split_family_share: 0.2 }, gate_px: 48.0, gate_m: inf, state: StateConfig { confirm_frames: 5, floor_confirm_frames: 3, implausible_confirm_frames: 5, gone_frames: 3, bathroom_door_m: 1.0, floor_exit: true, rise_min_frames: 16, floor_exit_escape_frames: 50 }, with_aid_m: 0.9, aid_adjacent_px: 12.0, aid_hold_s: 1.5, walker: WalkerConfig { continuity_m: 0.8, occluded_hold_s: 10.0 }, placement: TorsoPlane, identity: IdentityConfig { hold_s: 5.0, handover_px: 64.0, door_staff_m: -1.0 } }"
+  },
+  "episodes": 70,
+  "frameSource": {
+    "checkedAt": "2fc6488",
+    "checkedEpisodes": [
+      "ep00",
+      "ep01",
+      "ep02",
+      "ep03",
+      "ep04",
+      "ep05",
+      "ep06"
+    ],
+    "checkedFrames": 1834,
+    "identical": true,
+    "renderedAt": "d6e42e6",
+    "sha256": "114c604989f1df5f7c51f7d0ad83a7fe81ecd3e71f7b50dd79357a6a4095209a"
+  },
+  "frames": 18644,
+  "seedBase": 9000,
+  "set": "test",
+  "uncommittedChanges": false,
+  "variants": [
+    {
+      "agreeLostByKind": {
+        "assisted-return": -2,
+        "assisted-return-aid": 10,
+        "carer-visit": 0,
+        "chair": 0,
+        "fall": -21,
+        "robot-aid": 0,
+        "up-and-back": 0
+      },
+      "bothWrong": 68,
+      "episodesChanged": [
+        {
+          "changes": [
+            "frames = truth 160 → 165 of 231"
+          ],
+          "episode": "ep07 (fall, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 295 → 294 of 375"
+          ],
+          "episode": "ep10 (assisted-return, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 209 → 212 of 352"
+          ],
+          "episode": "ep12 (assisted-return-aid, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 225 → 230 of 344"
+          ],
+          "episode": "ep19 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 285 → 272 of 343"
+          ],
+          "episode": "ep33 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 152 → 161 of 228"
+          ],
+          "episode": "ep35 (fall, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 311 → 316 of 384"
+          ],
+          "episode": "ep38 (assisted-return, training arrangement)"
+        },
+        {
+          "changes": [
+            "false 'without aid' 1 → 0",
+            "frames = truth 253 → 248 of 320"
+          ],
+          "episode": "ep47 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 168 → 175 of 243"
+          ],
+          "episode": "ep56 (fall, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 299 → 298 of 352"
+          ],
+          "episode": "ep59 (assisted-return, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 272 → 271 of 343"
+          ],
+          "episode": "ep66 (assisted-return, training arrangement)"
+        }
+      ],
+      "floorHeld": {
+        "byKind": {
+          "assisted-return": 3,
+          "assisted-return-aid": 18
+        },
+        "frames": 21,
+        "longestS": 1.600000023841858,
+        "runs": 6
+      },
+      "floorMisread": {
+        "frames": 0
+      },
+      "framesDiffer": 123,
+      "framesScored": 18644,
+      "model": "VigilNet2 FP32",
+      "modelSha256": "ad58e04de2112d0fc4ec569789e87ec0bf26b9a9af116c8b6b16f035a7241293",
+      "off": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 20,
+        "falseFalls": 0,
+        "falseWithoutAid": 20,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 14953,
+        "stateAgreement": 0.8020274639129639,
+        "stateFrames": 18644,
+        "trueBedExits": 60
+      },
+      "offRightOnWrong": 21,
+      "offRightReads": {
+        "LyingOnFloor for Standing": 10,
+        "LyingOnFloor for WalkingWithAid": 8,
+        "SittingOnFloor for Standing": 3
+      },
+      "on": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 19,
+        "falseFalls": 0,
+        "falseWithoutAid": 19,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 14966,
+        "stateAgreement": 0.8027247190475464,
+        "stateFrames": 18644,
+        "trueBedExits": 60
+      },
+      "onRightOffWrong": 34,
+      "published": {
+        "bedExitsDetected": 60,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseFalls": 0,
+        "falseWithoutAid": 15,
+        "medianTimeToDetectS": 0.4000000059604645,
+        "source": "../web/public/perception/report.json",
+        "stateAgreement": 0.8100000023841858,
+        "trueBedExits": 60
+      },
+      "reproduced": false,
+      "variant": "fp32"
+    },
+    {
+      "agreeLostByKind": {
+        "assisted-return": -3,
+        "assisted-return-aid": 10,
+        "carer-visit": 0,
+        "chair": 0,
+        "fall": -21,
+        "robot-aid": 0,
+        "up-and-back": 0
+      },
+      "bothWrong": 68,
+      "episodesChanged": [
+        {
+          "changes": [
+            "frames = truth 160 → 165 of 231"
+          ],
+          "episode": "ep07 (fall, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 209 → 212 of 352"
+          ],
+          "episode": "ep12 (assisted-return-aid, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 225 → 230 of 344"
+          ],
+          "episode": "ep19 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 285 → 272 of 343"
+          ],
+          "episode": "ep33 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 152 → 161 of 228"
+          ],
+          "episode": "ep35 (fall, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 311 → 316 of 384"
+          ],
+          "episode": "ep38 (assisted-return, training arrangement)"
+        },
+        {
+          "changes": [
+            "false 'without aid' 1 → 0",
+            "frames = truth 255 → 250 of 320"
+          ],
+          "episode": "ep47 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 168 → 175 of 243"
+          ],
+          "episode": "ep56 (fall, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 299 → 298 of 352"
+          ],
+          "episode": "ep59 (assisted-return, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 272 → 271 of 343"
+          ],
+          "episode": "ep66 (assisted-return, training arrangement)"
+        }
+      ],
+      "floorHeld": {
+        "byKind": {
+          "assisted-return": 2,
+          "assisted-return-aid": 18
+        },
+        "frames": 20,
+        "longestS": 1.600000023841858,
+        "runs": 5
+      },
+      "floorMisread": {
+        "frames": 0
+      },
+      "framesDiffer": 122,
+      "framesScored": 18644,
+      "model": "VigilNet2 INT8 (static PTQ, QDQ, per-channel weights; Percentile, activations UINT8 asymmetric, first and output convs FP32)",
+      "modelSha256": "afb194527efa58dcccda418a5d7d10a08754b6879892c993c8c84da39d69ba30",
+      "off": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 19,
+        "falseFalls": 0,
+        "falseWithoutAid": 19,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 14999,
+        "stateAgreement": 0.8044947385787964,
+        "stateFrames": 18644,
+        "trueBedExits": 60
+      },
+      "offRightOnWrong": 20,
+      "offRightReads": {
+        "LyingOnFloor for Standing": 10,
+        "LyingOnFloor for WalkingWithAid": 8,
+        "SittingOnFloor for Standing": 2
+      },
+      "on": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 18,
+        "falseFalls": 0,
+        "falseWithoutAid": 18,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 15013,
+        "stateAgreement": 0.8052456378936768,
+        "stateFrames": 18644,
+        "trueBedExits": 60
+      },
+      "onRightOffWrong": 34,
+      "published": {
+        "bedExitsDetected": 60,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseFalls": 0,
+        "falseWithoutAid": 16,
+        "medianTimeToDetectS": 0.4000000059604645,
+        "source": "../web/public/perception/report.json",
+        "stateAgreement": 0.8130000233650208,
+        "trueBedExits": 60
+      },
+      "reproduced": false,
+      "variant": "int8"
+    }
+  ]
+}

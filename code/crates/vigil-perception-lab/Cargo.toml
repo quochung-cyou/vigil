@@ -1,0 +1,31 @@
+[package]
+name = "vigil-perception-lab"
+description = "Simulator-side tools for the room-node perception: labelled IR datasets, held-out episodes, scoring"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-contract = { path = "../vigil-contract" }
+vigil-optics = { path = "../vigil-optics", features = ["gpu"] }
+# G*'s truth oracle (g::GSTAR, lab-oracle), for the G-F replay only; this crate never ships.
+vigil-perception = { path = "../vigil-perception", features = ["lab-oracle"] }
+vigil-hw = { path = "../vigil-hw" }
+vigil-world = { path = "../vigil-world" }
+vigil-care = { path = "../vigil-care" }
+vigil-body = { path = "../vigil-body" }
+# The residents' habits with the bathroom door (residents::roster, BathDoorHabit).
+vigil-day = { path = "../vigil-day" }
+# The walker's poses (walker_poses: vigil-world footprint and vigil-day approaches take Pose2).
+vigil-nav = { path = "../vigil-nav" }
+# The command and the paths a generated page records, without machine paths.
+vigil-provenance = { path = "../vigil-provenance" }
+serde.workspace = true
+serde_json = "1"
+rand.workspace = true
+rand_chacha.workspace = true
+rayon = "1"
+png = "0.18"
+sha2 = "0.10"

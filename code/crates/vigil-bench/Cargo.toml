@@ -1,0 +1,11 @@
+[package]
+name = "vigil-bench"
+description = "Simulation harnesses, regression tests and sweep tools (Linux only): product code driven by the physics simulator."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-radar.workspace = true
+vigil-sim.workspace = true

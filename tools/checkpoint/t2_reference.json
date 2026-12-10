@@ -1,0 +1,83 @@
+{
+  "about": [
+    "T2's registration: the recorder's kill-and-resume test (the checkpoint-equivalence design, T2), as the A1b decision list's item 8 has it (coordinator, 2026-11-19).",
+    "Fixed in row B47 on 2026-11-20 and amended the same day (history), before any T2 run, before any landing-tree run and before any simulation, the way A1a's windows were fixed (vigil-wing tests/checkpoint_resume.rs header). Nothing here is chosen after a run is seen.",
+    "tools/checkpoint/kill_resume.py (row A1b) reads this file: it takes the window, the plan check, the ticks and the predicate from it, applies windowRule with tools/checkpoint/t2_window.py, and prints this file's path and sha256 on its checkpoint: line."
+  ],
+  "history": [
+    {
+      "registered": "2026-11-20T07:06:03Z",
+      "sha256": "e7252340328c9942b0b34d46a96ee51ca8a35f45de2b63ead2caf3758b99f56c",
+      "window": "03:13, 120 s (the design's window, as written)"
+    },
+    {
+      "amended": "2026-11-20T07:46:25Z",
+      "by": "the coordinator, 2026-11-20 (decision 2, option (b)), relayed by CAREHOME",
+      "why": "On the stack's plan the 120 s window has no arrival inside it: every resident is in bed from 03:13:00, and apt-7's first arrival, the bathroom at 03:15:08 (128 s), comes 8 s after its end. apt-5's fall at 113.5 s, in the design's run at b57851a, went with B40. A quiet window tests eight sleepers' state and nothing that moves.",
+      "how": "The window's length is now set by rule (windowRule), applied by tools/checkpoint/t2_window.py to the 600 s plan. --plan-only simulates nothing: it prints each apartment's schedule, an input of the run, so nothing is chosen after a run is seen.",
+      "window": "03:13, 180 s (windowRule)"
+    }
+  ],
+  "window": {
+    "recorder": "vigil_wing_record",
+    "args": ["--date", "2026-11-18", "--routine-window", "03:13", "180", "--day", "8", "--detail", "full", "--force"],
+    "why": "The design's window, the d8-0313 routine window (recorded at b57851a for 600 s: vigil_wing_record --date 2026-11-18 --routine-window 03:13 600 --day 8 --detail full --force), from 03:13, its length set by windowRule. --force as that run had it: the story check of a window cut short may fail, and T2 compares the files, not the story.",
+    "limit": "Under this rule the kill can land before the movement: --plan-only prints arrivals, not departures, so apt-7 may still be in bed at 60 s and rise after. T2 then shows that a resumed run reproduces a transition scheduled after the kill; it does not show that motion in flight at the kill survives. A mid-walk kill is the stronger variant. It is not required now; it is listed for A1b's design, if --plan-only ever prints departures."
+  },
+  "windowRule": {
+    "rule": "The window is the day-8 routine window from 03:13 whose length is the smallest of 120, 180, ..., 600 s (60 s steps) at which some apartment's arrival in the 600 s plan (planCheck.long's --plan-only, read as printed: whole seconds after 03:13:00) lies at least marginS after the kill tick and at least marginS before the window's end: killS + marginS <= t <= length - marginS, both inclusive. If no length qualifies, T2 stops and reports, with no widening and no other start time (A1a's Amendment 4 (d)). The chosen length's own plan must then pass the planCheck, or T2 stops. At C1 the function is applied again to the stack's plan; if it gives another length, that length is used and recorded; nobody picks one.",
+    "marginS": 8,
+    "lengthsS": {"from": 120, "to": 600, "step": 60},
+    "function": {
+      "path": "tools/checkpoint/t2_window.py",
+      "sha256": "b06e640b217da6b0828116fcb600344dba5b1ab1514063358851869042f6c68a",
+      "commands": [
+        "python3 -I tools/checkpoint/t2_window.py length PLAN_600",
+        "python3 -I tools/checkpoint/t2_window.py plan-check PLAN_SHORT PLAN_600"
+      ]
+    },
+    "plan": {
+      "args": ["--date", "2026-11-18", "--routine-window", "03:13", "600", "--day", "8", "--plan-only"],
+      "sha256": "e07416312cb44625e63e2c424f5c47c1ed54ec48c1ea371cdbfe74bb13613051",
+      "lines": [
+        "apt-1 (seed 8011, walking aid): 03:13:00 Bed",
+        "apt-2 (seed 8021, no walking aid): 03:13:00 Bed",
+        "apt-3 (seed 8031, walking aid): 03:13:00 Bed",
+        "apt-4 (seed 8041, no walking aid): 03:13:00 Bed",
+        "apt-5 (seed 8051, walking aid): 03:13:00 Bed",
+        "apt-6 (seed 8061, no walking aid): 03:13:00 Bed",
+        "apt-7 (seed 8071, walking aid): 03:13:00 Bed, 03:15:08 Bathroom, 03:21:24 Bed",
+        "apt-8 (seed 8081, no walking aid): 03:13:00 Bed"
+      ]
+    },
+    "derivedS": 180,
+    "derivedBy": "t2_window.py length on that plan (the registration still at 120 s): \"t2 window: 180 s from 03:13 (apt-7's arrival at 128 s, 03:15:08 Bathroom, in [68, 172] s)\". At 120 s it lies past 112 s."
+  },
+  "planCheck": {
+    "short": ["--date", "2026-11-18", "--routine-window", "03:13", "180", "--day", "8", "--plan-only"],
+    "long": ["--date", "2026-11-18", "--routine-window", "03:13", "600", "--day", "8", "--plan-only"],
+    "rule": "Before run A, the chosen length's plan (short) and the 600 s plan (long) are printed with --plan-only, which simulates nothing. For every apartment, its line in the short plan must equal its line in the long plan with the arrivals at or after the window's end left out: the same seed, the same walking aid, the same places at the same times. If an apartment's lines differ, T2 stops and reports both; no other window is taken without the coordinator. t2_window.py plan-check applies it."
+  },
+  "ticks": {
+    "checkpointEveryS": 30,
+    "checkpointsS": [30, 60, 90],
+    "killS": 60,
+    "runs": "A: no checkpoints. B: --checkpoint-every 30, killed by PID right after its checkpoint: line at the kill tick, then resumed (--resume): B'. C: --checkpoint-every 30, not killed."
+  },
+  "liveness": {
+    "flag": "ceiling_trace_open",
+    "reading": "any apartment",
+    "predicate": "At the kill tick, on run A, ceiling_trace_open (vigil-world Liveness) holds in at least one apartment, read as A1a's points read a flag (any).",
+    "why": "By rule, not from a run: it is the flag A1a's second Full point was set on by its rule (Amendment 2: the first step at which ceiling_trace_open is live in any apartment, step 1006, 10.06 s). An open trace segment is state the ceiling radar's pipeline must carry across the kill, and the kill tick is 49.94 s past its earliest opening.",
+    "read": "Every Liveness flag of every apartment at 30, 60 and 90 s of run A, printed on A's log (A1b's; it may change neither A's files nor its recorded command). All are recorded with A's log sha256, as coverage; only ceiling_trace_open is the predicate.",
+    "moveRule": "A1a's Amendment 4, as it moves a point: if the predicate fails at the kill tick, the kill tick is the first later checkpoint tick at which it holds with a tail of at least 8 s (90 s). The record gives the old and the new tick, the flag that failed and A's log sha256. If no tick qualifies, T2 stops and reports: no other shift, no widening."
+  },
+  "reference": "At C1, run A runs first and is checked first: the window by windowRule, the plan check, then the predicate on its log. Its events (each apartment's CareEvents in its night log: t, kind, message), with A's log sha256, are recorded as T2's reference before B or C runs; they are never chosen after B' or C is seen. The events the design lists at b57851a are stale (the layout moved, B40 removed the walker errand) and are not used.",
+  "outDirs": "A, B (and B') and C each write into a folder outside the tree whose last component is wing-t2, the same for all three: for a path outside the tree that component is all the recorded command keeps (vigil-provenance). No --site-dir.",
+  "pass": [
+    "vigil_run_diff A_OUT B_OUT --resumed b exits 0: B' equals A but for resumedFrom, which every manifest entry of B' carries.",
+    "vigil_run_diff A_OUT C_OUT exits 0: C, checkpointed and never resumed, equals A, with no resumedFrom.",
+    "Each comparison's log and its --json report, with their sha256, go in the C1 record."
+  ],
+  "cost": "3 runs of 180 s at Full, about 17 to 20 s of wall time per simulated second: about 2.5 to 3 h of wall time."
+}

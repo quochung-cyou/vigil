@@ -1,0 +1,25 @@
+[package]
+name = "vigil-hil"
+description = "Host side of hardware-in-the-loop runs: feeds simulator sensor data and recorded product inputs to the Vigil nodes (in-process, Linux processes, or QNX in QEMU) and compares the outputs."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+vigil-core.workspace = true
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-care = { path = "../vigil-care" }
+vigil-radar.workspace = true
+vigil-sim.workspace = true
+vigil-nav = { path = "../vigil-nav" }
+# The node's wheel odometry model and track (vigil-mapping odom.rs), which the resim's odometry inverts.
+vigil-mapping = { path = "../vigil-mapping" }
+vigil-robot = { path = "../vigil-robot" }
+# The room node's head of a person on the floor, which the standoff replay sends the robot.
+vigil-perception = { path = "../vigil-perception" }
+vigil-contract = { path = "../vigil-contract" }
+vigil-world = { path = "../vigil-world" }
+vigil-wing = { path = "../vigil-wing" }

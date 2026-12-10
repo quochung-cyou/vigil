@@ -1,0 +1,28 @@
+[package]
+name = "vigil-sitelink"
+description = "The site link's device end: a site device (robot, room node) keeps its outputs, maps and heartbeat in its own outbox and forwards them to the site gateway over Noise IK; the vigil-sitelink process and its client API."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+vigil-contract = { path = "../vigil-contract" }
+vigil-ipc = { path = "../vigil-ipc" }
+vigil-link = { path = "../vigil-link" }
+# The device's own outbox and map slot: the same store as the gateway's.
+vigil-uplink = { path = "../vigil-uplink" }
+serde_json = "1"
+
+[dev-dependencies]
+# The tests run two devices and a gateway against Vigil Cloud itself (router, ingest, private Postgres).
+vigil-cloud = { path = "../vigil-cloud" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# The staff-command test runs the room node's own command path and care node behind
+# this site link (vigil-room depends on this crate; a dev-dependency back is allowed).
+vigil-room = { path = "../vigil-room" }
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-care = { path = "../vigil-care" }
+base64 = "0.22"

@@ -1,0 +1,110 @@
+.item {
+  list-style: none;
+}
+
+.button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--hover-wash);
+}
+
+.icon {
+  display: flex;
+  padding-top: 1px;
+}
+
+.body {
+  /* A false alert's reason (ui/TipBubble) opens above this box, within its width. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* The row is the focusable element: keyboard focus on it shows the reason too. */
+.button:focus-visible [data-tip-bubble] {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+.kind {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+/* The scoring's verdict on a false alert (simulation lens); the reason is in its bubble. */
+.falseAlert {
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+.ago {
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+  white-space: nowrap;
+}
+
+.compact .button {
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 8px;
+}
+
+.compact .kind {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.compact .when {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.compact .clock {
+  font-size: var(--text-xs);
+}
+
+.context {
+  margin-right: 6px;
+  color: var(--ink-muted);
+  font-weight: var(--weight-medium);
+}

@@ -1,0 +1,10 @@
+{
+ "about": "The directory digest's one definition, as a test vector: tools/web_evidence/sync.py (the QNX evidence's closed-loop crates) and code/crates/vigil-hw/src/export.rs (the hardware manifest's evidence) must both turn these files into this digest. The rule is sync.py's DIGEST_RULE, repeated here.",
+ "rule": "dir: + sha256 of one '<sha256 of the file>  <path from the repository root>' line, newline-terminated, per git-tracked file under the crate's directory, sorted by path",
+ "files": {
+  "code/crates/x/src/lib.rs": "pub fn f() {}\n",
+  "code/crates/x/Cargo.toml": "[package]\nname = \"x\"\n",
+  "code/crates/x/src/a b.rs": "// a space in the name\n"
+ },
+ "digest": "dir:44e3e20dd34b1a816fa2e0f2fe5395ab38d470267e3ecae545bf6e5834ecaa24"
+}

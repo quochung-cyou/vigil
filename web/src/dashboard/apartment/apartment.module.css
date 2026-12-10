@@ -1,0 +1,176 @@
+/* One row while it fits, else the groups wrap onto a second (the resident view at 760 px). */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 0 0 1px var(--hairline);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+}
+
+.layers {
+  display: flex;
+  gap: 2px;
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--hairline-soft);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-width: 720px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 15, 14, 0.6);
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  cursor: help;
+}
+
+.legendNote {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.swatch {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+}
+
+.swatch[data-kind='cloud'] {
+  background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 4px 4px;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+
+.swatch[data-kind='figure'] {
+  background: currentColor;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+
+.swatch[data-kind='ring'] {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  width: 10px;
+}
+
+.swatch[data-kind='box'] {
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.swatch[data-kind='line'] {
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.swatch[data-kind='beam'] {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid currentColor;
+  opacity: 0.7;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nowIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+}
+
+.nowIcon[data-tone='critical'] {
+  background: color-mix(in srgb, var(--status-critical) 18%, transparent);
+}
+
+.nowIcon[data-tone='warning'] {
+  background: color-mix(in srgb, var(--status-warning) 14%, transparent);
+}
+
+.nowText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.nowTimer {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.robot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.robot div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.robot dt {
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+}
+
+.robot dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.lightDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.lightDot:not([data-light='Off']) {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px var(--accent-amber);
+}

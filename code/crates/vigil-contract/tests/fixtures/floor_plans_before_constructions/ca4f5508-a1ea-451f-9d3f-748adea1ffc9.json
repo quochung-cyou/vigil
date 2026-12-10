@@ -1,0 +1,524 @@
+{
+  "ceilingHeightM": 2.4,
+  "furniture": [
+    {
+      "id": "apt-4/bed",
+      "kind": "Bed",
+      "movable": false,
+      "position": [
+        1.15,
+        15.349999
+      ],
+      "sizeM": [
+        2.05,
+        0.95,
+        0.55
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/nightstand",
+      "kind": "Nightstand",
+      "movable": false,
+      "position": [
+        0.32,
+        16.15
+      ],
+      "sizeM": [
+        0.45,
+        0.4,
+        0.6
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/dock",
+      "kind": "RobotDock",
+      "movable": false,
+      "position": [
+        0.12,
+        14.299999
+      ],
+      "sizeM": [
+        0.16,
+        0.5,
+        0.12
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/armchair",
+      "kind": "Armchair",
+      "movable": false,
+      "position": [
+        2.2,
+        13.15
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.95
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-4/wardrobe",
+      "kind": "Wardrobe",
+      "movable": false,
+      "position": [
+        3.3,
+        16.32
+      ],
+      "sizeM": [
+        1.0,
+        0.55,
+        2.0
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/lamp",
+      "kind": "FloorLamp",
+      "movable": false,
+      "position": [
+        0.35,
+        12.95
+      ],
+      "sizeM": [
+        0.3,
+        0.3,
+        1.6
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/plant",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        4.2,
+        12.9
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.1
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/walker",
+      "kind": "Walker",
+      "movable": true,
+      "position": [
+        2.85,
+        13.749999
+      ],
+      "sizeM": [
+        0.6,
+        0.55,
+        0.85
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/toilet",
+      "kind": "Toilet",
+      "movable": false,
+      "position": [
+        6.35,
+        16.15
+      ],
+      "sizeM": [
+        0.4,
+        0.65,
+        0.8
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-4/sink",
+      "kind": "Sink",
+      "movable": false,
+      "position": [
+        5.2,
+        16.38
+      ],
+      "sizeM": [
+        0.55,
+        0.42,
+        0.85
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/sofa",
+      "kind": "Sofa",
+      "movable": false,
+      "position": [
+        5.8,
+        14.379999
+      ],
+      "sizeM": [
+        1.6,
+        0.8,
+        0.85
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/table",
+      "kind": "Table",
+      "movable": false,
+      "position": [
+        7.6,
+        14.2
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.75
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-4/dining-chair",
+      "kind": "DiningChair",
+      "movable": false,
+      "position": [
+        6.95,
+        14.2
+      ],
+      "sizeM": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "yawRad": 1.5707963
+    },
+    {
+      "id": "apt-4/plant-living",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        8.25,
+        14.549999
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.0
+      ],
+      "yawRad": 0.0
+    }
+  ],
+  "name": "Vigil care home, east wing (simulated), Room 4",
+  "openings": [
+    {
+      "heightM": 2.05,
+      "id": "apt-4/door-living",
+      "kind": "Door",
+      "offsetM": 0.5,
+      "sillM": 0.0,
+      "wallId": "apt-4/w-bed-east",
+      "widthM": 0.9
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-4/door-bath",
+      "kind": "Door",
+      "offsetM": 2.6,
+      "sillM": 0.0,
+      "wallId": "apt-4/w-bed-east",
+      "widthM": 0.85
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-4/door-entry",
+      "kind": "Door",
+      "offsetM": 0.6,
+      "sillM": 0.0,
+      "wallId": "apt-4/w-east",
+      "widthM": 1.0
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-4/win-bedroom",
+      "kind": "Window",
+      "offsetM": 1.2,
+      "sillM": 0.8,
+      "wallId": "apt-4/w-south",
+      "widthM": 1.4
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-4/win-living",
+      "kind": "Window",
+      "offsetM": 6.2,
+      "sillM": 0.8,
+      "wallId": "apt-4/w-south",
+      "widthM": 1.6
+    }
+  ],
+  "rooms": [
+    {
+      "floor": "Oak",
+      "id": "apt-4/bedroom",
+      "kind": "Bedroom",
+      "name": "Bedroom",
+      "polygon": [
+        [
+          0.0,
+          12.599999
+        ],
+        [
+          4.5,
+          12.599999
+        ],
+        [
+          4.5,
+          16.599998
+        ],
+        [
+          0.0,
+          16.599998
+        ]
+      ]
+    },
+    {
+      "floor": "Tile",
+      "id": "apt-4/bathroom",
+      "kind": "Bathroom",
+      "name": "Bathroom",
+      "polygon": [
+        [
+          4.5,
+          14.799999
+        ],
+        [
+          6.7,
+          14.799999
+        ],
+        [
+          6.7,
+          16.599998
+        ],
+        [
+          4.5,
+          16.599998
+        ]
+      ]
+    },
+    {
+      "floor": "Oak",
+      "id": "apt-4/living",
+      "kind": "Living",
+      "name": "Living room",
+      "polygon": [
+        [
+          4.5,
+          12.599999
+        ],
+        [
+          8.5,
+          12.599999
+        ],
+        [
+          8.5,
+          14.799999
+        ],
+        [
+          4.5,
+          14.799999
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "a": [
+        0.0,
+        12.599999
+      ],
+      "b": [
+        8.5,
+        12.599999
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        8.5,
+        12.599999
+      ],
+      "b": [
+        8.5,
+        14.799999
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        8.5,
+        14.799999
+      ],
+      "b": [
+        6.7,
+        14.799999
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-living-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        6.7,
+        14.799999
+      ],
+      "b": [
+        6.7,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-bath-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        6.7,
+        16.599998
+      ],
+      "b": [
+        0.0,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        0.0,
+        16.599998
+      ],
+      "b": [
+        0.0,
+        12.599999
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-west",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        4.5,
+        12.599999
+      ],
+      "b": [
+        4.5,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-bed-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        4.5,
+        14.799999
+      ],
+      "b": [
+        6.7,
+        14.799999
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/w-bath-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        6.7,
+        16.599998
+      ],
+      "b": [
+        8.5,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-4/notch",
+      "thicknessM": 0.12
+    }
+  ],
+  "zones": [
+    {
+      "id": "apt-4/bed-exit",
+      "kind": "BedExit",
+      "polygon": [
+        [
+          0.4,
+          14.45
+        ],
+        [
+          2.1,
+          14.45
+        ],
+        [
+          2.1,
+          14.875
+        ],
+        [
+          0.4,
+          14.875
+        ]
+      ]
+    },
+    {
+      "id": "apt-4/bath-door",
+      "kind": "BathroomDoor",
+      "polygon": [
+        [
+          4.1,
+          15.199999
+        ],
+        [
+          4.9,
+          15.199999
+        ],
+        [
+          4.9,
+          16.05
+        ],
+        [
+          4.1,
+          16.05
+        ]
+      ]
+    },
+    {
+      "id": "apt-4/entry",
+      "kind": "ApartmentExit",
+      "polygon": [
+        [
+          8.0,
+          13.2
+        ],
+        [
+          8.5,
+          13.2
+        ],
+        [
+          8.5,
+          14.2
+        ],
+        [
+          8.0,
+          14.2
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+# vigil_ecall_vectors: the pendant state machine (vigil-ecall pendant.rs). Do not edit by hand.
+# pendant <id> <counter from flash> <t0 ms> <cell mV> <carrier steps from flash>; then inputs
+# (press|cancel|tick <t ms>, ack <pendant> <counter> <correction>: an ack whose MIC verified)
+# each followed by the expected outputs: > retune <total steps> | > buzz <n> | > tx <counter> <kind> <battery>
+# | > gaveup <counter>, then > next <ms>
+pendant 7 100 0 3000 0
+press 10000
+> buzz 1
+> tx 101 1 200
+> next 10902
+tick 10902
+> tx 101 1 200
+> next 11807
+tick 11807
+> tx 101 1 200
+> next 12898
+tick 12898
+> tx 101 1 200
+> next 13461
+tick 13461
+> tx 101 1 200
+> next 14724
+tick 14724
+> tx 101 1 200
+> next 44724
+tick 44724
+> tx 101 1 200
+> next 74724
+tick 74724
+> tx 101 1 200
+> next 104724
+tick 104724
+> tx 101 1 200
+> next 134724
+ack 7 102 5
+> next 134724
+ack 6 101 5
+> next 134724
+ack 7 101 1000
+> retune 32
+> buzz 2
+> next 704724
+tick 704724
+> tx 102 3 200
+> next 1304724
+ack 7 102 -7
+> retune 25
+> next 1304724
+ack 7 102 -7
+> next 1304724
+tick 1304724
+> tx 103 3 200
+> next 1904724
+ack 7 103 0
+> next 1904724
+tick 1904724
+> tx 104 3 200
+> next 2504724
+ack 7 103 -7
+> next 2504724
+press 2404724
+> buzz 1
+> tx 105 1 200
+> next 2405937
+cancel 2406724
+> tx 106 2 200
+> next 2408139
+tick 2408139
+> tx 106 2 200
+> next 2408684
+tick 2408684
+> tx 106 2 200
+> next 2410127
+ack 7 106 25
+> retune 50
+> buzz 1
+> next 3008684
+press 2958684
+> buzz 1
+> tx 107 1 200
+> next 2960139
+tick 2960139
+> tx 107 1 200
+> next 2961187
+tick 2961187
+> tx 107 1 200
+> next 2962092
+tick 2962092
+> tx 107 1 200
+> next 2963217
+tick 2963217
+> tx 107 1 200
+> next 2963940
+tick 2963940
+> tx 107 1 200
+> next 2993940
+tick 2993940
+> tx 107 1 200
+> next 3023940
+tick 3023940
+> tx 107 1 200
+> next 3053940
+tick 3053940
+> tx 107 1 200
+> next 3083940
+tick 3083940
+> tx 107 1 200
+> next 3113940
+tick 3113940
+> tx 107 1 200
+> next 3143940
+tick 3143940
+> tx 107 1 200
+> next 3173940
+tick 3173940
+> tx 107 1 200
+> next 3203940
+tick 3203940
+> tx 107 1 200
+> next 3233940
+tick 3233940
+> tx 107 1 200
+> next 3263940
+tick 3263940
+> tx 107 1 200
+> next 3293940
+tick 3293940
+> tx 107 1 200
+> next 3323940
+tick 3323940
+> tx 107 1 200
+> next 3353940
+tick 3353940
+> tx 107 1 200
+> next 3383940
+tick 3383940
+> tx 107 1 200
+> next 3413940
+tick 3413940
+> tx 107 1 200
+> next 3443940
+tick 3443940
+> tx 107 1 200
+> next 3473940
+tick 3473940
+> tx 107 1 200
+> next 3503940
+tick 3503940
+> tx 107 1 200
+> next 3533940
+tick 3533940
+> tx 107 1 200
+> next 3563940
+tick 3563940
+> gaveup 107
+> next 4163940
+tick 4163940
+> tx 108 3 200
+> next 4763940
+end
+pendant 16842753 0 0 2550 -114
+press 10000
+> buzz 1
+> tx 1 1 155
+> next 11100
+tick 11100
+> tx 1 1 155
+> next 11753
+tick 11753
+> tx 1 1 155
+> next 12838
+tick 12838
+> tx 1 1 155
+> next 13715
+tick 13715
+> tx 1 1 155
+> next 14777
+tick 14777
+> tx 1 1 155
+> next 44777
+tick 44777
+> tx 1 1 155
+> next 74777
+tick 74777
+> tx 1 1 155
+> next 104777
+tick 104777
+> tx 1 1 155
+> next 134777
+ack 16842753 2 5
+> next 134777
+ack 16842752 1 5
+> next 134777
+ack 16842753 1 1000
+> retune -82
+> buzz 2
+> next 704777
+tick 704777
+> tx 2 3 155
+> next 1304777
+ack 16842753 2 -7
+> retune -89
+> next 1304777
+ack 16842753 2 -7
+> next 1304777
+tick 1304777
+> tx 3 3 155
+> next 1904777
+ack 16842753 3 0
+> next 1904777
+tick 1904777
+> tx 4 3 155
+> next 2504777
+ack 16842753 3 -7
+> next 2504777
+press 2404777
+> buzz 1
+> tx 5 1 155
+> next 2405322
+cancel 2406777
+> tx 6 2 155
+> next 2408181
+tick 2408181
+> tx 6 2 155
+> next 2408949
+tick 2408949
+> tx 6 2 155
+> next 2410073
+ack 16842753 6 25
+> retune -64
+> buzz 1
+> next 3008949
+press 2958949
+> buzz 1
+> tx 7 1 155
+> next 2959998
+tick 2959998
+> tx 7 1 155
+> next 2961243
+tick 2961243
+> tx 7 1 155
+> next 2962441
+tick 2962441
+> tx 7 1 155
+> next 2963855
+tick 2963855
+> tx 7 1 155
+> next 2965089
+tick 2965089
+> tx 7 1 155
+> next 2995089
+tick 2995089
+> tx 7 1 155
+> next 3025089
+tick 3025089
+> tx 7 1 155
+> next 3055089
+tick 3055089
+> tx 7 1 155
+> next 3085089
+tick 3085089
+> tx 7 1 155
+> next 3115089
+tick 3115089
+> tx 7 1 155
+> next 3145089
+tick 3145089
+> tx 7 1 155
+> next 3175089
+tick 3175089
+> tx 7 1 155
+> next 3205089
+tick 3205089
+> tx 7 1 155
+> next 3235089
+tick 3235089
+> tx 7 1 155
+> next 3265089
+tick 3265089
+> tx 7 1 155
+> next 3295089
+tick 3295089
+> tx 7 1 155
+> next 3325089
+tick 3325089
+> tx 7 1 155
+> next 3355089
+tick 3355089
+> tx 7 1 155
+> next 3385089
+tick 3385089
+> tx 7 1 155
+> next 3415089
+tick 3415089
+> tx 7 1 155
+> next 3445089
+tick 3445089
+> tx 7 1 155
+> next 3475089
+tick 3475089
+> tx 7 1 155
+> next 3505089
+tick 3505089
+> tx 7 1 155
+> next 3535089
+tick 3535089
+> tx 7 1 155
+> next 3565089
+tick 3565089
+> gaveup 7
+> next 4165089
+tick 4165089
+> tx 8 3 155
+> next 4765089
+end
+pendant 4294967280 4294967293 0 3300 440
+press 10000
+> buzz 1
+> tx 4294967294 1 230
+> next 11183
+tick 11183
+> tx 4294967294 1 230
+> next 12268
+tick 12268
+> tx 4294967294 1 230
+> next 12899
+tick 12899
+> tx 4294967294 1 230
+> next 13684
+tick 13684
+> tx 4294967294 1 230
+> next 14302
+tick 14302
+> tx 4294967294 1 230
+> next 44302
+tick 44302
+> tx 4294967294 1 230
+> next 74302
+tick 74302
+> tx 4294967294 1 230
+> next 104302
+tick 104302
+> tx 4294967294 1 230
+> next 134302
+ack 4294967280 4294967295 5
+> next 134302
+ack 4294967281 4294967294 5
+> next 134302
+ack 4294967280 4294967294 1000
+> retune 456
+> buzz 2
+> next 704302
+tick 704302
+> tx 4294967295 3 230
+> next 1304302
+ack 4294967280 4294967295 -7
+> retune 449
+> next 1304302
+ack 4294967280 4294967295 -7
+> next 1304302
+tick 1304302
+> tx 0 3 230
+> next 1904302
+ack 4294967280 0 0
+> next 1904302
+tick 1904302
+> tx 1 3 230
+> next 2504302
+ack 4294967280 0 -7
+> next 2504302
+press 2404302
+> buzz 1
+> tx 2 1 230
+> next 2405304
+cancel 2406302
+> tx 3 2 230
+> next 2407454
+tick 2407454
+> tx 3 2 230
+> next 2408820
+tick 2408820
+> tx 3 2 230
+> next 2409346
+ack 4294967280 3 25
+> retune 456
+> buzz 1
+> next 3008820
+press 2958820
+> buzz 1
+> tx 4 1 230
+> next 2959650
+tick 2959650
+> tx 4 1 230
+> next 2960711
+tick 2960711
+> tx 4 1 230
+> next 2961579
+tick 2961579
+> tx 4 1 230
+> next 2962129
+tick 2962129
+> tx 4 1 230
+> next 2963359
+tick 2963359
+> tx 4 1 230
+> next 2993359
+tick 2993359
+> tx 4 1 230
+> next 3023359
+tick 3023359
+> tx 4 1 230
+> next 3053359
+tick 3053359
+> tx 4 1 230
+> next 3083359
+tick 3083359
+> tx 4 1 230
+> next 3113359
+tick 3113359
+> tx 4 1 230
+> next 3143359
+tick 3143359
+> tx 4 1 230
+> next 3173359
+tick 3173359
+> tx 4 1 230
+> next 3203359
+tick 3203359
+> tx 4 1 230
+> next 3233359
+tick 3233359
+> tx 4 1 230
+> next 3263359
+tick 3263359
+> tx 4 1 230
+> next 3293359
+tick 3293359
+> tx 4 1 230
+> next 3323359
+tick 3323359
+> tx 4 1 230
+> next 3353359
+tick 3353359
+> tx 4 1 230
+> next 3383359
+tick 3383359
+> tx 4 1 230
+> next 3413359
+tick 3413359
+> tx 4 1 230
+> next 3443359
+tick 3443359
+> tx 4 1 230
+> next 3473359
+tick 3473359
+> tx 4 1 230
+> next 3503359
+tick 3503359
+> tx 4 1 230
+> next 3533359
+tick 3533359
+> tx 4 1 230
+> next 3563359
+tick 3563359
+> gaveup 4
+> next 4163359
+tick 4163359
+> tx 5 3 230
+> next 4763359
+end

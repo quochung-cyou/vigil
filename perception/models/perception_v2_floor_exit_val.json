@@ -1,0 +1,154 @@
+{
+  "commit": "2fc6488",
+  "configurations": {
+    "off": "PerceptionConfig { decode: DecodeConfig { split_head_cells: 4.0, split_family_share: 0.2 }, gate_px: 48.0, gate_m: inf, state: StateConfig { confirm_frames: 5, floor_confirm_frames: 3, implausible_confirm_frames: 5, gone_frames: 3, bathroom_door_m: 1.0, floor_exit: false, rise_min_frames: 16, floor_exit_escape_frames: 50 }, with_aid_m: 0.9, aid_adjacent_px: 12.0, aid_hold_s: 1.5, walker: WalkerConfig { continuity_m: 0.8, occluded_hold_s: 10.0 }, placement: TorsoPlane, identity: IdentityConfig { hold_s: 5.0, handover_px: 64.0, door_staff_m: -1.0 } }",
+    "on": "PerceptionConfig { decode: DecodeConfig { split_head_cells: 4.0, split_family_share: 0.2 }, gate_px: 48.0, gate_m: inf, state: StateConfig { confirm_frames: 5, floor_confirm_frames: 3, implausible_confirm_frames: 5, gone_frames: 3, bathroom_door_m: 1.0, floor_exit: true, rise_min_frames: 16, floor_exit_escape_frames: 50 }, with_aid_m: 0.9, aid_adjacent_px: 12.0, aid_hold_s: 1.5, walker: WalkerConfig { continuity_m: 0.8, occluded_hold_s: 10.0 }, placement: TorsoPlane, identity: IdentityConfig { hold_s: 5.0, handover_px: 64.0, door_staff_m: -1.0 } }"
+  },
+  "episodes": 70,
+  "frameSource": {
+    "checkedAt": "2fc6488",
+    "checkedEpisodes": [
+      "ep00",
+      "ep01",
+      "ep02",
+      "ep03",
+      "ep04",
+      "ep05",
+      "ep06"
+    ],
+    "checkedFrames": 1869,
+    "identical": true,
+    "renderedAt": "d6e42e6",
+    "sha256": "50bef31d4f2f30502ead0c019604d876a9b15cd9024b0269447e66d85cb84915"
+  },
+  "frames": 18491,
+  "seedBase": 5000,
+  "set": "val",
+  "uncommittedChanges": false,
+  "variants": [
+    {
+      "agreeLostByKind": {
+        "assisted-return": 46,
+        "assisted-return-aid": 77,
+        "carer-visit": 0,
+        "chair": 0,
+        "fall": 48,
+        "robot-aid": 0,
+        "up-and-back": 0
+      },
+      "bothWrong": 101,
+      "episodesChanged": [
+        {
+          "changes": [
+            "false 'without aid' 1 → 0",
+            "frames = truth 299 → 271 of 356"
+          ],
+          "episode": "ep19 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 284 → 272 of 351"
+          ],
+          "episode": "ep33 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 215 → 167 of 244"
+          ],
+          "episode": "ep49 (fall, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 310 → 264 of 349"
+          ],
+          "episode": "ep52 (assisted-return, training arrangement)"
+        },
+        {
+          "changes": [
+            "frames = truth 263 → 248 of 327"
+          ],
+          "episode": "ep61 (assisted-return-aid, held-out arrangement)"
+        },
+        {
+          "changes": [
+            "false 'without aid' 1 → 0",
+            "frames = truth 293 → 271 of 363"
+          ],
+          "episode": "ep68 (assisted-return-aid, training arrangement)"
+        }
+      ],
+      "floorHeld": {
+        "byKind": {
+          "assisted-return-aid": 81
+        },
+        "frames": 81,
+        "longestS": 5.400000095367432,
+        "runs": 7
+      },
+      "floorMisread": {
+        "frames": 96
+      },
+      "framesDiffer": 284,
+      "framesScored": 18491,
+      "model": "VigilNet2 INT8 (static PTQ, QDQ, per-channel weights; Percentile, activations UINT8 asymmetric, first and output convs FP32)",
+      "modelSha256": "afb194527efa58dcccda418a5d7d10a08754b6879892c993c8c84da39d69ba30",
+      "off": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 13,
+        "falseFalls": 0,
+        "falseWithoutAid": 13,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 15393,
+        "stateAgreement": 0.832459032535553,
+        "stateFrames": 18491,
+        "trueBedExits": 60
+      },
+      "offRightOnWrong": 177,
+      "offRightReads": {
+        "LyingOnFloor for Standing": 15,
+        "LyingOnFloor for WalkingWithAid": 66,
+        "SittingOnFloor for LyingOnFloor": 96
+      },
+      "on": {
+        "alarmAfterFallMaxS": 1.2000045776367188,
+        "alarmAfterFallMedianS": 1.0000038146972656,
+        "bedExitsDetected": 60,
+        "fallAlarms": 30,
+        "fallEpisodes": 30,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseEvents": 11,
+        "falseFalls": 0,
+        "falseWithoutAid": 11,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "stateAgree": 15222,
+        "stateAgreement": 0.8232113122940063,
+        "stateFrames": 18491,
+        "trueBedExits": 60
+      },
+      "onRightOffWrong": 6,
+      "published": {
+        "bedExitsDetected": 60,
+        "falls": 30,
+        "fallsDetected": 30,
+        "falseBedExits": 0,
+        "falseFalls": 0,
+        "falseWithoutAid": 12,
+        "medianTimeToDetectS": 0.40000152587890625,
+        "source": "../perception/models/perception_v2_validation_round6.json",
+        "stateAgreement": 0.8302581310272217,
+        "trueBedExits": 60
+      },
+      "reproduced": false,
+      "variant": "int8"
+    }
+  ]
+}

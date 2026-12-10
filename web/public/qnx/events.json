@@ -1,0 +1,322 @@
+{
+ "generator": "tools/web_evidence/sync.py",
+ "durationS": 420.0,
+ "qnx": {
+  "os": "qnx x86_64",
+  "events": [
+   {
+    "t": 0.5,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingInBed"
+   },
+   {
+    "t": 55.6,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingInBed"
+   },
+   {
+    "t": 62.5,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnBedEdge"
+   },
+   {
+    "t": 62.5,
+    "kind": "SittingOnBedEdge",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Sitting on the bed edge at night"
+   },
+   {
+    "t": 62.5,
+    "kind": "AidOutOfReach",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Walking aid 1.7 m from the bed"
+   },
+   {
+    "t": 62.5,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot bringing the walking aid"
+   },
+   {
+    "t": 73.7,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "Standing"
+   },
+   {
+    "t": 73.7,
+    "kind": "BedExit",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Out of bed"
+   },
+   {
+    "t": 76.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 88.4,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "InBathroom"
+   },
+   {
+    "t": 128.4,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 134.59999,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingOnFloor"
+   },
+   {
+    "t": 134.59999,
+    "kind": "Fall",
+    "severity": "Alarm",
+    "source": "ceiling-node-1",
+    "message": "On the floor: possible fall"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotStoodDown",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot stood down: a fall needs the robot"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot going to the resident"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot checks breathing where its head radar may not follow awake breathing: 0.61 of the chest's motion along its line, above the 0.40 its 20 Hz frames follow (asleep breaths are faster still)"
+   },
+   {
+    "t": 138.65,
+    "kind": "RobotArrived",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot with the resident (two-way audio: not implemented yet)"
+   },
+   {
+    "t": 191.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnFloor"
+   },
+   {
+    "t": 197.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "Standing"
+   },
+   {
+    "t": 200.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 207.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnBedEdge"
+   },
+   {
+    "t": 211.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingInBed"
+   }
+  ]
+ },
+ "linux": {
+  "os": "linux (in-process)",
+  "events": [
+   {
+    "t": 0.5,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingInBed"
+   },
+   {
+    "t": 55.6,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingInBed"
+   },
+   {
+    "t": 62.5,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnBedEdge"
+   },
+   {
+    "t": 62.5,
+    "kind": "SittingOnBedEdge",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Sitting on the bed edge at night"
+   },
+   {
+    "t": 62.5,
+    "kind": "AidOutOfReach",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Walking aid 1.7 m from the bed"
+   },
+   {
+    "t": 62.5,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot bringing the walking aid"
+   },
+   {
+    "t": 73.7,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "Standing"
+   },
+   {
+    "t": 73.7,
+    "kind": "BedExit",
+    "severity": "Alert",
+    "source": "ceiling-node-1",
+    "message": "Out of bed"
+   },
+   {
+    "t": 76.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 88.4,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "InBathroom"
+   },
+   {
+    "t": 128.4,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 134.59999,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingOnFloor"
+   },
+   {
+    "t": 134.59999,
+    "kind": "Fall",
+    "severity": "Alarm",
+    "source": "ceiling-node-1",
+    "message": "On the floor: possible fall"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotStoodDown",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot stood down: a fall needs the robot"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot going to the resident"
+   },
+   {
+    "t": 134.59999,
+    "kind": "RobotDispatched",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot checks breathing where its head radar may not follow awake breathing: 0.61 of the chest's motion along its line, above the 0.40 its 20 Hz frames follow (asleep breaths are faster still)"
+   },
+   {
+    "t": 138.65,
+    "kind": "RobotArrived",
+    "severity": "Info",
+    "source": "robot",
+    "message": "Robot with the resident (two-way audio: not implemented yet)"
+   },
+   {
+    "t": 191.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnFloor"
+   },
+   {
+    "t": 197.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "Standing"
+   },
+   {
+    "t": 200.3,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "WalkingWithAid"
+   },
+   {
+    "t": 207.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "SittingOnBedEdge"
+   },
+   {
+    "t": 211.2,
+    "kind": "StateChanged",
+    "severity": "Info",
+    "source": "ceiling-node-1",
+    "message": "LyingInBed"
+   }
+  ]
+ }
+}

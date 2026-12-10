@@ -1,0 +1,28 @@
+{
+  "durationS": 190.0,
+  "localWallS": 1449.075572701,
+  "match": {
+    "breathing_a": 5,
+    "breathing_b": 5,
+    "breathing_identical": 5,
+    "breathing_max_abs_diff_bpm": 0.0,
+    "episodes_a": 1,
+    "episodes_b": 1,
+    "episodes_equal": true,
+    "event_mismatches": [],
+    "events_a": 21,
+    "events_b": 21,
+    "events_equal": 21,
+    "first_perception_divergence_t": 0.7999999523162842,
+    "first_robot_divergence_t": null,
+    "frames_compared": 1900,
+    "insights_equal": true,
+    "pass": true,
+    "perceived_state_mismatches": 0,
+    "perception_frames": 950,
+    "robot_max_position_diff_m": 0.0
+  },
+  "nodesOs": "qnx x86_64",
+  "qnxWallS": 36077.830742803,
+  "reconnects": 4
+}

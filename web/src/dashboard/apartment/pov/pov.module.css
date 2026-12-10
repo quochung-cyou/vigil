@@ -1,0 +1,151 @@
+.pov {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: #060607;
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+}
+
+/* Synced camera stream: the shown video over the one loading (channel switch). */
+.stack {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #060607;
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 120ms linear;
+}
+
+/* A video that failed to load: said plainly over the dark frame. */
+.streamError {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+.map {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  background: rgba(8, 8, 10, 0.75);
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+}
+
+.placeholder {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.caption {
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+}
+
+.stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stats strong {
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+/* Perception drawn over the stream (PerceptionOverlay): same box as the video. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.overlayNote {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--glass-strong);
+  color: var(--ink-secondary);
+  font-size: var(--text-2xs);
+}
+
+/* The Perception toggle beside the channel switch. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition:
+    color 120ms linear,
+    background 120ms linear,
+    border-color 120ms linear;
+}
+
+.toggle:hover {
+  background: var(--hover-wash);
+}
+
+.toggle[aria-pressed='true'] {
+  border-color: var(--hairline-strong);
+  background: var(--press-wash);
+  color: var(--ink-primary);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

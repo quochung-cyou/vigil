@@ -1,0 +1,25 @@
+# vigil_ecall_vectors: the Pi-modem link (vigil-ecall modem.rs). Do not edit by hand.
+# hello <protocol> <wire> | rxframe <rx ms> <rssi dBm> <body> <wire> | txack <tag> <rx ms> <body> <wire>
+# | txdone <tag> <duty ms> <wire> | txrefused <tag> <reason> <wire>
+# | rxframeafc <rx ms> <rssi dBm> <demmafc0> <body> <wire> | radio <correction> <rx bw> <wire> | radioset <correction> <rx bw> <wire>
+# <wire> is the SLIP frame with both ENDs
+hello 2 c001020e7cc0
+rxframe 1234567 -97 0e010100010000002a01c31ff201dc276f c0020012d6879f0e010100010000002a01c31ff201dc276f434fc0
+rxframe 3235627227 -64 0ec0dbdcddc0c0 c002dbdcdbdddbdcdbdddbdc0edbdcdbdddcdddbdcdbdce505c0
+rxframe 0 127 - c002000000007f0a28c0
+txack 0 1234567 0f010100010000002a01ffe59e5bb636f3ad c081000012d6870f010100010000002a01ffe59e5bb636f3ad2341c0
+txack 192 4294967295 dbdbdb c081dbdcffffffffdbdddbdddbdd81dec0
+txdone 0 19 c0030000000013e2a2c0
+txdone 219 3600 c003dbdd00000e102ad3c0
+txrefused 1 1 c0040101334cc0
+txrefused 2 2 c0040202567cc0
+txrefused 3 3 c0040303756cc0
+txrefused 4 4 c00404049c1cc0
+rxframeafc 1234890 -97 -27 0e010100010000002a01c31ff201dc276f c0050012d7ca9fe50e010100010000002a01c31ff201dc276fef7dc0
+rxframeafc 3686842587 -64 -64 dbc0 c005dbdddbdcdbdcdbdddbdcdbdcdbdddbdc190ec0
+rxframeafc 0 0 127 - c00500000000007f0711c0
+radio -114 0 c082ff8e004364c0
+radio -16165 78 c082dbdcdbdd4ef2b0c0
+radio 192 219 c08200dbdcdbddd8d2c0
+radioset -32768 0 c0068000009803c0
+radioset 32731 192 c0067fdbdddbdc47f1c0

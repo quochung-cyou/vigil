@@ -1,0 +1,27 @@
+[package]
+name = "vigil-uplink"
+description = "Site gateway to Vigil Cloud: store-and-forward uplink over HTTPS (rustls), device bootstrap and credentials, batching and backpressure."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+vigil-contract = { path = "../vigil-contract" }
+vigil-ipc = { path = "../vigil-ipc" }
+# The site link (site.rs): Noise IK from the site's devices, keepalive, framing.
+vigil-link = { path = "../vigil-link" }
+# rustls with the ring provider and the Mozilla roots (webpki-roots); builds for QNX with the
+# patched ring and getrandom 0.2 in code/third_party.
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+# The cloud's clock from its answers' Date header (client.rs), handed to the site's room nodes
+# for their commands' expiry (commands.rs); already in the tree through hyper.
+httpdate = "1"
+
+[dev-dependencies]
+# The tests run the uplink against Vigil Cloud itself (router, ingest, private Postgres).
+vigil-cloud = { path = "../vigil-cloud" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

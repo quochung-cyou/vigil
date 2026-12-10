@@ -1,0 +1,335 @@
+{
+ "ran": [
+  "provenance",
+  "commits",
+  "baselines",
+  "one-site",
+  "acceptance",
+  "qnx-cpu",
+  "site-map",
+  "doc-paths",
+  "readme",
+  "false-phrases",
+  "score-quotes",
+  "dep-firewall",
+  "firewall-grep",
+  "web-lint",
+  "modules",
+  "public-files",
+  "bom-index"
+ ],
+ "findings": [
+  {
+   "check": "provenance",
+   "id": "D-21",
+   "key": "devices/manifest.json:generator",
+   "message": "manifest has no 'generator'"
+  },
+  {
+   "check": "provenance",
+   "id": "D-21",
+   "key": "devices/manifest.json:commit",
+   "message": "manifest has no 'commit'"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/asm.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/assembly.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/datasheets.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/design.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/docs.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/export.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/hitch.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/inventory.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/layout.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/lib.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/mass.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/mjcf.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/stability.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:code/crates/vigil-hw/src/xml.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "NEW",
+   "key": "hardware/manifest.json:hardware/robot/mujoco_checks.json",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "D-07",
+   "key": "qnx/manifest.json:commit",
+   "message": "manifest has no 'commit'"
+  },
+  {
+   "check": "provenance",
+   "id": "D-07",
+   "key": "qnx/manifest.json:code/crates/vigil-core/src/radar.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "D-07",
+   "key": "qnx/manifest.json:code/crates/vigil-nodes/src/msg.rs",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "D-07",
+   "key": "qnx/manifest.json:code/tools/qnx/hil.sh",
+   "message": "input sha256 does not match"
+  },
+  {
+   "check": "provenance",
+   "id": "D-19",
+   "key": "radar/manifest.json:commit",
+   "message": "manifest has no 'commit'"
+  },
+  {
+   "check": "provenance",
+   "id": "E-18",
+   "key": "perception/report.json",
+   "message": "no manifest.json lists it (generator, commit, inputs)"
+  },
+  {
+   "check": "provenance",
+   "id": "A-22",
+   "key": "recordings/day.json",
+   "message": "no manifest.json lists it (generator, commit, inputs)"
+  },
+  {
+   "check": "baselines",
+   "id": "E-04",
+   "key": "perception/report.json:UR Fall Detection Dataset, ceiling camera (fp32)",
+   "message": "frame F1 0.603 does not beat always-'on the floor' F1 0.602 (base rate 0.431) by 0.05"
+  },
+  {
+   "check": "baselines",
+   "id": "E-04",
+   "key": "perception/report.json:UR Fall Detection Dataset, ceiling camera (int8)",
+   "message": "frame F1 0.603 does not beat always-'on the floor' F1 0.602 (base rate 0.431) by 0.05"
+  },
+  {
+   "check": "baselines",
+   "id": "E-03",
+   "key": "perception/report.json:eval.falls.medianTimeToDetectS",
+   "message": "median time to detect 0.400 s equals (FLOOR_CONFIRM_FRAMES-1)/rate = 0.400 s: a configuration constant, not a measurement"
+  },
+  {
+   "check": "one-site",
+   "id": "A-06",
+   "key": "ward-name",
+   "message": "day.json calls the ward 'Rosewood wing', wing_night.json.gz 'Vigil care home, east wing (simulated)'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-1",
+   "message": "room ids differ: day.json 'room-1', wing_night.json.gz 'apt-1/bedroom', wing_night_apt-1.json.gz 'apt-1/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-2",
+   "message": "room ids differ: day.json 'room-2', wing_night.json.gz 'apt-2/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-3",
+   "message": "room ids differ: day.json 'room-3', wing_night.json.gz 'apt-3/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-4",
+   "message": "room ids differ: day.json 'room-4', wing_night.json.gz 'apt-4/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-5",
+   "message": "room ids differ: day.json 'room-5', wing_night.json.gz 'apt-5/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-6",
+   "message": "room ids differ: day.json 'room-6', wing_night.json.gz 'apt-6/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-7",
+   "message": "room ids differ: day.json 'room-7', wing_night.json.gz 'apt-7/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-26",
+   "key": "resident-8",
+   "message": "room ids differ: day.json 'room-8', wing_night.json.gz 'apt-8/bedroom'"
+  },
+  {
+   "check": "one-site",
+   "id": "A-05",
+   "key": "resident-3",
+   "message": "day.json and wing_night.json.gz disagree on 7200-8280 s without declaring different nights: wing SittingOnBedEdge@7418, wing AidOutOfReach@7418, wing RobotDispatched@7418, wing RobotBroughtAid@7455, wing BedExit@7456"
+  },
+  {
+   "check": "one-site",
+   "id": "A-05",
+   "key": "resident-4",
+   "message": "day.json and wing_night.json.gz disagree on 7200-8280 s without declaring different nights: wing SittingOnBedEdge@7308, wing BedExit@7312, wing LongBathroomStay@7921, wing StaffAcknowledged@7939, wing StaffArrived@7959, wing Resolved@7973"
+  },
+  {
+   "check": "one-site",
+   "id": "A-05",
+   "key": "resident-5",
+   "message": "day.json and wing_night.json.gz disagree on 7200-8280 s without declaring different nights: wing SittingOnBedEdge@7628"
+  },
+  {
+   "check": "one-site",
+   "id": "A-05",
+   "key": "resident-6",
+   "message": "day.json and wing_night.json.gz disagree on 7200-8280 s without declaring different nights: wing SittingOnBedEdge@7508, wing BedExit@7512, wing StaffAcknowledged@7530, wing StaffArrived@7540, wing Resolved@7573"
+  },
+  {
+   "check": "firewall-grep",
+   "id": "B-07",
+   "key": "code/crates/vigil-wing/src/scoring.rs:RobotArrived",
+   "message": "the simulator constructs the product event EventKind::RobotArrived"
+  },
+  {
+   "check": "firewall-grep",
+   "id": "B-07",
+   "key": "code/crates/vigil-hil/src/compare.rs:RobotArrived",
+   "message": "the simulator constructs the product event EventKind::RobotArrived"
+  },
+  {
+   "check": "web-lint",
+   "id": "B-02",
+   "key": "web/src/scene/furniture/FurnitureItem.tsx",
+   "message": "draws 'detected' objects from a hard-coded list of layout kinds"
+  },
+  {
+   "check": "web-lint",
+   "id": "B-02",
+   "key": "web/src/scene/furniture/models.ts",
+   "message": "draws 'detected' objects from a hard-coded list of layout kinds"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/charts/Sparkline.tsx",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/dashboard/apartment/pov/imageRemap.ts",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/dashboard/apartment/pov/usePreloadedImage.ts",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/dashboard/devices/FactList.module.css",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/dashboard/devices/FactList.tsx",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/lib/color.ts",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/scene/robot/designFixture.ts",
+   "message": "not reachable from web/src/main.tsx"
+  },
+  {
+   "check": "modules",
+   "id": "M-07",
+   "key": "web/src/scene/sensors/clouds/SensorCloudViewport.tsx",
+   "message": "not reachable from web/src/main.tsx"
+  }
+ ]
+}

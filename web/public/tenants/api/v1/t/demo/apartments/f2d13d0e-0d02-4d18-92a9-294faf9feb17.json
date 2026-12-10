@@ -1,0 +1,188 @@
+{
+  "alarms": [],
+  "apartment": {
+    "blockers": [
+      "RobotMap",
+      "SensorPlacement",
+      "CameraCalibration",
+      "SensorRadiometry",
+      "RadarConfiguration",
+      "StaffRoster",
+      "PerceptionModel",
+      "NetworkSecurity",
+      "Consent",
+      "FloorReflectance",
+      "ExitsConfirmed"
+    ],
+    "devices": [
+      {
+        "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+        "claimedAt": "2026-11-11T20:40:00.000Z",
+        "firmware": "vigil 0.1.0",
+        "id": "db40cce8-2da5-4592-867f-e57a10f8f27b",
+        "kind": "Robot",
+        "lastSeenAt": "2026-11-12T02:18:00.000Z",
+        "model": "Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar",
+        "online": true,
+        "serial": "VRB-D0007",
+        "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+        "state": "Active"
+      },
+      {
+        "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+        "claimedAt": "2026-11-11T20:40:00.000Z",
+        "firmware": "vigil 0.1.0",
+        "id": "c1d6439f-bb8e-4a3a-96ed-7fdd956cdd25",
+        "kind": "RoomNode",
+        "lastSeenAt": "2026-11-12T02:18:00.000Z",
+        "model": "Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver",
+        "online": true,
+        "serial": "VRN-D0007",
+        "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+        "state": "Active"
+      }
+    ],
+    "draftMap": null,
+    "id": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+    "label": "Room 7",
+    "lastState": null,
+    "map": {
+      "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "bytes": 5916,
+      "confirmedAt": "2026-11-11T21:00:00.000Z",
+      "createdAt": "2026-11-11T21:00:00.000Z",
+      "format": "vigil-layout/1",
+      "id": "2aa333c0-415a-4d21-99b5-cc8af8f176d5",
+      "sensors": [],
+      "sha256": "d8d5983de802823ae674fd10233034bb9e7d5e1445eb529d452de1083b61f942",
+      "source": "FloorPlanImport",
+      "status": "Confirmed",
+      "uploadedBy": "Demo admin",
+      "version": 1,
+      "zones": [
+        {
+          "confirmed": true,
+          "id": "dabdd238-c603-4559-9815-eceacaec33ec",
+          "kind": "BedExit",
+          "label": "Bed exit",
+          "polygon": [
+            [
+              19.0,
+              12.709999
+            ],
+            [
+              17.3,
+              12.709999
+            ],
+            [
+              17.3,
+              12.285
+            ],
+            [
+              19.0,
+              12.285
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "9106a532-0c73-4e87-a398-4737e7d1abe5",
+          "kind": "BathroomDoor",
+          "label": "Bathroom door",
+          "polygon": [
+            [
+              15.299999,
+              10.94
+            ],
+            [
+              14.5,
+              10.94
+            ],
+            [
+              14.5,
+              10.09
+            ],
+            [
+              15.299999,
+              10.09
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "c6aceea2-2554-4c0f-b679-5851f5fc3f2c",
+          "kind": "ApartmentExit",
+          "label": "Apartment exit",
+          "polygon": [
+            [
+              10.839999,
+              13.959999
+            ],
+            [
+              10.839999,
+              12.959999
+            ],
+            [
+              11.459999,
+              12.959999
+            ],
+            [
+              11.459999,
+              13.959999
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "b16cccf2-c223-47fb-b62c-b1d2c046c4c6",
+          "kind": "ApartmentExit",
+          "label": "Apartment exit",
+          "polygon": [
+            [
+              19.46,
+              13.259999
+            ],
+            [
+              19.46,
+              14.16
+            ],
+            [
+              18.84,
+              14.16
+            ],
+            [
+              18.84,
+              13.259999
+            ]
+          ]
+        }
+      ]
+    },
+    "openAlarm": null,
+    "resident": {
+      "admittedAt": "2026-11-11T21:40:00.000Z",
+      "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "fallRisk": "Medium",
+      "id": "5ddbf371-6549-4188-8a7e-3d11b252ce4b",
+      "label": "Resident, room 7",
+      "pseudonym": "R-4S5B59JJ",
+      "usesWalkingAid": true
+    },
+    "robot": {
+      "at": "2026-11-12T02:16:46.000Z",
+      "batteryPct": 85.0,
+      "deviceT": 1006.0,
+      "light": "Off",
+      "mode": "Docked",
+      "serial": "VRB-D0007",
+      "shutterOpen": null,
+      "towing": false
+    },
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "siteModelId": "apt-7",
+    "status": "Commissioning",
+    "unitId": "1f95ebc6-1548-4a17-8215-ed88faabd673"
+  },
+  "breathing": [],
+  "events": []
+}

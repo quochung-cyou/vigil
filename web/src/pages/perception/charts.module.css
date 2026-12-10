@@ -1,0 +1,101 @@
+/* Hand-built SVG charts of the Perception page (ink tokens for text, series tokens for marks). */
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Sequential blue (dataviz palette steps 700 → 100; dark mode: dark = none, light = all). */
+.chart,
+.rampKey {
+  --seq-0: #0d366b;
+  --seq-1: #104281;
+  --seq-2: #184f95;
+  --seq-3: #1c5cab;
+  --seq-4: #256abf;
+  --seq-5: #2a78d6;
+  --seq-6: #3987e5;
+  --seq-7: #5598e7;
+  --seq-8: #6da7ec;
+  --seq-9: #86b6ef;
+  --seq-10: #9ec5f4;
+  --seq-11: #b7d3f6;
+  --seq-12: #cde2fb;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.svg:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.tick {
+  fill: var(--ink-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  fill: var(--ink-muted);
+  font-size: 10px;
+}
+
+.rowLabel {
+  fill: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.rowLabelStrong {
+  fill: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rowTag {
+  fill: var(--ink-muted);
+  font-weight: 400;
+}
+
+.valueLabel {
+  fill: var(--ink-primary);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.refLabel {
+  fill: var(--ink-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Its size and weight are ConfusionMatrix.tsx's COUNT_FONT, set on the text: the matrix measures
+   a count in them to print it only in a cell that holds it. */
+.cellLabel {
+  font-variant-numeric: tabular-nums;
+}
+
+.rampKey {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.ramp {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+}
+
+.ramp span {
+  width: 10px;
+  height: 10px;
+}

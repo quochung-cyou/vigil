@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "classes": "v2",
+    "counts": [
+      16000,
+      2000,
+      2000
+    ],
+    "depth": "depth.u16: range along each pixel's ray, mm, 0 = no surface",
+    "instance": "instance.u8: index of the person (meta.jsonl order) on person pixels, 255 elsewhere",
+    "recording": "../web/public/recordings/night_bed_exit.json",
+    "recordingSha256": "c3b13e394cf1334274659f8a2a762afd1dc3b1db6f732700a8408b8cddbe05e5",
+    "scatter": 0.5,
+    "seed": 11,
+    "segClasses": [
+      "floor",
+      "bed",
+      "furniture",
+      "person",
+      "walker",
+      "robot",
+      "wall",
+      "chair"
+    ],
+    "testLayout": "v2"
+  },
+  "files": {
+    "test/depth.u16": {
+      "bytes": 230400000,
+      "sha256": "bf46e5c761398f169232a3d3df922bd7fb819059f52298e17241f9ad79f13fb8"
+    },
+    "test/images.u8": {
+      "bytes": 115200000,
+      "sha256": "5f8f9ed06623f1a3ac212b1fd808bc7a4f39e19946d9f5b81b6a751083a75a1a"
+    },
+    "test/instance.u8": {
+      "bytes": 115200000,
+      "sha256": "892fff957cf7c5803677fb3e10ac22d1752dbc4596f3614f5ea2288bdb710ee4"
+    },
+    "test/keypoints.f32": {
+      "bytes": 1008000,
+      "sha256": "1ed13d919749af33da580b9d5b04e3a7b6e718cfe812963d9912964b16cbd000"
+    },
+    "test/meta.jsonl": {
+      "bytes": 548126,
+      "sha256": "2a0988e969ec09576b155a1ec7a38119751862209a8d5165b86415713f488023"
+    },
+    "test/posture.u8": {
+      "bytes": 115200000,
+      "sha256": "565549ba2ef328f0bb0a757f9d02f9867d03dae617de6ae01e8bcb6ffa176eee"
+    },
+    "test/seg.u8": {
+      "bytes": 115200000,
+      "sha256": "6a6268470c3fa7b17140c85cdbf5ecd57d4781d6ede29aea1cc259cb0aafefde"
+    },
+    "train/depth.u16": {
+      "bytes": 1843200000,
+      "sha256": "605c7cadcc4280886c5879401a0faf17837223a49a94c24a1c03963f504f7ad5"
+    },
+    "train/images.u8": {
+      "bytes": 921600000,
+      "sha256": "9a91ca6adecc651e45732e26fda5a41a43bea58f8a1c16f599a677fb8bc8dc90"
+    },
+    "train/instance.u8": {
+      "bytes": 921600000,
+      "sha256": "158a0621a265cf5ec95271c6494ae7ffcaf08af111b2928345aeddf14be9e652"
+    },
+    "train/keypoints.f32": {
+      "bytes": 8064000,
+      "sha256": "25b6efffbdb1e57882093625c63bbd30daeee71ee0a8389583641c3825cdb906"
+    },
+    "train/meta.jsonl": {
+      "bytes": 4394917,
+      "sha256": "3165c363049fc9038161eb8397e2995c3f5fbe5f7561407711b0555b81106e06"
+    },
+    "train/posture.u8": {
+      "bytes": 921600000,
+      "sha256": "8a4228605e480298ff0dbb8aa0818e957b212c8e2aaece3dec4625b32513d8e8"
+    },
+    "train/seg.u8": {
+      "bytes": 921600000,
+      "sha256": "b5fb91fc9a7766c772459cb311e6359d3d205d465b87891f39ec0b98a38c35e3"
+    },
+    "val/depth.u16": {
+      "bytes": 230400000,
+      "sha256": "e4e04fafa2a0e6e749e122ba72dc9126ba5595aa91a495e17551de5b3ae71c29"
+    },
+    "val/images.u8": {
+      "bytes": 115200000,
+      "sha256": "e3350722034bf98386a7460a91e78d7f86330bc76ce8d2c79add0d4e808dfe6d"
+    },
+    "val/instance.u8": {
+      "bytes": 115200000,
+      "sha256": "c07eefb0faeedc8b6e4c29750a44eb9e11ade926d25b6c804a0cd6260ebe8704"
+    },
+    "val/keypoints.f32": {
+      "bytes": 1008000,
+      "sha256": "be1266c356b06c3daf9e84b3820aedd74249c5d9ad0c8c15c4c15823ff1617d2"
+    },
+    "val/meta.jsonl": {
+      "bytes": 545366,
+      "sha256": "292e4c831f13f5cdca141923cdb10af602780500aeca27c8cf7fc7d23240c3bf"
+    },
+    "val/posture.u8": {
+      "bytes": 115200000,
+      "sha256": "5dddbbb0d0e05e446ddf292d84a60c69deacc278a1519410565d2ba3568791ce"
+    },
+    "val/seg.u8": {
+      "bytes": 115200000,
+      "sha256": "cddb59ae51769a0fe913e62a6b369d011cef2e878f6db2acc5af0f0bd48f9d9a"
+    }
+  }
+}

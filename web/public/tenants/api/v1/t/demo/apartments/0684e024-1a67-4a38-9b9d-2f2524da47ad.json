@@ -1,0 +1,266 @@
+{
+  "alarms": [
+    {
+      "acknowledgedAt": null,
+      "acknowledgedBy": null,
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "arrivedBy": null,
+      "changes": [
+        {
+          "at": "2026-11-12T02:07:08.500Z",
+          "headlineKind": "AidOutOfReach",
+          "severity": "Alert",
+          "stage": "Raised"
+        },
+        {
+          "at": "2026-11-12T02:08:56.500Z",
+          "headlineKind": "AidOutOfReach",
+          "severity": "Alert",
+          "stage": "Resolved"
+        }
+      ],
+      "commands": [],
+      "episode": {
+        "boot": 2,
+        "id": 1,
+        "nonce": "9dc4f49f2254d2cf"
+      },
+      "escalatedAt": null,
+      "fell": false,
+      "headlineAt": "2026-11-12T02:07:08.500Z",
+      "headlineKind": "AidOutOfReach",
+      "id": "4a4b3252-44cd-40a9-bb59-011095301ab8",
+      "postFall": null,
+      "raisedAt": "2026-11-12T02:07:08.500Z",
+      "refused": [],
+      "residentId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "resolution": "Auto",
+      "resolvedAt": "2026-11-12T02:08:56.500Z",
+      "resolvedBy": null,
+      "robotArrivedAt": null,
+      "robotDispatchedAt": null,
+      "severity": "Alert",
+      "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "source": "VRN-D0005",
+      "staffArrivedAt": null,
+      "stage": "Resolved",
+      "triggerKind": "SittingOnBedEdge"
+    }
+  ],
+  "apartment": {
+    "blockers": [
+      "RobotMap",
+      "SensorPlacement",
+      "CameraCalibration",
+      "SensorRadiometry",
+      "RadarConfiguration",
+      "StaffRoster",
+      "PerceptionModel",
+      "NetworkSecurity",
+      "Consent",
+      "FloorReflectance",
+      "ExitsConfirmed"
+    ],
+    "devices": [
+      {
+        "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+        "claimedAt": "2026-11-11T20:40:00.000Z",
+        "firmware": "vigil 0.1.0",
+        "id": "13fdddcb-4344-4331-83f4-af12db7312c1",
+        "kind": "Robot",
+        "lastSeenAt": "2026-11-12T02:18:00.000Z",
+        "model": "Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar",
+        "online": true,
+        "serial": "VRB-D0005",
+        "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+        "state": "Active"
+      },
+      {
+        "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+        "claimedAt": "2026-11-11T20:40:00.000Z",
+        "firmware": "vigil 0.1.0",
+        "id": "88bf573d-8ada-4d2e-a792-3f41ee408d39",
+        "kind": "RoomNode",
+        "lastSeenAt": "2026-11-12T02:18:00.000Z",
+        "model": "Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver",
+        "online": true,
+        "serial": "VRN-D0005",
+        "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+        "state": "Active"
+      }
+    ],
+    "draftMap": null,
+    "id": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+    "label": "Room 5",
+    "lastState": {
+      "at": "2026-11-12T02:07:08.500Z",
+      "deviceT": 428.5,
+      "state": "SittingOnBedEdge"
+    },
+    "map": {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "bytes": 5910,
+      "confirmedAt": "2026-11-11T21:00:00.000Z",
+      "createdAt": "2026-11-11T21:00:00.000Z",
+      "format": "vigil-layout/1",
+      "id": "866aea5f-62b6-4f24-8e3d-cb42dc975db7",
+      "sensors": [],
+      "sha256": "0265ca86c75daee27a03d1f719dec49d74dd7b6436890544cc23f6f9b15c08c0",
+      "source": "FloorPlanImport",
+      "status": "Confirmed",
+      "uploadedBy": "Demo admin",
+      "version": 1,
+      "zones": [
+        {
+          "confirmed": true,
+          "id": "92ea4fb4-491e-4530-be75-8531def36db5",
+          "kind": "BedExit",
+          "label": "Bed exit",
+          "polygon": [
+            [
+              19.0,
+              2.87
+            ],
+            [
+              17.3,
+              2.87
+            ],
+            [
+              17.3,
+              2.4449997
+            ],
+            [
+              19.0,
+              2.4449997
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "e52b0fae-8bb4-413e-861f-549822da5a62",
+          "kind": "BathroomDoor",
+          "label": "Bathroom door",
+          "polygon": [
+            [
+              15.299999,
+              1.0999999
+            ],
+            [
+              14.5,
+              1.0999999
+            ],
+            [
+              14.5,
+              0.25
+            ],
+            [
+              15.299999,
+              0.25
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "e8a5ffc8-e079-462d-a8fb-c1e3d210bb86",
+          "kind": "ApartmentExit",
+          "label": "Apartment exit",
+          "polygon": [
+            [
+              10.839999,
+              4.12
+            ],
+            [
+              10.839999,
+              3.12
+            ],
+            [
+              11.459999,
+              3.12
+            ],
+            [
+              11.459999,
+              4.12
+            ]
+          ]
+        },
+        {
+          "confirmed": true,
+          "id": "5bbd17f8-b3c5-4c55-81cc-7dee397df0c3",
+          "kind": "ApartmentExit",
+          "label": "Apartment exit",
+          "polygon": [
+            [
+              19.46,
+              3.4199998
+            ],
+            [
+              19.46,
+              4.3199997
+            ],
+            [
+              18.84,
+              4.3199997
+            ],
+            [
+              18.84,
+              3.4199998
+            ]
+          ]
+        }
+      ]
+    },
+    "openAlarm": null,
+    "resident": {
+      "admittedAt": "2026-11-11T21:40:00.000Z",
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "fallRisk": "High",
+      "id": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "label": "Resident, room 5",
+      "pseudonym": "R-AWY6GXP7",
+      "usesWalkingAid": true
+    },
+    "robot": {
+      "at": "2026-11-12T02:16:46.000Z",
+      "batteryPct": 85.0,
+      "deviceT": 1006.0,
+      "light": "Off",
+      "mode": "Docked",
+      "serial": "VRB-D0005",
+      "shutterOpen": null,
+      "towing": false
+    },
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "siteModelId": "apt-5",
+    "status": "Commissioning",
+    "unitId": "1f95ebc6-1548-4a17-8215-ed88faabd673"
+  },
+  "breathing": [],
+  "events": [
+    {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "at": "2026-11-12T02:07:08.500Z",
+      "deviceT": 428.5,
+      "id": "31",
+      "kind": "SittingOnBedEdge",
+      "message": "Sitting on the bed edge at night",
+      "residentId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "severity": "Alert",
+      "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "source": "VRN-D0005",
+      "state": "SittingOnBedEdge"
+    },
+    {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "at": "2026-11-12T02:07:08.500Z",
+      "deviceT": 428.5,
+      "id": "32",
+      "kind": "AidOutOfReach",
+      "message": "Walking aid 0.3 m (± 0.7 m) from the bed",
+      "residentId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "severity": "Alert",
+      "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "source": "VRN-D0005",
+      "state": "SittingOnBedEdge"
+    }
+  ]
+}

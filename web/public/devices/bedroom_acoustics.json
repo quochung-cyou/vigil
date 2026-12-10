@@ -1,0 +1,279 @@
+{
+  "bandsHz": [
+    125.0,
+    250.0,
+    500.0,
+    1000.0,
+    2000.0,
+    4000.0,
+    8000.0
+  ],
+  "command": "vigil_audio_room --layout ../fixtures/wing/layout.json --out ../docs/devices/bedroom_acoustics.json --md ../docs/devices/bedroom_acoustics.md",
+  "inputs": {
+    "absorption": {
+      "ptbZipSha256": "d40814d54b90ed6cd22bb4a7584cef082b758ec01faa6cabf05493da06fe92fe",
+      "sha256": "4ebdf547a92770d958488b9a39d4e5feae095dc49e1cb1fa7ada918c5401b893"
+    },
+    "layout": {
+      "path": "../fixtures/wing/layout.json",
+      "sha256": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab"
+    }
+  },
+  "paths": [
+    {
+      "distanceM": 5.003255789983158,
+      "firstOrder": [
+        {
+          "delayMs": 1.89597273423866,
+          "levelDb": -1.622856625494252,
+          "point": [
+            0.0,
+            2.520821052631579,
+            0.8697894736842107
+          ],
+          "surface": "x0"
+        },
+        {
+          "delayMs": 0.6971294998527984,
+          "levelDb": -0.6758204895068878,
+          "point": [
+            4.5,
+            0.12455294117647082,
+            2.1222941176470584
+          ],
+          "surface": "x1"
+        },
+        {
+          "delayMs": 0.09068996110257661,
+          "levelDb": -0.6963676272484727,
+          "point": [
+            4.309483534281086,
+            0.0,
+            2.1579089436746446
+          ],
+          "surface": "y0"
+        },
+        {
+          "delayMs": 8.336211429556585,
+          "levelDb": -4.026713274504109,
+          "point": [
+            1.568130300983262,
+            4.72,
+            1.1706747729490354
+          ],
+          "surface": "y1"
+        },
+        {
+          "delayMs": 1.7819934131824904,
+          "levelDb": -1.1372315897662395,
+          "point": [
+            1.4136869118905047,
+            2.0515825491873394,
+            0.0
+          ],
+          "surface": "floor"
+        },
+        {
+          "delayMs": 0.42936807300181506,
+          "levelDb": -0.6151060536963872,
+          "point": [
+            3.8713715046604524,
+            0.35826897470039953,
+            2.4
+          ],
+          "surface": "ceiling"
+        }
+      ],
+      "label": "room-node speaker (bottom face of the corner unit) → resident lying in bed",
+      "mtiWideband": [
+        0.6030599511679441,
+        0.5408141386404133,
+        0.5722887964640356,
+        0.6064179187355094,
+        0.592033988222758,
+        0.5858374171690439,
+        0.6639802802004146
+      ],
+      "path": "roomNodeToBed",
+      "receiver": [
+        0.4,
+        2.75,
+        0.75
+      ],
+      "source": [
+        4.35,
+        0.02850000000000001,
+        2.1725
+      ],
+      "stiG711": 0.4109773832537368,
+      "stiWideband": 0.5981509860201897
+    },
+    {
+      "distanceM": 1.1760102040373628,
+      "firstOrder": [
+        {
+          "delayMs": 17.797784715756375,
+          "levelDb": -16.42192577034946,
+          "point": [
+            0.0,
+            2.2345492371705964,
+            0.6406796116504854
+          ],
+          "surface": "x0"
+        },
+        {
+          "delayMs": 2.8041944830939016,
+          "levelDb": -5.475787064229737,
+          "point": [
+            4.5,
+            2.2368156424581005,
+            0.6372625698324021
+          ],
+          "surface": "x1"
+        },
+        {
+          "delayMs": 9.873202658182201,
+          "levelDb": -12.444151039163984,
+          "point": [
+            3.6042729306487695,
+            0.0,
+            0.7112527964205816
+          ],
+          "surface": "y0"
+        },
+        {
+          "delayMs": 11.294672968454242,
+          "levelDb": -12.77232090535187,
+          "point": [
+            3.6056539235412473,
+            4.72,
+            0.5759154929577464
+          ],
+          "surface": "y1"
+        },
+        {
+          "delayMs": 0.7538345895078616,
+          "levelDb": -1.864840774036574,
+          "point": [
+            3.608828125,
+            2.483828125,
+            0.0
+          ],
+          "surface": "floor"
+        },
+        {
+          "delayMs": 6.979183100392066,
+          "levelDb": -10.030408186916208,
+          "point": [
+            3.6036079545454545,
+            2.1445170454545455,
+            2.4
+          ],
+          "surface": "ceiling"
+        }
+      ],
+      "label": "robot head speaker → resident lying on the floor (night recording, t = 180 s)",
+      "mtiWideband": [
+        0.6198850231614411,
+        0.5537699222732015,
+        0.5837679797872525,
+        0.6185949154805724,
+        0.6040847169348995,
+        0.5984331078844722,
+        0.6770880966227717
+      ],
+      "path": "robotToFloor",
+      "receiver": [
+        3.61,
+        2.56,
+        0.15
+      ],
+      "source": [
+        3.6,
+        1.91,
+        1.13
+      ],
+      "stiG711": 0.4192767657421994,
+      "stiWideband": 0.6106005416776399
+    }
+  ],
+  "room": {
+    "furniture": [
+      {
+        "id": "apt-1/bed",
+        "kind": "Bed",
+        "topAreaM2": 1.9474999999999998
+      },
+      {
+        "id": "apt-1/armchair",
+        "kind": "Armchair",
+        "topAreaM2": 0.6400000000000001
+      }
+    ],
+    "id": "apt-1/bedroom",
+    "sides": [
+      {
+        "material": "concreteWallPainted",
+        "side": 0,
+        "wall": "apt-1/w-west",
+        "windowM2": 1.8654999349999999
+      },
+      {
+        "material": "plasterboardPartition",
+        "side": 1,
+        "wall": "apt-1/w-bed-east",
+        "windowM2": 0.0
+      },
+      {
+        "material": "concreteWallPainted",
+        "side": 2,
+        "wall": "apt-1/w-south",
+        "windowM2": 2.08
+      },
+      {
+        "material": "concreteWallPainted",
+        "side": 3,
+        "wall": "apt-1/w-north",
+        "windowM2": 0.0
+      }
+    ],
+    "sizeM": [
+      4.5,
+      4.72,
+      2.4
+    ],
+    "volumeM3": 50.97599999999999
+  },
+  "rt60": {
+    "eyring": [
+      0.7509582981198628,
+      1.0522996444080612,
+      1.0182459873148082,
+      0.9057069704582861,
+      0.9680667337411136,
+      0.989751217433089,
+      0.7104369421362289
+    ],
+    "sabine": [
+      0.798916879315794,
+      1.0993742770722548,
+      1.064450067997756,
+      0.9511295048060131,
+      1.0107278333678522,
+      1.0234139155681492,
+      0.7276159997738068
+    ],
+    "t30ImageSource": [
+      2.0558909407145682,
+      1.8647672831377424,
+      1.2105662015663994,
+      0.9627950863770175,
+      1.0297165147745901,
+      1.1022619467132735,
+      0.745076336769118
+    ]
+  },
+  "snrDbAssumed": "30 dB in every band: 60 dB(A) speech at the listener vs the WHO 30 dB(A) bedroom night guideline [D]",
+  "stiNote": "STI per IEC 60268-16 indirect method, male weights, without the level-dependent masking terms",
+  "tool": "vigil_audio_room"
+}

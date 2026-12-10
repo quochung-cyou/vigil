@@ -1,0 +1,71 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* A part's whole name wraps: it is the only place the page shows it (#228). */
+.part {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+
+.status {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.status[data-status='unused'] {
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+
+.os {
+  display: block;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+}
+
+.source {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+}
+
+.source a {
+  color: inherit;
+}

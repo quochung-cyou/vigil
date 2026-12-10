@@ -1,0 +1,156 @@
+{
+  "format": "vigil-stream/2",
+  "generator": "vigil-optics 0.1.0 (vigil_render --stream)",
+  "recording": "wing_night_apt-6",
+  "recordingSha256": "2ed5b8174ab3f28f1989657a156d7e05af6c4c786c5f266adc6a9c0d9a2652aa",
+  "fps": 10,
+  "recordingT0": 0.0,
+  "recordingTEnd": 1079.9,
+  "width": 2304,
+  "height": 1296,
+  "encoder": {
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "gop": 10,
+    "bFrames": 0,
+    "preset": "slow"
+  },
+  "quality": {
+    "metric": "VMAF (libvmaf, model vmaf_v0.6.1), mean over the clip's frames, of the decoded video against the lossless frames passed through the same scaling and colour conversion; luma only",
+    "threshold": 93.0,
+    "crfRange": [
+      18,
+      45
+    ]
+  },
+  "clips": [
+    {
+      "id": "episode-apt-6-1",
+      "purpose": "episode",
+      "episodes": [
+        {
+          "apartmentId": "apt-6",
+          "id": 1,
+          "piece": 1,
+          "pieces": 1
+        }
+      ],
+      "firstFrame": 2985,
+      "t0": 298.5,
+      "frameCount": 567,
+      "durationS": 56.7,
+      "channels": {
+        "ir": {
+          "file": "episode-apt-6-1/ir.mp4",
+          "bytes": 1016429,
+          "sha256": "ebcc131bc7ef93bfd4e75f217d8d5dc008e31b167c35f2b571ffb098afb9dcfc",
+          "size": [
+            960,
+            540
+          ],
+          "crf": 29,
+          "vmaf": 93.354613
+        }
+      }
+    }
+  ],
+  "display": {
+    "seg": {
+      "bed": [
+        111,
+        91,
+        214
+      ],
+      "floor": [
+        58,
+        49,
+        39
+      ],
+      "furniture": [
+        75,
+        79,
+        99
+      ],
+      "none": [
+        10,
+        10,
+        12
+      ],
+      "person": [
+        255,
+        93,
+        93
+      ],
+      "robot": [
+        255,
+        179,
+        71
+      ],
+      "walker": [
+        87,
+        209,
+        201
+      ],
+      "wall": [
+        40,
+        42,
+        50
+      ]
+    },
+    "classes": {
+      "0": "none",
+      "1": "floor",
+      "2": "wall",
+      "3": "bed",
+      "4": "furniture",
+      "5": "person",
+      "6": "robot",
+      "7": "walker"
+    },
+    "depthRamp": [
+      [
+        255,
+        196,
+        110
+      ],
+      [
+        240,
+        110,
+        120
+      ],
+      [
+        150,
+        100,
+        230
+      ],
+      [
+        40,
+        70,
+        160
+      ]
+    ],
+    "depthNone": [
+      8,
+      8,
+      12
+    ],
+    "depthMaxM": 7.0,
+    "ir": "8-bit grey: 255 * (DN / full scale)^(1/2.2), as the stills",
+    "privacy": "the stills' privacy palette (scene blues by surface orientation and range, people reds)"
+  },
+  "binning": 2,
+  "samplesPerAxis": 2,
+  "seed": 1592592464,
+  "notes": [
+    "Same radiometric model, sources, sensor noise and auto-exposure as the stills (renders.json physics); per-frame auto-exposure.",
+    "2x2 summed binning of the native 4608x2592 readout (4 native pixels per output pixel: read noise x2, full well x4).",
+    "2x2 samples per pixel (anti-aliasing; the signal is the mean over samples, so its level does not depend on the count).",
+    "Clip frame k is the recorded frame nearest t0 + k/10 s of its clip; video time = k/10.",
+    "10 fps: the product camera rate (docs/PLAN.md §4.5, G8).",
+    "Clips are the windows the site shows: around each alarm episode the room node recorded (episode clips), an explicitly chosen window, or the whole recording. Outside every clip there is no camera video.",
+    "Videos: IR 960x540, the other channels 960x540, Lanczos-downscaled in linear light from the 2304x1296 frames (never upscaled); each at the highest CRF whose mean VMAF at its own size stays at or above 93 (quality.metric).",
+    "BT.709 limited-range 4:2:0, tagged; IR transfer is the 2.2 power tone map (bt470m), the display channels sRGB.",
+    "Depth, segmentation and privacy are display colours (lossy video cannot carry class ids or millimetres); see display.",
+    "Rendered in 871 s on the cpu backend (VIGIL_OPTICS_BACKEND: the CPU reference or the GPU, parity-tested against it)."
+  ]
+}

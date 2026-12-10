@@ -1,0 +1,11 @@
+B8b's verify (DEVICES, devices-b8b-054894e4.patch on HEAD 20b24b47, 2026-11-16), copied for
+tools/landing/test_expected_failures.py's TestSyncStepEntries. Every step printed ok, and
+devices-sync said "HEAD already blocks on 2 line(s); this patch adds 0", while the patched tree
+still blocked on both lines: the case where a sync step's entry was scored FIXED by mistake.
+
+  logs/20b24b47-074723/*         from code/target-devices/verify-n08/logs/20b24b47-074723/: the run's
+                                 gate-lines.txt (the patched tree's one gate run) and its small step
+                                 logs, verbatim (cargo-check.log, cargo-test.log and ts-sync.log left out)
+  gate-baseline/20b24b47....txt  from code/target-devices/verify-n08/gate-baseline/, verbatim: HEAD's blocks
+  verify.log                     code/target-devices/out/devices-b8b-054894e4.verify.log without its
+                                 "  ok    cargo-test" line (that line needs the 161 KB cargo-test.log), its checkout folder written /srv/vigil/ (LEAK-01)

@@ -1,0 +1,66 @@
+[package]
+name = "vigil-world"
+description = "Simulated care apartment: resident, staff, robot body, sensors, recorder. Drives the real product crates. Linux simulation server only."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+# The checkpoint's contract values as JSON (pendant.rs, radar_trace.rs, world/checkpoint.rs: checkpoint_json).
+vigil-contract = { path = "../vigil-contract", features = ["checkpoint"] }
+vigil-sim.workspace = true
+vigil-radar.workspace = true
+vigil-nav = { path = "../vigil-nav", features = ["sim-checkpoint"] }
+vigil-care = { path = "../vigil-care" }
+vigil-robot = { path = "../vigil-robot", features = ["sim-checkpoint"] }
+serde.workspace = true
+serde_json = "1"
+# The robot stream tool's frames (robot_stream.rs) and its gzipped recording input.
+png = "0.18"
+flate2 = "1"
+vigil-optics = { path = "../vigil-optics", features = ["gpu"] }
+# The pose tracker's state for the checkpoint (world/checkpoint.rs: PoseTrackerState).
+vigil-body = { path = "../vigil-body", features = ["checkpoint"] }
+vigil-perception = { path = "../vigil-perception" }
+# The product crates' state export/import (sim-checkpoint) for the checkpoint (world/checkpoint.rs):
+# this is a simulator crate, so it is never in a product build (gate check DEP-02).
+vigil-nodes = { path = "../vigil-nodes", features = ["sim-checkpoint"] }
+# The product's floor-plan rasteriser (apartment.rs rasterise), already in the tree through vigil-nodes.
+vigil-mapping = { path = "../vigil-mapping" }
+# The resident's E-Call pendant (pendant.rs): its state machine, frames, link budget and the RCU's receiver.
+vigil-ecall = { path = "../vigil-ecall", features = ["sim-checkpoint"] }
+# Each pendant unit's carrier offset and the link's bit errors, from the apartment's seed (pendant.rs).
+rand.workspace = true
+rand_chacha.workspace = true
+# Robot hardware design (single source) and the safety controller (robot_body.rs).
+vigil-hw = { path = "../vigil-hw" }
+vigil-safety = { path = "../vigil-safety", features = ["sim-checkpoint"] }
+# Thread CPU time for the cost meter (Linux CLOCK_THREAD_CPUTIME_ID).
+libc = "0.2"
+# The suite-internal walls' gypsum board (apartment.rs `WallFunction`; vigil-scene
+# shell.rs BOARD_M, EN 520); tests/bathroom_radar_reach.rs: the walls' radio
+# build-up (vigil-scene shell) and their ITU-R P.2040-4 Table 3 materials (the
+# scene manifest), the repository's one source of both; and the scene manifest
+# read directly, to check the door leaf (its thickness, the LiDAR's
+# reflectivity) against it.
+vigil-scene = { path = "../vigil-scene" }
+# The cliff noise check's counter-mode draws (vigil_cliff_noise).
+sha2 = "0.10"
+# vigil_robot_stream: the files it prints and the command it records, without machine paths.
+vigil-provenance = { path = "../vigil-provenance" }
+
+[features]
+# The N-07 decision record's layouts (`apartment::n07`: the apartment before
+# N-07 and the rejected placement A1), for tests only: this crate's own
+# (below) and vigil-wing's dev-dependency. The product never builds them.
+n07-record = []
+
+[dev-dependencies]
+# The integration tests compare with the N-07 record's layouts.
+vigil-world = { path = ".", features = ["n07-record"] }
+# tests/pendant.rs: the wing the apartments are placed in (vigil-wing `layout::build`), whose
+# every wall the E-Call channel maps are checked against (pendant::check_runs).
+vigil-wing = { path = "../vigil-wing" }
+# The checkpoint tests' state bytes (tests/pendant.rs).
+postcard = { version = "1", default-features = false, features = ["use-std"] }

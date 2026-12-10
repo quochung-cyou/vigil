@@ -1,0 +1,22 @@
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  white-space: nowrap;
+}
+
+.tag[data-kind='measured-in-sim'] {
+  color: var(--ink-primary);
+}
+
+.tag[data-kind='untagged'],
+.tag[data-kind='scripted'],
+.tag[data-kind='truth'] {
+  font-style: italic;
+}

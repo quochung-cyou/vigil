@@ -1,0 +1,9 @@
+{
+ "name": "VigilNet2 FP32",
+ "int8": false,
+ "params": 808767,
+ "macs": 660357120,
+ "arch": "v2",
+ "checkpointSha256": "d3ca8ca06f2fa016df42268c7110a95ce64b735a761343b1886df29019c13ffe",
+ "depth": "log range (m) per stride-2 cell, output 4"
+}

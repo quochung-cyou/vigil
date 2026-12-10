@@ -1,0 +1,30 @@
+{
+  "note": "Pretrained comparison arms of docs/results/perception_realdata_preregistration.md (internal diagnostic only). Official download locations only; sha256 pinned at first fetch (2026-11-14).",
+  "files": {
+    "p1-det": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmpose/rtmpose-cpu.zip",
+      "what": "OpenMMLab's 'rtmdet-nano + rtmpose-m for cpu sdk' bundle (RTMPose project README); its RTMDet-nano person detector (rtmdet_nano_8xb32-300e_coco-person_in1kpretrain, per its detail.json) is P1's detector",
+      "sha256": "54e1d48a8946c87d66e96f81438344fec6e471cb3e44b71dfa04be6e879f3528"
+    },
+    "p1-pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+      "what": "RTMPose-m Body7 256x192, OpenMMLab's ONNX SDK export (RTMPose project README)",
+      "sha256": "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741"
+    },
+    "f-start": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth",
+      "what": "RTMPose-m Body7 PyTorch checkpoint (RTMPose project README); arm F starts from its CSPNeXt-m backbone",
+      "sha256": "e48f03d0cfe1285ee8b6d3457ac3ce33a4594a92b080053ab1ec4a7e300975f2"
+    },
+    "p2": {
+      "url": "https://download.pytorch.org/models/keypointrcnn_resnet50_fpn_coco-fc266e95.pth",
+      "what": "torchvision KeypointRCNN_ResNet50_FPN_Weights.COCO_V1",
+      "sha256": "fc266e953d2b302cdcbb9ae66f71f6b0d4649928bf02dc573961e361e4918926"
+    },
+    "p3": {
+      "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task",
+      "what": "MediaPipe Pose Landmarker (full), from the Pose Landmarker guide (developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker); 'latest' is a moving name, so the pin is what decides",
+      "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+    }
+  }
+}

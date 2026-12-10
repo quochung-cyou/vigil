@@ -1,0 +1,36 @@
+// @cliArgs --board /ti/boards/CC1312R1_LAUNCHXL --rtos freertos
+
+/*
+ * The E-Call pendant on a LAUNCHXL-CC1312R1: the radio (ecall_radio.syscfg.js),
+ * the button (BTN-1), the buzz output (the green LED on the LaunchPad: the
+ * vibration motor is not chosen, docs/devices/ECALL.md), and five flash
+ * sectors from 0x4C000: the carrier correction's journal (ecall_carrier.c) in the
+ * first two, the frame counter's journal (ecall_counter.c) in the next two, at
+ * 0x50000 where it always was, and the pairing record (pendant id, key and the
+ * dock's carrier correction, written at the dock) in the fifth.
+ */
+system.getScript("./ecall_radio.syscfg.js");
+
+const GPIO = scripting.addModule("/ti/drivers/GPIO");
+const button = GPIO.addInstance();
+if (system.deviceData.board && system.deviceData.board.components["BTN-1"]) {
+    button.$hardware = system.deviceData.board.components["BTN-1"];
+}
+button.$name = "CONFIG_GPIO_BUTTON";
+button.pull = "Pull Up";
+button.interruptTrigger = "Falling Edge";
+
+const buzz = GPIO.addInstance();
+if (system.deviceData.board && system.deviceData.board.components.LED_GREEN) {
+    buzz.$hardware = system.deviceData.board.components.LED_GREEN;
+}
+buzz.$name = "CONFIG_GPIO_BUZZ";
+
+const NVS = scripting.addModule("/ti/drivers/NVS");
+const counter = NVS.addInstance();
+counter.$name = "CONFIG_NVS_COUNTER";
+counter.nvsType = "Internal";
+counter.internalFlash.regionBase = 0x4C000;
+counter.internalFlash.regionSize = 0xA000;
+
+const freertos_release_syscfg_js = system.getScript("freertos/builds/freertos_release.syscfg.js");

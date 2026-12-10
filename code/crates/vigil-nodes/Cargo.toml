@@ -1,0 +1,57 @@
+[package]
+name = "vigil-nodes"
+description = "The Vigil product as processes (ceiling node, care, robot, gateway) over QNX native message passing; the same binaries run on Linux over vigil-ipc's Unix backend."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+vigil-core.workspace = true
+vigil-ipc = { path = "../vigil-ipc" }
+vigil-radar.workspace = true
+vigil-care = { path = "../vigil-care" }
+vigil-robot = { path = "../vigil-robot" }
+# The safety controller's status frame and its state and reason codes (RobotReq::Safety).
+vigil-safety = { path = "../vigil-safety" }
+vigil-nav = { path = "../vigil-nav" }
+vigil-perception = { path = "../vigil-perception" }
+vigil-contract = { path = "../vigil-contract" }
+vigil-insights = { path = "../vigil-insights" }
+# The robot's localisation on its map (robot.rs).
+vigil-mapping = { path = "../vigil-mapping" }
+# The gateway link: Noise IK, TCP keepalive and framing (re-exported as secure, keepalive, wire).
+vigil-link = { path = "../vigil-link" }
+# The E-Call modem bridge (ecall_modem.rs): the receiver service, the modem link and its UART.
+vigil-ecall = { path = "../vigil-ecall" }
+# The care node's per-boot nonce from the OS random source (care.rs); patched for QNX 8.0 (code/third_party).
+getrandom = "0.4"
+# Staff commands (command.rs): Ed25519 verification of the cloud's signature (ring is already in the
+# tree through rustls, patched for QNX in code/third_party), its base64url, and the gate's state file.
+ring = "0.17"
+base64 = "0.22"
+serde_json = "1"
+
+[features]
+# The in-process nodes' state export/import, for the simulator's checkpoint (vigil-wing, through
+# vigil-world): no wire message carries it, and it is never in a shipped build (gate check DEP-02
+# feature-firewall, and every script that builds a product binary).
+sim-checkpoint = [
+  "vigil-care/sim-checkpoint",
+  "vigil-radar/sim-checkpoint",
+  "vigil-robot/sim-checkpoint",
+  "vigil-perception/sim-checkpoint",
+  "vigil-insights/sim-checkpoint",
+  "vigil-mapping/sim-checkpoint",
+  "vigil-nav/sim-checkpoint",
+  "vigil-safety/sim-checkpoint",
+  # LocalBus::export_state's walk of the nodes' state (checkpoint.rs: checkpoint_json::check).
+  "vigil-contract/checkpoint",
+]
+
+[dev-dependencies]
+vigil-sim.workspace = true
+vigil-audio = { path = "../vigil-audio" }
+# Socket options in the stalled-link tests (already in the tree through vigil-link).
+libc = "0.2"

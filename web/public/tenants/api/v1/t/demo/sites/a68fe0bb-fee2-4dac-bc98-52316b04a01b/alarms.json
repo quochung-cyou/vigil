@@ -1,0 +1,493 @@
+[
+  {
+    "acknowledgedAt": "2026-11-12T02:03:29.110Z",
+    "acknowledgedBy": "Mai",
+    "apartmentId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+    "arrivedBy": "Mai",
+    "changes": [
+      {
+        "at": "2026-11-12T02:01:08.500Z",
+        "headlineKind": "AidOutOfReach",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:02:08.900Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:03:11.100Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:03:29.110Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "Acknowledged"
+      },
+      {
+        "at": "2026-11-12T02:04:03.180Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "StaffPresent"
+      },
+      {
+        "at": "2026-11-12T02:05:34.300Z",
+        "headlineKind": "Fall",
+        "severity": "Alarm",
+        "stage": "StaffPresent"
+      },
+      {
+        "at": "2026-11-12T02:07:02.380Z",
+        "headlineKind": "Fall",
+        "severity": "Alarm",
+        "stage": "Resolved"
+      }
+    ],
+    "commands": [
+      {
+        "action": "Acknowledge",
+        "answeredAt": "2026-11-12T02:03:29.110Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:18:29.110Z",
+        "id": "apt-1/1/acknowledge/209110",
+        "issuedAt": "2026-11-12T02:03:29.110Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 1
+      },
+      {
+        "action": "Arrive",
+        "answeredAt": "2026-11-12T02:04:03.180Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:19:03.180Z",
+        "id": "apt-1/1/arrive/243180",
+        "issuedAt": "2026-11-12T02:04:03.180Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 2
+      },
+      {
+        "action": "Resolve",
+        "answeredAt": "2026-11-12T02:05:38.010Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:20:38.010Z",
+        "id": "apt-1/1/resolve/338010",
+        "issuedAt": "2026-11-12T02:05:38.010Z",
+        "note": "Mai tried to resolve the call before the post-fall checks",
+        "outcome": {
+          "Rejected": {
+            "reason": "a fall is resolved with the post-fall checks (NICE QS86 statements 4-6)"
+          }
+        },
+        "seq": 3
+      },
+      {
+        "action": "Resolve",
+        "answeredAt": "2026-11-12T02:07:02.380Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:22:02.380Z",
+        "id": "apt-1/1/resolve/422380",
+        "issuedAt": "2026-11-12T02:07:02.380Z",
+        "note": "Post-fall checks recorded; resident back in bed; staff leaving",
+        "outcome": "Applied",
+        "seq": 4
+      }
+    ],
+    "episode": {
+      "boot": 2,
+      "id": 1,
+      "nonce": "9dc4f49f2254d2cf"
+    },
+    "escalatedAt": null,
+    "fell": true,
+    "headlineAt": "2026-11-12T02:05:34.300Z",
+    "headlineKind": "Fall",
+    "id": "cf009b65-7643-4fd3-8eb4-993bf8fdc7e7",
+    "postFall": {
+      "fractureSigns": false,
+      "headInjurySuspected": false,
+      "medicalExaminationBy": "GP, on the morning round",
+      "moved": "StaffAssisted",
+      "spinalInjurySigns": false
+    },
+    "raisedAt": "2026-11-12T02:01:08.500Z",
+    "refused": [
+      {
+        "action": "Resolve",
+        "at": "2026-11-12T02:05:38.010Z",
+        "by": "Mai",
+        "commandId": "apt-1/1/resolve/338010",
+        "reason": "a fall is resolved with the post-fall checks (NICE QS86 statements 4-6)"
+      }
+    ],
+    "residentId": "4a101c00-e75a-4964-a2ff-4333dcd1c12d",
+    "resolution": "Staff",
+    "resolvedAt": "2026-11-12T02:07:02.380Z",
+    "resolvedBy": "Mai",
+    "robotArrivedAt": "2026-11-12T02:05:43.600Z",
+    "robotDispatchedAt": "2026-11-12T02:05:34.300Z",
+    "severity": "Alarm",
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "source": "VRN-D0001",
+    "staffArrivedAt": "2026-11-12T02:04:03.180Z",
+    "stage": "Resolved",
+    "triggerKind": "SittingOnBedEdge"
+  },
+  {
+    "acknowledgedAt": "2026-11-12T02:12:24.010Z",
+    "acknowledgedBy": "Mai",
+    "apartmentId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+    "arrivedBy": "Mai",
+    "changes": [
+      {
+        "at": "2026-11-12T02:01:48.300Z",
+        "headlineKind": "SittingOnBedEdge",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:01:51.900Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:12:06.000Z",
+        "headlineKind": "LongBathroomStay",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:12:24.010Z",
+        "headlineKind": "LongBathroomStay",
+        "severity": "Alert",
+        "stage": "Acknowledged"
+      },
+      {
+        "at": "2026-11-12T02:12:46.650Z",
+        "headlineKind": "LongBathroomStay",
+        "severity": "Alert",
+        "stage": "StaffPresent"
+      },
+      {
+        "at": "2026-11-12T02:13:47.190Z",
+        "headlineKind": "LongBathroomStay",
+        "severity": "Alert",
+        "stage": "Resolved"
+      }
+    ],
+    "commands": [
+      {
+        "action": "Acknowledge",
+        "answeredAt": "2026-11-12T02:12:24.010Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:27:24.010Z",
+        "id": "apt-4/1/acknowledge/744010",
+        "issuedAt": "2026-11-12T02:12:24.010Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 1
+      },
+      {
+        "action": "Arrive",
+        "answeredAt": "2026-11-12T02:12:46.650Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:27:46.650Z",
+        "id": "apt-4/1/arrive/766650",
+        "issuedAt": "2026-11-12T02:12:46.650Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 2
+      },
+      {
+        "action": "Resolve",
+        "answeredAt": "2026-11-12T02:13:47.190Z",
+        "by": "Mai",
+        "expiresAt": "2026-11-12T02:28:47.190Z",
+        "id": "apt-4/1/resolve/827190",
+        "issuedAt": "2026-11-12T02:13:47.190Z",
+        "note": "Resident back in bed; staff leaving",
+        "outcome": "Applied",
+        "seq": 3
+      }
+    ],
+    "episode": {
+      "boot": 2,
+      "id": 1,
+      "nonce": "9dc4f49f2254d2cf"
+    },
+    "escalatedAt": null,
+    "fell": false,
+    "headlineAt": "2026-11-12T02:12:06.000Z",
+    "headlineKind": "LongBathroomStay",
+    "id": "cb5a9b2d-3a35-4bce-8522-7a3e9ba44420",
+    "postFall": null,
+    "raisedAt": "2026-11-12T02:01:48.300Z",
+    "refused": [],
+    "residentId": "cf8158d7-cd9f-46e9-a0d1-34639c200533",
+    "resolution": "Staff",
+    "resolvedAt": "2026-11-12T02:13:47.190Z",
+    "resolvedBy": "Mai",
+    "robotArrivedAt": null,
+    "robotDispatchedAt": null,
+    "severity": "Alert",
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "source": "VRN-D0004",
+    "staffArrivedAt": "2026-11-12T02:12:46.650Z",
+    "stage": "Resolved",
+    "triggerKind": "SittingOnBedEdge"
+  },
+  {
+    "acknowledgedAt": "2026-11-12T02:06:45.700Z",
+    "acknowledgedBy": "Jonas",
+    "apartmentId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+    "arrivedBy": "Jonas",
+    "changes": [
+      {
+        "at": "2026-11-12T02:03:38.500Z",
+        "headlineKind": "AidOutOfReach",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:04:38.900Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:05:41.100Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:06:45.700Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "Acknowledged"
+      },
+      {
+        "at": "2026-11-12T02:07:07.350Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "StaffPresent"
+      },
+      {
+        "at": "2026-11-12T02:09:07.330Z",
+        "headlineKind": "WalkingWithoutAid",
+        "severity": "Alarm",
+        "stage": "Resolved"
+      }
+    ],
+    "commands": [
+      {
+        "action": "Acknowledge",
+        "answeredAt": "2026-11-12T02:06:45.700Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:21:45.700Z",
+        "id": "apt-3/1/acknowledge/405700",
+        "issuedAt": "2026-11-12T02:06:45.700Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 1
+      },
+      {
+        "action": "Arrive",
+        "answeredAt": "2026-11-12T02:07:07.350Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:22:07.350Z",
+        "id": "apt-3/1/arrive/427350",
+        "issuedAt": "2026-11-12T02:07:07.350Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 2
+      },
+      {
+        "action": "Resolve",
+        "answeredAt": "2026-11-12T02:09:07.330Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:24:07.330Z",
+        "id": "apt-3/1/resolve/547330",
+        "issuedAt": "2026-11-12T02:09:07.330Z",
+        "note": "Resident back in bed; staff leaving",
+        "outcome": "Applied",
+        "seq": 3
+      }
+    ],
+    "episode": {
+      "boot": 2,
+      "id": 1,
+      "nonce": "9dc4f49f2254d2cf"
+    },
+    "escalatedAt": null,
+    "fell": false,
+    "headlineAt": "2026-11-12T02:05:50.900Z",
+    "headlineKind": "WalkingWithoutAid",
+    "id": "4364de32-03b9-436e-a1c9-126da0baff65",
+    "postFall": null,
+    "raisedAt": "2026-11-12T02:03:38.500Z",
+    "refused": [],
+    "residentId": "40158878-c3c4-482c-b324-8c7c0a99471d",
+    "resolution": "Staff",
+    "resolvedAt": "2026-11-12T02:09:07.330Z",
+    "resolvedBy": "Jonas",
+    "robotArrivedAt": null,
+    "robotDispatchedAt": null,
+    "severity": "Alarm",
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "source": "VRN-D0003",
+    "staffArrivedAt": "2026-11-12T02:07:07.350Z",
+    "stage": "Resolved",
+    "triggerKind": "SittingOnBedEdge"
+  },
+  {
+    "acknowledgedAt": "2026-11-12T02:05:30.110Z",
+    "acknowledgedBy": "Jonas",
+    "apartmentId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+    "arrivedBy": "Jonas",
+    "changes": [
+      {
+        "at": "2026-11-12T02:05:08.500Z",
+        "headlineKind": "SittingOnBedEdge",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:05:12.100Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:05:30.110Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Acknowledged"
+      },
+      {
+        "at": "2026-11-12T02:05:45.130Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "StaffPresent"
+      },
+      {
+        "at": "2026-11-12T02:06:27.690Z",
+        "headlineKind": "BedExit",
+        "severity": "Alert",
+        "stage": "Resolved"
+      }
+    ],
+    "commands": [
+      {
+        "action": "Acknowledge",
+        "answeredAt": "2026-11-12T02:05:30.110Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:20:30.110Z",
+        "id": "apt-6/1/acknowledge/330110",
+        "issuedAt": "2026-11-12T02:05:30.110Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 1
+      },
+      {
+        "action": "Arrive",
+        "answeredAt": "2026-11-12T02:05:45.130Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:20:45.130Z",
+        "id": "apt-6/1/arrive/345130",
+        "issuedAt": "2026-11-12T02:05:45.130Z",
+        "note": null,
+        "outcome": "Applied",
+        "seq": 2
+      },
+      {
+        "action": "Resolve",
+        "answeredAt": "2026-11-12T02:06:27.690Z",
+        "by": "Jonas",
+        "expiresAt": "2026-11-12T02:21:27.690Z",
+        "id": "apt-6/1/resolve/387690",
+        "issuedAt": "2026-11-12T02:06:27.690Z",
+        "note": "Resident back in bed; staff leaving",
+        "outcome": "Applied",
+        "seq": 3
+      }
+    ],
+    "episode": {
+      "boot": 2,
+      "id": 1,
+      "nonce": "9dc4f49f2254d2cf"
+    },
+    "escalatedAt": null,
+    "fell": false,
+    "headlineAt": "2026-11-12T02:05:12.100Z",
+    "headlineKind": "BedExit",
+    "id": "e9742d14-d488-4adb-b482-2882e7afdf82",
+    "postFall": null,
+    "raisedAt": "2026-11-12T02:05:08.500Z",
+    "refused": [],
+    "residentId": "6f90bab5-040c-4cf2-a3ce-d95b4fe92b52",
+    "resolution": "Staff",
+    "resolvedAt": "2026-11-12T02:06:27.690Z",
+    "resolvedBy": "Jonas",
+    "robotArrivedAt": null,
+    "robotDispatchedAt": null,
+    "severity": "Alert",
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "source": "VRN-D0006",
+    "staffArrivedAt": "2026-11-12T02:05:45.130Z",
+    "stage": "Resolved",
+    "triggerKind": "SittingOnBedEdge"
+  },
+  {
+    "acknowledgedAt": null,
+    "acknowledgedBy": null,
+    "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+    "arrivedBy": null,
+    "changes": [
+      {
+        "at": "2026-11-12T02:07:08.500Z",
+        "headlineKind": "AidOutOfReach",
+        "severity": "Alert",
+        "stage": "Raised"
+      },
+      {
+        "at": "2026-11-12T02:08:56.500Z",
+        "headlineKind": "AidOutOfReach",
+        "severity": "Alert",
+        "stage": "Resolved"
+      }
+    ],
+    "commands": [],
+    "episode": {
+      "boot": 2,
+      "id": 1,
+      "nonce": "9dc4f49f2254d2cf"
+    },
+    "escalatedAt": null,
+    "fell": false,
+    "headlineAt": "2026-11-12T02:07:08.500Z",
+    "headlineKind": "AidOutOfReach",
+    "id": "4a4b3252-44cd-40a9-bb59-011095301ab8",
+    "postFall": null,
+    "raisedAt": "2026-11-12T02:07:08.500Z",
+    "refused": [],
+    "residentId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+    "resolution": "Auto",
+    "resolvedAt": "2026-11-12T02:08:56.500Z",
+    "resolvedBy": null,
+    "robotArrivedAt": null,
+    "robotDispatchedAt": null,
+    "severity": "Alert",
+    "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+    "source": "VRN-D0005",
+    "staffArrivedAt": null,
+    "stage": "Resolved",
+    "triggerKind": "SittingOnBedEdge"
+  }
+]

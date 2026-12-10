@@ -1,0 +1,27 @@
+[package]
+name = "vigil-room"
+description = "The room-node runtime process: the feed's camera and radar frames through perception and the care rules, outputs to the site link."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-sitelink = { path = "../vigil-sitelink" }
+vigil-contract = { path = "../vigil-contract" }
+# The E-Call bridge's binary (bin/ecall-modem.rs): the modem's UART; and the device's
+# monotonic clock, the care time of a staff command.
+vigil-ecall = { path = "../vigil-ecall" }
+
+[dev-dependencies]
+vigil-core.workspace = true
+vigil-sim.workspace = true
+# tests/site_outbox.rs: the device's Noise key and its outbox's limits.
+vigil-link = { path = "../vigil-link" }
+vigil-uplink = { path = "../vigil-uplink" }
+# tests/egress.rs, the egress census (all already in the tree): its recording serde
+# Serializer, the recordings it reads, and the product constants its bounds come from.
+serde.workspace = true
+serde_json = "1"
+vigil-perception = { path = "../vigil-perception" }
+vigil-insights = { path = "../vigil-insights" }

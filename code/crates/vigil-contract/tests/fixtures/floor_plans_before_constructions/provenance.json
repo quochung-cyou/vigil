@@ -1,0 +1,16 @@
+{
+  "provenance": {
+    "what": "Floor plans as the cloud stores them (site_maps.document, vigil-layout/1), written before walls had a construction: the Demo tenant's 7 map documents web/public/tenants/api/v1/t/demo/maps/<id>/document.json, each copied byte for byte as <id>.json. The layout record (e4432a2ae01f83649f21ee557636f7b2399a4f0f) and the demo home (79724fb3c432390e4a43fb6d791492b7944209d6) changed the export's inputs: run at acd056652c98c5ecf11ebac8a59d37340af1d734, it gave 7 of its 8 plans other ids and every plan's walls a construction, and left these 7 files in place as not part of its export. They are kept here so that a plan stored before constructions is still read (vigil-contract layout.rs, the_floor_plans_stored_before_walls_had_a_construction_load_and_save_unchanged).",
+    "commit": "927c0eee8af006a0e432759a47a12e6a02d8a965",
+    "how": "Added to web/public/tenants at that commit, as the Demo tenant's export (`vigil_cloud export`, vigil-cloud export.rs) writes them. The export at a02dc9544c612c90ddb6e1bfd24ad6b5d95c8a9c wrote the same bytes: its manifest (web/public/tenants/manifest.json) lists them among its outputs, and git records no change to them since. Copied from web/public/tenants at c16e45e68ed3eec75bc788e856b7f6cc799e8401."
+  },
+  "files": {
+    "354bff20-0fa7-4ea6-905c-38923d47d395.json": "bfcbc1f6eadfdd00db6549b751f1eabe8f5219e3c10c7a06e647313adf107e30",
+    "973b297a-57e7-4bf8-b566-4c4546adb4c7.json": "3954fbe3edb0570c69147326b3ea4b82932f0356d7fd122e61c165ace7e71b01",
+    "9db612aa-cd0d-411a-8332-ca50ac037fc7.json": "b6f817524e72c749e164e735f3aa9fab5ccb0c8b096fda5d07ccef9040bae12c",
+    "bbea9f1b-b22f-439f-9601-e964840e87da.json": "663b62f50b8c8f9ef3008efb685d310c60ddc20c7212c608a88d8b7c34c448b5",
+    "ca4344e5-4a06-4a7a-b5b6-4be9f4716f2c.json": "34a6d06abf2d28e889fe4546db270084e6e94762b68fa6d420a13abd2e54a230",
+    "ca4f5508-a1ea-451f-9d3f-748adea1ffc9.json": "d335978a88a0f36eb48c386bfd3f4e82af6b5d8a16436366440da747786dd84a",
+    "e52b0fae-8bb4-413e-861f-549822da5a62.json": "12c48f10db2335847cf5a5a70491fdd660ca0a207caf25878a04d5b13f8c27d8"
+  }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "vigil-camd"
+description = "The room node's camera process: QNX Video Capture (libcapture) frames into the room-node runtime's feed."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-perception = { path = "../vigil-perception" }
+libc = "0.2"
+
+[dev-dependencies]
+# tests/clock.rs: the E-Call bridge's clock, which camd's frame times must share.
+vigil-ecall = { path = "../vigil-ecall" }
+
+[build-dependencies]
+cc = "1"

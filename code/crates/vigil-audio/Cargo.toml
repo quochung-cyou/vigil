@@ -1,0 +1,17 @@
+[package]
+name = "vigil-audio"
+description = "Two-way audio for the room node and the robot: room acoustics (image-source method, PTB absorption data), RT60, STI per IEC 60268-16, ITU-T G.711 coding, call sessions with consent rules."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+vigil-ipc = { path = "../vigil-ipc" }
+# The room node's speaker as installed, for the room-acoustics tool (vigil_audio_room).
+vigil-hw = { path = "../vigil-hw" }
+vigil-care = { path = "../vigil-care" }
+# The layout's walls and their construction, for the room-acoustics tool (vigil_audio_room).
+vigil-contract = { path = "../vigil-contract" }
+sha2 = "0.10"

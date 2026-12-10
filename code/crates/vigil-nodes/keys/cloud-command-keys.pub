@@ -1,0 +1,5 @@
+# Vigil Cloud staff-command signing keys the room node accepts.
+# Ed25519 public keys, base64url without padding; one per line.
+# During a rotation both the old and the new key are listed.
+# <key> <added YYYY-MM-DD> <note>
+6XuCKBvq5hW5Tej2h9rsrzeMQH08XBacn4v3bFSaiZw  2026-11-12  initial

@@ -1,0 +1,71 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.value {
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.md .value {
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+}
+
+.lg .value {
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+}
+
+.unit {
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.arrow {
+  font-weight: var(--weight-semibold);
+  color: var(--ink-muted);
+}
+
+.arrow[data-tone='good'] {
+  color: var(--status-good);
+}
+
+.arrow[data-tone='critical'] {
+  color: var(--status-critical);
+}
+
+.trend {
+  margin-top: var(--space-2);
+}
+
+.footnote {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}

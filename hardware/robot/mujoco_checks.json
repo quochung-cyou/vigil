@@ -1,0 +1,578 @@
+{
+  "mujocoVersion": "4.0.0",
+  "modelSha256": "4b4994c5badab9eacdd3cff196f3fea04293d9e8eea96a8192a4c615c41d9bb8",
+  "quantities": [
+    {
+      "label": "Model mass",
+      "value": 21.999899999999997,
+      "unit": "kg",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Settle: height drift",
+      "value": 2.6838214771629466e-06,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Settle: tilt",
+      "value": 0.0016082466890920335,
+      "unit": "°",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Settle: share of the weight on the drive wheels",
+      "value": 69.8076236425791,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Drive: speed at 7.5 rad/s wheels",
+      "value": 0.5987061403206771,
+      "unit": "m/s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Brake: stopping distance (actuator hard stop)",
+      "value": 0.06662204538701337,
+      "unit": "m",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Brake: peak tilt",
+      "value": 0.02170822749772339,
+      "unit": "°",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Push at shell top: force when sliding starts",
+      "value": 31.2,
+      "unit": "N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Push at shell top: force when tilt > 5°",
+      "value": 120.8,
+      "unit": "N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Traction: tyres' forward force over their normal force before they slip",
+      "value": 0.36079531685155314,
+      "unit": "×N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Traction, rigid base under the old contact model (condim 6)",
+      "value": 0.32334431355989257,
+      "unit": "×N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Braked, drive off: creep under 60 % of the holding force",
+      "value": 0.09902079621500082,
+      "unit": "mm/s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Braked, drive off: creep at MuJoCo's default wheel friction softness",
+      "value": 16.06428169042924,
+      "unit": "mm/s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Settle share, rigid base under the old contact model",
+      "value": 53.085547115082136,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Drive-on: largest |v − ω·R| / ω·R after 50 ms (the model's own)",
+      "value": 0.22480498467126647,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Drive-on: slip over 1.5 s (the model's own)",
+      "value": 1.3238103238918058,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Speed loop: largest difference from vigil-hw's table, this file's law / MuJoCo",
+      "value": 8.881784197001252e-16,
+      "unit": "rad/s or N·m",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Speed loop, the high-load turn (test load, 2.3 N·m, free wheel): end speed with the PI",
+      "value": 0.3749989527270681,
+      "unit": "rad/s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Speed loop, the high-load turn (test load, 2.3 N·m, free wheel): end speed with the P-only loop before it",
+      "value": 0.04642857142857143,
+      "unit": "rad/s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Brake: drive torque sign changes in the skid",
+      "value": 9,
+      "unit": "changes",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Brake: share of the skid (after its onset) with a tyre off the floor",
+      "value": 16.07843137254902,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: square 6.4 mm: runs that climb (of 6)",
+      "value": 4,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: square 13 mm: runs that climb (of 6)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: square 15 mm: runs that climb (of 6)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: 13 mm, AD M chamfer (5 mm up, then 45°): runs that climb (of 6)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: 12.7 mm threshold, EZ-ACCESS 1/2 in mats both sides: runs that climb (of 6)",
+      "value": 4,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door threshold, suspended robot robot alone: 19.05 mm threshold, EZ-ACCESS 3/4 in mats both sides: runs that climb (of 6)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: drive, a step to the room speed, after a 1 s settle: longest stretch above the continuous torque",
+      "value": 0.17700000000000013,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: hard stop, from the room speed, with its settle and 4 s drive: longest stretch above the continuous torque",
+      "value": 0.17700000000000013,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: drive-on, from rest, ramped at the acceleration limit to the room speed: longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: turn, on the spot at the yaw limit (1.5 rad/s), from rest to rest, one revolution (turned 360.0°): longest stretch above the continuous torque",
+      "value": 0.0,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: turn, arc at the room speed at the navigator's tightest radius (0.40 m: 1.5 rad/s at 0.6 m/s), from rest to rest, one revolution (turned 359.8°): longest stretch above the continuous torque",
+      "value": 0.9220000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold square 6.4 mm (worst run): longest stretch above the continuous torque",
+      "value": 0.4010000000000003,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold square 13 mm (worst run): longest stretch above the continuous torque",
+      "value": 0.7450000000000006,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold square 15 mm (worst run): longest stretch above the continuous torque",
+      "value": 0.8400000000000006,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold 13 mm, AD M chamfer (5 mm up, then 45°) (worst run): longest stretch above the continuous torque",
+      "value": 0.7600000000000006,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold 12.7 mm threshold, EZ-ACCESS 1/2 in mats both sides (worst run): longest stretch above the continuous torque",
+      "value": 0.18600000000000014,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold 19.05 mm threshold, EZ-ACCESS 3/4 in mats both sides (worst run): longest stretch above the continuous torque",
+      "value": 0.20300000000000015,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: threshold route ramp (vigil-hw routes::ROUTE_RAMP) at the noise-free rule's rise: 6.4 mm, 1:12, 0.0 mm edge (worst run): longest stretch above the continuous torque",
+      "value": 0.16800000000000012,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock nominal (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock lateral +30 mm (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock lateral −30 mm (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock yaw +8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock yaw −8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock +30 mm, +8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock +30 mm, −8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock −30 mm, +8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: dock −30 mm, −8° (worst run): longest stretch above the continuous torque",
+      "value": 0.016000000000000007,
+      "unit": "s",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: robot-alone driving cases above the continuous torque for more than 5 s",
+      "value": 0,
+      "unit": "cases",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "I²t: highest winding state over every robot-alone driving case",
+      "value": 28.564610264201978,
+      "unit": "% of the limit",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Share sweep, suspended: lowest",
+      "value": 68.62954611473262,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Share sweep, suspended: highest",
+      "value": 70.87333569577702,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Share sweep, rigid base: lowest",
+      "value": 0.0,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Share sweep, rigid base: highest",
+      "value": 97.85202961016996,
+      "unit": "%",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Step down 27 mm at the slow speed, suspended: rest short of the edge",
+      "value": 266.5667915722687,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Step down 27 mm at the room speed, suspended: rest short of the edge",
+      "value": 42.67611254981829,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Step down 150 mm at the slow speed, suspended: rest short of the edge",
+      "value": 266.56681042771714,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Step down 150 mm at the room speed, suspended: rest short of the edge",
+      "value": 42.676137009656,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door thresholds, suspended: runs that climb (of 42)",
+      "value": 14,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door thresholds, rigid base: runs that climb (of 24)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Door thresholds, rigid base: runs that climb (of 24)",
+      "value": 0,
+      "unit": "runs",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Dock: least charging contact compression, all cases",
+      "value": 1.4909019663804142,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Dock: most charging contact compression, all cases",
+      "value": 1.9609458692110997,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Dock: least charging contact force, all cases",
+      "value": 2.9864114881319255,
+      "unit": "N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Dock: most charging contact force, all cases",
+      "value": 3.471154412929809,
+      "unit": "N",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    },
+    {
+      "label": "Dock: bumper band nearest the dock, all cases",
+      "value": 3.070843437240583,
+      "unit": "mm",
+      "tag": "MeasuredSim",
+      "source": "MuJoCo 4.0.0, hardware/tools/mjcf_check.py"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "the drive law in vigil-hw's table (hardware/robot/drive_loop.json) is the model's own: kp, ki, the cap, the step and the free wheel's inertia",
+      "pass": true
+    },
+    {
+      "rule": "this file's drive law reproduces vigil-hw's table within 1e-09 (rad/s, N·m) at every recorded step of every case",
+      "pass": true
+    },
+    {
+      "rule": "MuJoCo, with the MJCF's drive actuator and the law each step, reproduces vigil-hw's table within 1e-09",
+      "pass": true
+    },
+    {
+      "rule": "the speed loop has no steady error under a constant load torque, for a step and through a ramp (within 0.0001 rad/s at the end; P only: load / kp) [D]",
+      "pass": true
+    },
+    {
+      "rule": "at the cap the drive's torque and its integral stay within ±τ_max (the anti-windup), and the loop settles",
+      "pass": true
+    },
+    {
+      "rule": "settles on its contacts (drift < 5 mm, tilt < 1°)",
+      "pass": true
+    },
+    {
+      "rule": "reaches the room speed limit within 10%",
+      "pass": true
+    },
+    {
+      "rule": "hard stop from 0.6 m/s stays below 5° tilt",
+      "pass": true
+    },
+    {
+      "rule": "the hard stop's skid stops as Coulomb friction says (within 10 % of v² / 2μg·share, the tyres' mean share while they skid) [D]",
+      "pass": true
+    },
+    {
+      "rule": "a push at the shell top slides it before it tips",
+      "pass": true
+    },
+    {
+      "rule": "the driven tyres hold μ × their normal force before they slip, on the rigid base under the fixed contacts (ratio within 5 % of the pair's μ; the suspended robot lifts its front casters first) [D]",
+      "pass": true
+    },
+    {
+      "rule": "the holding brakes hold the robot against 60 % of their holding force (creep < 1 mm/s) [D]",
+      "pass": true
+    },
+    {
+      "rule": "the suspended robot's drive-wheel share stays in its 65-80 % band at every contact softness and caster offset",
+      "pass": true
+    },
+    {
+      "rule": "dock, nominal: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, lateral +30 mm: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, lateral −30 mm: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, yaw +8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, yaw −8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, +30 mm, +8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, +30 mm, −8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, −30 mm, +8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "dock, −30 mm, −8°: both contacts on their own strips, 0.00-2.60 mm compressed at 1.5-4.1 N, nothing else touching the dock, at all 3 stop delays",
+      "pass": true
+    },
+    {
+      "rule": "drive-on: from 50 ms the wheel centre moves within 10 % of ω·R and slips under 2 mm [D]",
+      "pass": true
+    },
+    {
+      "rule": "step down: the cliff stop halts the suspended robot short of a 27 mm and a 150 mm drop at the slow test speed and the room speed (rule above the step-down table)",
+      "pass": true
+    },
+    {
+      "rule": "the route ramp (vigil-hw routes::ROUTE_RAMP) at its highest rise: the suspended robot alone climbs it at every approach and speed (none when the requirement is no ramp)",
+      "pass": true
+    },
+    {
+      "rule": "vigil-hw routes::ROUTE_RAMP is the ramp studies' result (the robot alone: the highest rise clearing the trip margin and the gradients passing there)",
+      "pass": true
+    },
+    {
+      "rule": "no MuJoCo instability warning (bad qacc) in any check",
+      "pass": true
+    }
+  ]
+}

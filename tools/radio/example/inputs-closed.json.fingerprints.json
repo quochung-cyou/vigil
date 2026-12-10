@@ -1,0 +1,82 @@
+{
+  "apartmentFingerprints": {
+    "apt-1": "8ef3a704edd7980f26ebfce10a26a43d28bbfc970fcce428a37fe300f124ddfe"
+  },
+  "interiorDoors": "closed",
+  "layoutFingerprint": "98bf6c40f951a81560ba5816c71e4c7656884a627c6c583eae71c0d6752ab8eb",
+  "materialRules": [
+    {
+      "element": "solid walls (Wall.construction Concrete)",
+      "rule": "concrete, the one layer of the wall's own thickness the construction states, drawn as max(1, round(thickness / dx)) whole cells centred on the wall line: 0.12 m is 5 cells at 2.5 cm, wherever the wall sits [D]"
+    },
+    {
+      "element": "stud walls (Wall.construction Plasterboard)",
+      "rule": "plasterboard, the construction's boards together (layers x board thickness; the cavity between them is air), drawn as max(1, round(boards / dx)) whole cells centred on the wall line: two 12.5 mm boards are 1 cell at 2.5 cm [D]"
+    },
+    {
+      "element": "door leaves",
+      "rule": "only the layout's (Opening.leaf): wood (door::DOOR_LEAF_MATERIAL, ITU-R P.2040-4 wood), in the box door::leaf_box gives at the leaf's angle in the set (interior doors); a cell is wood if its centre lies in the box, and a box thinner than a cell takes the nearest layer of cells, at least one, so a leaf never vanishes [D]. A latched leaf, which no one passes (door::passable), is its closed wood leaf, not wall. A closed 4 cm wood leaf costs 0.58 dB at normal incidence (slab_transmission_db, ITU-R P.2040-4 wood)"
+    },
+    {
+      "element": "openings without a leaf",
+      "rule": "air in both sets, as the layout has them: a doorway the layout gives no leaf [D]"
+    },
+    {
+      "element": "interior doors",
+      "rule": "every leaf at its night rest angle (door::rest_rad(leaf, true)) in both sets: a self-closing, latched or hold-open leaf closed (0), a free-swing leaf at the angle it is left at; the apartment's one leaf without a rest angle (door::varied_leaf, the en-suite door; door::check_leaves allows one) closed (0) in the closed set and open square to its wall (pi/2) in the open set, one solve per state (interiorDoors); a part-open varied leaf takes the worse of the two sets per cell [D]"
+    },
+    {
+      "element": "resting states",
+      "rule": "someone passing a self-closing door opens it briefly, a transient the maps don't model: the radio uses each leaf's rest [D]; a transmission while a leaf is away from its rest uses the rest-state maps [D]; no run records the doors' openings yet (`NightTruth::door_openings` was dropped until a scorer needs it). The maps are the night rest's, when the E-Call matters most: the corridor's hold-open fire doors closed, as the wing's night programme closes them. Their day-open state (the hold-open angle) is not solved; closed is the conservative case for it"
+    },
+    {
+      "element": "windows",
+      "rule": "uncoated glazing, transparent at 869 MHz (not modelled) [D]"
+    },
+    {
+      "element": "floor and ceiling slabs",
+      "rule": "concrete, 0.2 m, below z = 0 and above the ceiling height [D]"
+    },
+    {
+      "element": "beds",
+      "rule": "steel care-bed frame, perfect conductor sheet 0.30-0.35 m above the floor over the bed footprint [D]"
+    },
+    {
+      "element": "receivers",
+      "rule": "each apartment's receiver antenna (vigil_hw::room::INSTALL.antenna, placed), a point source in the cell that holds it, found in whole millimetres, (receiver - grid origin) // cell, so a receiver exactly on a cell face belongs to the cell above, the same on every machine [D]"
+    },
+    {
+      "element": "where walls meet",
+      "rule": "a solid wall runs through the junction and a stud wall stops at its face; an opening clears only its own wall, and a leaf fills only what no wall covers [D]"
+    },
+    {
+      "element": "not modelled",
+      "rule": "furniture other than the steel bed frame, the robot and its dock, people's bodies (body loss is a swept parameter), window glass: not modelled [D]"
+    },
+    {
+      "element": "not modelled: window glass",
+      "rule": "a single uncoated pane of 4 mm or 6 mm [D] passes a plane wave at normal incidence with 0.18 dB or 0.37 dB of loss (slab_transmission_db, ITU-R P.2040-4 glass), against 5.42 dB for a 0.12 m concrete wall; low-E (metal-coated) glazing is not uncoated glass and is not covered: an open gap if the building has it"
+    },
+    {
+      "element": "not modelled: wooden furniture",
+      "rule": "an 18 mm wood panel [D] costs 0.22 dB per panel at normal incidence (slab_transmission_db, ITU-R P.2040-4 wood); its scattering is unquantified [D]"
+    },
+    {
+      "element": "not modelled: metal furniture and fittings",
+      "rule": "radiators, a fridge, metal bed parts other than the frame sheet: unquantified [D]"
+    },
+    {
+      "element": "not modelled: people's bodies",
+      "rule": "the wearer's body loss is a swept parameter (vigil_ecall::link LinkParams.body_loss_db); other people in the room are unquantified [D]"
+    },
+    {
+      "element": "not modelled: the robot and its dock",
+      "rule": "an OPEN PHYSICS GAP: a metal object of the robot's size within a wavelength or two (0.34-0.69 m at 869.225 MHz) of the receiver can change the map, and it is not solved"
+    }
+  ],
+  "source": {
+    "command": "vigil_radio_inputs --wing tools/radio/example/wing.json --interior-doors closed --out inputs-closed.json",
+    "recording": "tools/radio/example/wing.json",
+    "sha256": "11f3001ac5adb10e5712b8e314e421e8c065f507589915988c1d2ca7a1248361"
+  }
+}

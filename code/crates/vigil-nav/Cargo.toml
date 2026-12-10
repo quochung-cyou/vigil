@@ -1,0 +1,15 @@
+[package]
+name = "vigil-nav"
+description = "Robot navigation on the device: occupancy grid, A* planning, path smoothing, pure pursuit, and the footprint-generic state-lattice planner with its exact swept check. Product code: must build for QNX."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+# Only for the simulator's checkpoint (feature sim-checkpoint).
+serde = { workspace = true, optional = true }
+
+[features]
+# State export/import for the simulator's checkpoint (vigil-wing, through vigil-nodes): never
+# in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = ["dep:serde"]

@@ -1,0 +1,46 @@
+.inset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.title {
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.sub,
+.note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+  line-height: 1.4;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: #0b0b10;
+}
+
+.ink line {
+  stroke: var(--ink-secondary);
+  stroke-width: 1;
+}
+
+.ink text {
+  fill: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 10px;
+}

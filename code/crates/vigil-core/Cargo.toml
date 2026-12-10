@@ -1,0 +1,17 @@
+[package]
+name = "vigil-core"
+description = "Shared types, units and datasheet constants. Product code: must build for QNX (aarch64/x86_64-nto-qnx800)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+# TypeScript export of shared enums for the website contract (host-only).
+ts = ["dep:ts-rs"]
+
+[dependencies]
+serde.workspace = true
+ts-rs = { version = "10", optional = true }
+
+[dev-dependencies]
+serde_json = "1"

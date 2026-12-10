@@ -1,0 +1,140 @@
+{
+ "source": "PTB AG 1.63, Datenbank Schallabsorptionsgrade (abstab_wf.xls)",
+ "url": "https://www.ptb.de/cms/fileadmin/internet/fachabteilungen/abteilung_1/1.6_schall/1.63/abstab_wf.zip",
+ "zipSha256": "d40814d54b90ed6cd22bb4a7584cef082b758ec01faa6cabf05493da06fe92fe",
+ "xlsSha256": "1d6dab85024bfea8126cd2b0543ece6072c507004d8ac89a44fd82fa8dc75ff1",
+ "bandsHz": [
+  125,
+  250,
+  500,
+  1000,
+  2000,
+  4000,
+  8000
+ ],
+ "materials": {
+  "concreteWallPainted": {
+   "ptbRow": 31,
+   "description": "Smooth concrete, painted or glazed",
+   "reference": "Odeon (Index 102)",
+   "alpha": [
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "selection": "apartment envelope walls: painted concrete (the radio model's concrete walls)"
+  },
+  "plasterboardPartition": {
+   "ptbRow": 342,
+   "description": "Plasterboard on frame, 13 mm boards, 100 mm cavity filled with mineral wool",
+   "reference": "Odeon (Index 703)",
+   "alpha": [
+    0.3,
+    0.12,
+    0.08,
+    0.06,
+    0.06,
+    0.05,
+    0.05
+   ],
+   "selection": "apartment partitions: 13 mm plasterboard on frame, mineral wool in the cavity"
+  },
+  "plasterboardCeiling": {
+   "ptbRow": 349,
+   "description": "Ceilings, plasterboard ceiling on battens with large air-space above",
+   "reference": "Dalenbäck, Datensatz der CATT-Software, November 2000.  Data-Category in CATT: CEIL_PLASTER, C: Ceilings, D: Plasterboard",
+   "alpha": [
+    0.2,
+    0.15,
+    0.1,
+    0.08,
+    0.04,
+    0.02,
+    0.02
+   ],
+   "selection": "ceiling: plasterboard on battens with an air space above",
+   "note": "no 8 kHz value in the database: the 4 kHz value is used"
+  },
+  "linoleumOnConcrete": {
+   "ptbRow": 110,
+   "description": "Concrete floor, linoleum cemented to it",
+   "reference": "JASA 104 (6) Dec 1998",
+   "alpha": [
+    0.04,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.02,
+    0.02
+   ],
+   "selection": "floor: care-home sheet floor (hygiene) on the concrete slab",
+   "note": "no 8 kHz value in the database: the 4 kHz value is used"
+  },
+  "doubleGlazing": {
+   "ptbRow": 203,
+   "description": "Windows, double 3 mm glass / 30 mm distance",
+   "reference": "Dalenbäck, Datensatz der CATT-Software, November 2000. Data-Category in CATT: WINDOW_DBL_30, C: Windows, D: Double",
+   "alpha": [
+    0.15,
+    0.05,
+    0.03,
+    0.03,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "selection": "window: double glazing 3 mm / 30 mm",
+   "note": "no 8 kHz value in the database: the 4 kHz value is used"
+  },
+  "curtainLight": {
+   "ptbRow": 160,
+   "description": "Curtains (0.2 kg/m2) hung 90 mm from wall",
+   "reference": "Odeon (Index 1106 )",
+   "alpha": [
+    0.05,
+    0.06,
+    0.39,
+    0.63,
+    0.7,
+    0.73,
+    0.73
+   ],
+   "selection": "window curtain, 0.2 kg/m2, hung 90 mm from the wall"
+  },
+  "upholsteredChair": {
+   "ptbRow": 484,
+   "description": "Empty chairs, upholstered with cloth cover",
+   "reference": "Odeon (Index 906)",
+   "alpha": [
+    0.44,
+    0.6,
+    0.77,
+    0.89,
+    0.82,
+    0.7,
+    0.7
+   ],
+   "selection": "armchair: empty chair, upholstered with a cloth cover"
+  },
+  "bedWithDuvet": {
+   "ptbRow": 480,
+   "description": "Floor with cloth-upholstered seats",
+   "reference": "Odeon (Index 902)",
+   "alpha": [
+    0.49,
+    0.66,
+    0.8,
+    0.88,
+    0.82,
+    0.7,
+    0.7
+   ],
+   "selection": "bed top (mattress and duvet): proxy, floor with cloth-upholstered seats; no bed entry in the database [D]"
+  }
+ }
+}

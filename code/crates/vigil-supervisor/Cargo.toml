@@ -1,0 +1,24 @@
+[package]
+name = "vigil-supervisor"
+description = "Safety supervisor for the Vigil node processes: start them at their PLAN section 16 priorities and CPUs (QNX on utility), check liveness over native message passing, restart with backoff."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+vigil-ipc = { path = "../vigil-ipc" }
+libc = "0.2"
+
+[dev-dependencies]
+# tests/plan_args.rs: every plan's arguments through each binary's own parser (their `cli` modules).
+# Nothing depends on vigil-supervisor, so these make no cycle.
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-room = { path = "../vigil-room" }
+vigil-ecall = { path = "../vigil-ecall" }
+vigil-audio = { path = "../vigil-audio" }
+vigil-camd = { path = "../vigil-camd" }
+vigil-xm125 = { path = "../vigil-xm125" }
+vigil-sitelink = { path = "../vigil-sitelink" }
+vigil-uplink = { path = "../vigil-uplink" }

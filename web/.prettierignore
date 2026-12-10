@@ -1,0 +1,12 @@
+dist
+screenshots
+node_modules
+package-lock.json
+public
+src/data/contract/generated
+# Copied byte-for-byte by tools/humans/sync_web.py (its --check compares sha256)
+src/scene/people/human/manifest.json
+# Written by `vigil_body fixture` (code/crates/vigil-body); its --check compares it byte for byte
+src/scene/people/human/bodyPose.fixture.json
+# Written by `vigil_walker_spec` (code/crates/vigil-optics); its --check compares it byte for byte
+src/scene/furniture/walkerSpec.json

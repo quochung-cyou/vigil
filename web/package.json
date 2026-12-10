@@ -1,0 +1,60 @@
+{
+  "name": "vigil-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vigil showcase: 3D digital twin of a care-home apartment and the staff dashboard, driven by the Rust simulator's recordings.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "shots": "npm run build && node tools/screenshot.mjs",
+    "probe": "npm run build && node tools/perf_probe.mjs --check",
+    "probe:pages": "npm run build && node tools/probe_pages.mjs --check",
+    "humans:sync": "python3 -I ../tools/humans/sync_web.py",
+    "humans:check": "python3 -I ../tools/humans/sync_web.py --check"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
+    "@zxing/library": "^0.23.0",
+    "postprocessing": "^6.39.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router": "^7.18.5",
+    "three": "~0.173.0",
+    "use-sync-external-store": "^1.7.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "~0.173.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.14.0",
+    "jscpd": "5.4.3",
+    "jsdom": "^31.0.0",
+    "playwright": "1.65.0",
+    "prettier": "^3.10.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

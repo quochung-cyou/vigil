@@ -1,0 +1,21 @@
+[package]
+name = "vigil-safety"
+description = "Safety controller of the care robot (TI TMS570LC4357): stop logic, speed and acceleration limits, heartbeat watchdog, bumper / cliff / e-stop / clutch inputs, safe torque off, and the UART link protocol to the main computer. no_std core; the std feature adds the bring-up tool."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+default = ["std"]
+std = []
+# State export/import for the simulator's checkpoint (vigil-world: the controller runs in the
+# simulated robot body): never in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = ["dep:serde"]
+
+[[bin]]
+name = "vigil-safety-link"
+required-features = ["std"]
+
+[dependencies]
+# Only for the simulator's checkpoint (feature sim-checkpoint).
+serde = { workspace = true, optional = true }

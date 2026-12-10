@@ -1,0 +1,187 @@
+/* The Perception page: a dark stage with a soft IR glow behind the hero, glass panels on it. */
+.backdrop {
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 520px at 28% 0%, rgba(57, 135, 229, 0.09), transparent 70%),
+    radial-gradient(900px 480px at 92% 10%, rgba(240, 164, 60, 0.05), transparent 70%);
+}
+
+/* Glass panel for a chart group. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.stack {
+  gap: var(--space-6);
+}
+
+/* Hero: the camera stream with the model's output over it. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.heroStack {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: #060607;
+  box-shadow:
+    0 0 0 1px rgba(57, 135, 229, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.heroPlaceholder {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.heroCaption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-resident);
+  box-shadow: 0 0 0 3px rgba(90, 162, 255, 0.18);
+}
+
+/* Headline tiles, two columns beside the hero. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.tiles > * {
+  padding: var(--space-4);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+}
+
+/* Model card facts. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.facts .wide {
+  grid-column: 1 / -1;
+}
+
+.facts dt {
+  color: var(--ink-muted);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+}
+
+.prose {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Real data. */
+.realTop {
+  display: grid;
+  grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.bigFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bigValue {
+  color: var(--ink-primary);
+  font-size: var(--text-hero);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.bigLabel {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+.bigFoot {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.protocol summary {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.protocol p {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 1100px) {
+  .split,
+  .realTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

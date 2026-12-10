@@ -1,0 +1,56 @@
+{
+ "note": "Examples of Amendment C1's file (RV.11) for c1.py's self-test and row R1's Rust validator. The labels, folders, counts and source sha256s are made up; they are not CAUCAFall's. Each example is the base document with its changes applied (c1.py `expand`): every 'set' pointer (RFC 6901) names an existing parent, whose last token is set (an object's key added or replaced, an array's index replaced); then every 'remove' pointer's last token is deleted from its parent. An example's changes touch disjoint paths (a self-test checks it). Each invalid example breaks exactly one rule, the one its 'rule' names ('schema', or 'rule N' of RV.11), and both validators must report that rule: an example that changes the items sets their recomputed items_sha256, so it breaks no other. Rule 1, the items' hash, is Python's c1.py alone; the example marked python_only breaks it, and R1's Rust test skips it by that mark.",
+ "base": {
+  "schema": "vigil-realvideo-c1-v1",
+  "items": {
+   "recorded": "2026-12-05T10:00Z",
+   "label_map": {"0": "floor", "1": "not_floor"},
+   "unlabelled": "not_scored",
+   "empty_label": "not_floor",
+   "excluded": {"onset_window_s": [0.5, 0.5], "videos": [{"subject": "subject-05", "activity_folder": "Walk", "reason": "example only: the video has no label file"}]},
+   "time": {"frame_number": "name_digits", "k0": "first", "fps": 23},
+   "falls": {"activity_folder_glob": "fall*", "dev_videos": ["subject-02/Fall back", "subject-02/Fall forward", "subject-02/Fall left", "subject-02/Fall right", "subject-02/Fall sitting", "subject-05/Fall back", "subject-05/Fall forward", "subject-05/Fall left", "subject-05/Fall right", "subject-05/Fall sitting", "subject-07/Fall back", "subject-07/Fall forward", "subject-07/Fall left", "subject-07/Fall right", "subject-07/Fall sitting", "subject-08/Fall back", "subject-08/Fall forward", "subject-08/Fall left", "subject-08/Fall right", "subject-08/Fall sitting"]},
+   "kneeling": {"activity_folder_glob": "*kneel*", "dev_videos": ["subject-02/Kneel", "subject-05/Kneel", "subject-07/Kneel", "subject-08/Kneel"]},
+   "first_floor": {"from": "first_floor_frame", "offset_s": 0}
+  },
+  "items_sha256": "9ba0ad0161337e65f24a0fb20ef247c17b3b54b294edfd7096073abbbbdb91ce",
+  "outcomes": {
+   "recorded": "2026-12-05T12:00Z",
+   "fit": "pillarbox",
+   "prep_check": {"pillarbox": {"boxes": 4000, "whole": 1.0, "median_area": 0.03}, "centre-crop": null},
+   "c3_measure": "alarm",
+   "c3_dev": {"falls_scored": 20, "oracle_alarm": 16, "oracle_floor_state": 18},
+   "c4_dev": {"videos_scored": 16, "b0_alarm": 15},
+   "sources": {"prep_check": {"pillarbox": "1111111111111111111111111111111111111111111111111111111111111111", "centre-crop": null}, "dev_rules": "2222222222222222222222222222222222222222222222222222222222222222"}
+  }
+ },
+ "valid": [
+  {"name": "complete, pillarbox, alarm", "complete": true},
+  {"name": "items only", "complete": false, "set": {"/outcomes": null}},
+  {"name": "complete, centre crop, floor state, rounded up", "complete": true, "set": {"/outcomes/fit": "centre-crop", "/outcomes/prep_check/pillarbox/median_area": 0.008, "/outcomes/prep_check/centre-crop": {"boxes": 4000, "whole": 0.995, "median_area": 0.02}, "/outcomes/sources/prep_check/centre-crop": "3333333333333333333333333333333333333333333333333333333333333333", "/outcomes/c3_measure": "floor_state", "/outcomes/c3_dev": {"falls_scored": 19, "oracle_alarm": 14, "oracle_floor_state": 15}, "/outcomes/c4_dev": {"videos_scored": 15, "b0_alarm": 8}}}
+ ],
+ "invalid": [
+  {"name": "wrong items sha256", "rule": "rule 1", "python_only": true, "error": "items_sha256 is not", "set": {"/items_sha256": "0000000000000000000000000000000000000000000000000000000000000000"}},
+  {"name": "an unknown key", "rule": "schema", "error": "unknown key", "set": {"/items_sha256": "f440314eebcc1337a6439f98dcacc3598833af22c04cb01ae662bee3f7c84149", "/items/test_videos": []}},
+  {"name": "a label class that is not a truth", "rule": "schema", "error": "is not one of", "set": {"/items_sha256": "2a56a78feb9022b58fadf6a9130ab9624aadcd2dc3526d31f5dbfb45d6a5ef9a", "/items/label_map/0": "lying"}},
+  {"name": "an empty label file mapped to a truth it may not take", "rule": "schema", "error": "is not one of", "set": {"/items_sha256": "8b34775f003c786a00ea68c470c46de9d9983846d66a4443352476ede30bc58a", "/items/empty_label": "floor"}},
+  {"name": "no rule for an empty label file", "rule": "schema", "error": "lacks 'empty_label'", "set": {"/items_sha256": "3c4fe3ad2ea5ac39baae38a911548f5af370fcf6f9fe942286ac0b14d0d99101"}, "remove": ["/items/empty_label"]},
+  {"name": "a frame rate of 0", "rule": "schema", "error": "is not above 0", "set": {"/items_sha256": "5bcad7d55bc1a1e358b871a80b365383ff0fefd3b596d72d0c6da139255ea156", "/items/time/fps": 0}},
+  {"name": "a test subject's video excluded", "rule": "schema", "error": "is not one of", "set": {"/items_sha256": "4f0dd6ef3f501c59e61fa96623c1c8a803935b4ca7d2d62003ac4ae7494581a4", "/items/excluded/videos/0/subject": "subject-03"}},
+  {"name": "an excluded video without a reason", "rule": "schema", "error": "lacks 'reason'", "set": {"/items_sha256": "192becd416648e527521c5dd5c5bda50459d830ef7529d1eab02ad4b58f8a7cc"}, "remove": ["/items/excluded/videos/0/reason"]},
+  {"name": "a negative k0", "rule": "schema", "error": "oneOf", "set": {"/items_sha256": "c3ccebd07d7def54516214bcfdc44613fcd7596c36b24a3b05e421043a9d97ed", "/items/time/k0": -1}},
+  {"name": "no falls rule", "rule": "schema", "error": "lacks 'falls'", "set": {"/items_sha256": "3efefa0be976afbd5038d58f141d6a4b76567f54d441905bb121cb170b66fae1"}, "remove": ["/items/falls"]},
+  {"name": "19 fall videos", "rule": "schema", "error": "has 19 items", "set": {"/items_sha256": "e8552fd308113747d408ec2699a3e5bebefa865c01fa816ad2e919aa39a0db37"}, "remove": ["/items/falls/dev_videos/19"]},
+  {"name": "a development subject with 4 falls, another with 6", "rule": "rule 7", "error": "subject-02 has 4 fall videos", "set": {"/items_sha256": "bbc65b811c1624dfec213bdc6f789f1fe1c86c415f108a54b635eed6918e6441", "/items/falls/dev_videos/0": "subject-05/Fall again"}},
+  {"name": "a video that is both a fall and kneeling", "rule": "rule 7", "error": "both a fall and kneeling", "set": {"/items_sha256": "42de5806855a9b528fe39163a5c35ef7849c1eb211249930052b479f69a57760", "/items/kneeling/dev_videos/0": "subject-02/Fall back"}},
+  {"name": "no outcomes key", "rule": "schema", "error": "lacks 'outcomes'", "remove": ["/outcomes"]},
+  {"name": "no sources", "rule": "schema", "error": "lacks 'sources'", "remove": ["/outcomes/sources"]},
+  {"name": "outcomes recorded before the items", "rule": "rule 2", "error": "not recorded after the items", "set": {"/outcomes/recorded": "2026-12-05T09:59Z"}},
+  {"name": "a centre-crop source with no centre-crop check", "rule": "rule 8", "error": "named if and only if", "set": {"/outcomes/sources/prep_check/centre-crop": "3333333333333333333333333333333333333333333333333333333333333333"}},
+  {"name": "a fit that is not the check's", "rule": "rule 3", "error": "but the preparation check gives", "set": {"/outcomes/fit": "centre-crop", "/outcomes/prep_check/centre-crop": {"boxes": 4000, "whole": 1.0, "median_area": 0.05}, "/outcomes/sources/prep_check/centre-crop": "3333333333333333333333333333333333333333333333333333333333333333"}},
+  {"name": "neither fit passes", "rule": "rule 3", "error": "neither fit passes", "set": {"/outcomes/prep_check/pillarbox/median_area": 0.005, "/outcomes/prep_check/centre-crop": {"boxes": 4000, "whole": 0.9, "median_area": 0.02}, "/outcomes/sources/prep_check/centre-crop": "3333333333333333333333333333333333333333333333333333333333333333"}},
+  {"name": "a C-3 measure that is not the rule's (rounded up: 14 of 19 is not three quarters)", "rule": "rule 4", "error": "but RV.3's rule gives 'floor_state'", "set": {"/outcomes/c3_dev": {"falls_scored": 19, "oracle_alarm": 14, "oracle_floor_state": 15}}},
+  {"name": "the oracle reaches neither measure", "rule": "rule 4", "error": "reaches neither measure", "set": {"/outcomes/c3_measure": "floor_state", "/outcomes/c3_dev": {"falls_scored": 20, "oracle_alarm": 10, "oracle_floor_state": 14}}},
+  {"name": "B0 alarms in fewer than half of the activity videos", "rule": "rule 5", "error": "fewer than half", "set": {"/outcomes/c4_dev": {"videos_scored": 15, "b0_alarm": 7}}}
+ ]
+}

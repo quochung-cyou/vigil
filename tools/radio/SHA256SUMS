@@ -1,0 +1,40 @@
+# sha256 of the E-Call FDTD channel maps (tools/radio/fdtd869.py), relative to the full set's directory:
+# the four door sets of vigil-ecall link.rs CHANNEL_RUNS (tools/radio/solve_sets.sh).
+# Not in git (14 MB each); the committed extract is fixtures/radio/ecall_channel_extract.json.
+# Written by vigil_ecall_channel --sums; checked by vigil_ecall_channel --check-full.
+4365d9467ab126be1c962db42c002ec22fef049f9700a47f3dd15b6e6194c124  radio-open/manifest.json
+5f02463cf098c16868c3b1a0d5c87ea7028c3956201cf0e85396748ed312ac62  radio-open/apt-1.f32
+9c49e6b37cf720e1934596a412ab19f8bc3637aaee65e40be3fb4f0e953086b9  radio-open/apt-2.f32
+28c1b9ea272f47a1eed9df4b9fff4c3a4f541a0555fee8f21ce4b64e95c90e24  radio-open/apt-3.f32
+e6ad487ddffad74fca912a5d8d5bffb449c1ad75174754cff946ede9f11c97a4  radio-open/apt-4.f32
+43990af4edd40edff90675fc9eb2d8388de8bbd045c1d94967d6141ad51a3dbc  radio-open/apt-5.f32
+d4cfc6b94c2734d6b1534d00d67305f27c1195135a5becfed4509dd05610b7f2  radio-open/apt-6.f32
+1d19f3f8d891a6966fc549639322eca635422bdea060243ff25a0aba574f3516  radio-open/apt-7.f32
+2a9f159972be85af3ac29b27bb445eddc0c1fd1730323ba1dedabac875579b7c  radio-open/apt-8.f32
+d5e4ce3de1741c6adc37ab094c7c5642f7c180834b93c64848cf9e606e8df368  radio-open-h/manifest.json
+084ff6f3390b65eea359401afda6e9a6f93a80876bb519d7bb89c2ddbed3c8e9  radio-open-h/apt-1.h.f32
+eb79042ea46831c0842411b70950fff57fd717399ef8009ee6144b635d5d3173  radio-open-h/apt-2.h.f32
+e386031228b6ed8d896b8055abae6525d00a7d211a663d803698ab1017d590b7  radio-open-h/apt-3.h.f32
+ecc4dab85d063b82f9ce806d82ca328f08e3ed1e70913d69ae2806615272c430  radio-open-h/apt-4.h.f32
+288dbe2638a1f327a6f55af1f8ff2e433453e5ae657bac208ee078f2155cc9e4  radio-open-h/apt-5.h.f32
+17559636db83b5c60835a91a596e2cd2a4006cdae0d9d8414204d174139e958d  radio-open-h/apt-6.h.f32
+3229c01cfe2e0d3d9a76ad54317cd2ad6201343f3507fd89b8fcd23aae1a2cfa  radio-open-h/apt-7.h.f32
+a59e0b2c3c8add7a639b912757e04aa0b34d41c795283b19a428fa69473b9340  radio-open-h/apt-8.h.f32
+a718aade3deb4ac24e8a061825903be17eb25db1a2a2eafd3ecec559129fae39  radio-closed/manifest.json
+8bea9a5d64f0205504749e294c594e0ed873ca47f8e39cf6845b0f1b94d5ad60  radio-closed/apt-1.f32
+fc17c576622897a41877c79a7da0a882bc6f7081d9d15ad2f7d06252c41d3542  radio-closed/apt-2.f32
+bdb7e531591913d1c3243b29b307862f5acc068488b94d91026de95b0175237b  radio-closed/apt-3.f32
+ed40513357e7ce2fe375cc756c411393dee8ab01939ab27d7501cf9d824b613c  radio-closed/apt-4.f32
+ff11407bcfc778904f604e8d4c58cb05fec53bf9c271bf76634eb963cd9c873e  radio-closed/apt-5.f32
+8f1cf99464ecaaf1e8983f69ea2c3974f7002bd9b48e0180ee785bacc1569aab  radio-closed/apt-6.f32
+7f492bbe2a4e1f668c78f0d50d9f3df87be077162357b24a18df9c759173d22d  radio-closed/apt-7.f32
+0302dff8d619149d7ee2850eb5b57df9a249a813d29ae69258a7cdcdaf1f970e  radio-closed/apt-8.f32
+20f61ce7a01b7cf6461bd5459d816a7a9ff5692b64f0866900079a168e316adc  radio-closed-h/manifest.json
+07ebdbcf20fc1bf18f85d937380b379dd708eb97e5a30efdddcc89839d21ed42  radio-closed-h/apt-1.h.f32
+11a0999919c6b765a1373bf4fa3ec1a7f50d07811d1a44d936fffc8872af4afa  radio-closed-h/apt-2.h.f32
+b67424ae9291b008ad5696ffe48df8893e6c7ba4cd328888e0e19454e57c5953  radio-closed-h/apt-3.h.f32
+b2a82661dcd9729a66a690f01ef79c8e0ae2d4f0db9893054db4967352beeb91  radio-closed-h/apt-4.h.f32
+db8f96d2364cc0ca918e8f24dfd6a0ffae3a0bdf331d70edc59085002daa9e93  radio-closed-h/apt-5.h.f32
+c26f66b508283242d9cd9c7c5c70a01d2ddff66062a099421b10587145f10315  radio-closed-h/apt-6.h.f32
+dc2121a25c653ae15649232c7a7bdc6019ee6733379e82ccf694721332ae4c07  radio-closed-h/apt-7.h.f32
+5bff62eac4c8aac0686665f21557ac33ed54e44cabf98a9880e3a2bea2c9e871  radio-closed-h/apt-8.h.f32

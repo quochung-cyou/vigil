@@ -1,0 +1,17 @@
+[package]
+name = "vigil-link"
+description = "The authenticated device links: Noise IK over TCP (secure.rs), TCP keepalive, length + postcard framing, and the site link's messages between a site device and its gateway."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+vigil-contract = { path = "../vigil-contract" }
+# Noise IK: pure-Rust X25519, ChaCha20-Poly1305, BLAKE2s.
+snow = { version = "0.9", default-features = false, features = ["default-resolver"] }
+# TCP keepalive timings (keepalive.rs).
+libc = "0.2"
+# The site link's messages travel as JSON (secure.rs write_json): the contract's UplinkBody is internally tagged.
+serde_json = "1"

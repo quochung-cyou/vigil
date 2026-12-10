@@ -1,0 +1,102 @@
+{
+ "chosen": "Percentile, activations UINT8 asymmetric, first and output convs FP32",
+ "calibration_frames": 256,
+ "trials": [
+  {
+   "settings": "MinMax, activations UINT8 asymmetric, all layers INT8",
+   "seg": 0.982763671875,
+   "posture": 0.7617549929234156,
+   "keypoint_peak": 0.5279017857142857,
+   "keypoint_peak_1cell": 0.7455357142857143,
+   "depth_within_5pct": 0.7873321533203125
+  },
+  {
+   "settings": "MinMax, activations UINT8 asymmetric, output convs FP32",
+   "seg": 0.9828369140625,
+   "posture": 0.764271111810033,
+   "keypoint_peak": 0.5401785714285714,
+   "keypoint_peak_1cell": 0.7488839285714286,
+   "depth_within_5pct": 0.78851318359375
+  },
+  {
+   "settings": "MinMax, activations UINT8 asymmetric, first and output convs FP32",
+   "seg": 0.99864501953125,
+   "posture": 0.9946532473659381,
+   "keypoint_peak": 0.9486607142857143,
+   "keypoint_peak_1cell": 0.9732142857142857,
+   "depth_within_5pct": 0.9992543538411458
+  },
+  {
+   "settings": "MinMax, activations INT8 symmetric, all layers INT8",
+   "seg": 0.7792765299479166,
+   "posture": 0.22770875923887404,
+   "keypoint_peak": 0.020089285714285716,
+   "keypoint_peak_1cell": 0.0390625,
+   "depth_within_5pct": 0.4383697509765625
+  },
+  {
+   "settings": "MinMax, activations INT8 symmetric, output convs FP32",
+   "seg": 0.7779947916666666,
+   "posture": 0.2244063532001887,
+   "keypoint_peak": 0.018973214285714284,
+   "keypoint_peak_1cell": 0.0390625,
+   "depth_within_5pct": 0.439691162109375
+  },
+  {
+   "settings": "MinMax, activations INT8 symmetric, first and output convs FP32",
+   "seg": 0.99736328125,
+   "posture": 0.9951250196571788,
+   "keypoint_peak": 0.9252232142857143,
+   "keypoint_peak_1cell": 0.9754464285714286,
+   "depth_within_5pct": 0.9904988606770834
+  },
+  {
+   "settings": "Percentile, activations UINT8 asymmetric, all layers INT8",
+   "seg": 0.9827433268229167,
+   "posture": 0.7625412800754836,
+   "keypoint_peak": 0.5435267857142857,
+   "keypoint_peak_1cell": 0.7522321428571429,
+   "depth_within_5pct": 0.7898712158203125
+  },
+  {
+   "settings": "Percentile, activations UINT8 asymmetric, output convs FP32",
+   "seg": 0.9827433268229167,
+   "posture": 0.7633275672275515,
+   "keypoint_peak": 0.5412946428571429,
+   "keypoint_peak_1cell": 0.7522321428571429,
+   "depth_within_5pct": 0.7908304850260417
+  },
+  {
+   "settings": "Percentile, activations UINT8 asymmetric, first and output convs FP32",
+   "seg": 0.99881591796875,
+   "posture": 0.997326623682969,
+   "keypoint_peak": 0.9698660714285714,
+   "keypoint_peak_1cell": 0.9888392857142857,
+   "depth_within_5pct": 0.9995941162109375
+  },
+  {
+   "settings": "Percentile, activations INT8 symmetric, all layers INT8",
+   "seg": 0.7804850260416667,
+   "posture": 0.2305393929863186,
+   "keypoint_peak": 0.017857142857142856,
+   "keypoint_peak_1cell": 0.041294642857142856,
+   "depth_within_5pct": 0.4409688313802083
+  },
+  {
+   "settings": "Percentile, activations INT8 symmetric, output convs FP32",
+   "seg": 0.7794352213541667,
+   "posture": 0.2281805315301148,
+   "keypoint_peak": 0.020089285714285716,
+   "keypoint_peak_1cell": 0.04352678571428571,
+   "depth_within_5pct": 0.4420989990234375
+  },
+  {
+   "settings": "Percentile, activations INT8 symmetric, first and output convs FP32",
+   "seg": 0.9980021158854167,
+   "posture": 0.9948105047963516,
+   "keypoint_peak": 0.9419642857142857,
+   "keypoint_peak_1cell": 0.9810267857142857,
+   "depth_within_5pct": 0.9938710530598959
+  }
+ ]
+}

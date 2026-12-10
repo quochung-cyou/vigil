@@ -1,0 +1,19 @@
+[package]
+name = "vigil-sim"
+description = "Physics simulator: world, people, sensor physics. Runs on the Linux simulation server, never on QNX."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+rand.workspace = true
+rand_distr.workspace = true
+rand_chacha.workspace = true
+# The checkpoint's state of the sensor models (rng_state and the models' state types).
+serde.workspace = true
+
+[dev-dependencies]
+# rng_state's test: a real stream position through the checkpoint's walk and its encoding.
+vigil-contract = { path = "../vigil-contract", features = ["checkpoint"] }
+postcard = { version = "1", default-features = false, features = ["use-std"] }

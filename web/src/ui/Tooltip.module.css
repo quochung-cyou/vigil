@@ -1,0 +1,71 @@
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Not laid out at rest: a transparent nowrap bubble past the edge of a column that scrolls down
+   made the column scroll sideways too (#256: the scene legend's, the hardware controls'). It fades
+   in on hover or focus. */
+.bubble {
+  display: none;
+  position: absolute;
+  z-index: var(--z-tooltip);
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  box-shadow:
+    var(--shadow-pop),
+    inset 0 0 0 1px var(--hairline);
+  color: var(--ink-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  /* One line as wide as its text, wrapped only in the room tooltipFit leaves it (--tip-room). */
+  width: max-content;
+  max-width: var(--tip-room, none);
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    display var(--dur-fast) allow-discrete;
+}
+
+.anchor:hover .bubble,
+.anchor:focus-within .bubble {
+  display: block;
+  opacity: 1;
+  /* The fade waits 250 ms (as before); the box is there at once, so the wait is not doubled. */
+  transition-delay: 250ms, 0s;
+}
+
+@starting-style {
+  .anchor:hover .bubble,
+  .anchor:focus-within .bubble {
+    opacity: 0;
+  }
+}
+
+.bubble[data-placement='top'] {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(calc(-50% + var(--tip-dx, 0px)), var(--tip-dy, 0px));
+}
+
+.bubble[data-placement='bottom'] {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(calc(-50% + var(--tip-dx, 0px)), var(--tip-dy, 0px));
+}
+
+.bubble[data-placement='left'] {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translate(var(--tip-dx, 0px), calc(-50% + var(--tip-dy, 0px)));
+}
+
+.bubble[data-placement='right'] {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translate(var(--tip-dx, 0px), calc(-50% + var(--tip-dy, 0px)));
+}

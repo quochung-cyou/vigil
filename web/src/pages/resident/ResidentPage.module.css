@@ -1,0 +1,55 @@
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 560px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* A quiet glass note: what this view cannot show yet, and why. */
+.note {
+  padding: 4px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* Spans from the left edge to the right-hand panel column. */
+.timeline {
+  width: calc(100vw - var(--nav-width) - var(--side-panel-width) - var(--space-5) * 3);
+  max-width: 980px;
+}
+
+/* Below StageLayout's breakpoint the slots stack: the controls sit under the title, the
+   timeline spans the column (web/tools/lib/stageBreakpoint.test.mjs keeps the two widths one). */
+@media (max-width: 1063px) {
+  .controls {
+    align-items: flex-start;
+  }
+
+  .timeline {
+    width: auto;
+    max-width: none;
+  }
+}

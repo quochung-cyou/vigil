@@ -1,0 +1,67 @@
+.chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.item {
+  position: static;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  color: var(--ink-primary);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-tooltip);
+
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(32, 32, 30, 0.97);
+  box-shadow:
+    var(--shadow-pop),
+    inset 0 0 0 1px var(--hairline);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.item:hover .popover,
+.item:focus-within .popover {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}

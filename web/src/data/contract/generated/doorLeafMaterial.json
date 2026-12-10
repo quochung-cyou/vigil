@@ -1,0 +1,14 @@
+{
+  "id": "door_wood",
+  "nir850": 0.873,
+  "pbr": {
+    "baseColor": [
+      0.8,
+      0.78,
+      0.74
+    ],
+    "metallic": 0.0,
+    "roughness": 0.6
+  },
+  "what": "wooden interior door leaf"
+}

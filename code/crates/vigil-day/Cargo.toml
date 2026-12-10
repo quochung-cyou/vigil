@@ -1,0 +1,29 @@
+[package]
+name = "vigil-day"
+description = "Whole-day ward simulation: a behaviour model of care-home routines driving the real alarm rules (vigil-care) and radar breathing pipeline (vigil-radar) on radar signal physics (vigil-sim); writes the website's DayRecording. Linux simulation only."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-sim.workspace = true
+vigil-radar.workspace = true
+vigil-contract = { path = "../vigil-contract" }
+vigil-care = { path = "../vigil-care" }
+vigil-nav = { path = "../vigil-nav" }
+vigil-world = { path = "../vigil-world" }
+rand.workspace = true
+rand_chacha.workspace = true
+serde_json = "1"
+flate2 = "1"
+# The day assembler: vigil-insights' mobility on the room node's own epochs,
+# and the files' sha256.
+vigil-insights = { path = "../vigil-insights" }
+sha2 = "0.10"
+serde.workspace = true
+
+[dev-dependencies]
+# Tests run a short home night for resident 1's episode (vigil-wing depends on
+# this crate for the roster; a dev-dependency cycle is allowed).
+vigil-wing = { path = "../vigil-wing" }

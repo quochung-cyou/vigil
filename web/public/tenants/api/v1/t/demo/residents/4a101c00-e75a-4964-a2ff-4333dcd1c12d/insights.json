@@ -1,0 +1,15 @@
+{
+  "behaviour": null,
+  "nights": [],
+  "resident": {
+    "admittedAt": "2026-11-11T21:40:00.000Z",
+    "apartmentId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+    "fallRisk": "High",
+    "id": "4a101c00-e75a-4964-a2ff-4333dcd1c12d",
+    "label": "Resident, room 1",
+    "pseudonym": "R-T0KJ2PHM",
+    "usesWalkingAid": true
+  },
+  "suggestions": [],
+  "timelines": []
+}

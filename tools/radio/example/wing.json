@@ -1,0 +1,203 @@
+{
+  "layout": {
+    "name": "fdtd869 test wing",
+    "ceilingHeightM": 2.4,
+    "rooms": [
+      {
+        "id": "apt-1/bedroom",
+        "name": "apt-1/bedroom",
+        "kind": "Bedroom",
+        "polygon": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.005,
+            0.0
+          ],
+          [
+            1.005,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "floor": "Vinyl"
+      }
+    ],
+    "walls": [
+      {
+        "id": "s-south",
+        "a": [
+          0.0,
+          0.0
+        ],
+        "b": [
+          3.0,
+          0.0
+        ],
+        "thicknessM": 0.12,
+        "heightM": 2.4,
+        "construction": {
+          "material": "Concrete",
+          "layers": 1,
+          "layerThicknessM": 0.12
+        }
+      },
+      {
+        "id": "apt-1/w-bed-east",
+        "a": [
+          1.005,
+          0.0
+        ],
+        "b": [
+          1.005,
+          2.0
+        ],
+        "thicknessM": 0.12,
+        "heightM": 2.4,
+        "construction": {
+          "material": "Plasterboard",
+          "layers": 2,
+          "layerThicknessM": 0.0125
+        }
+      },
+      {
+        "id": "s-stub",
+        "a": [
+          2.2,
+          0.0
+        ],
+        "b": [
+          2.2,
+          -1.0
+        ],
+        "thicknessM": 0.12,
+        "heightM": 2.4,
+        "construction": {
+          "material": "Concrete",
+          "layers": 1,
+          "layerThicknessM": 0.12
+        }
+      },
+      {
+        "id": "apt-1/w-living-north",
+        "a": [
+          1.5,
+          1.6
+        ],
+        "b": [
+          2.8,
+          1.6
+        ],
+        "thicknessM": 0.12,
+        "heightM": 2.4,
+        "construction": {
+          "material": "Plasterboard",
+          "layers": 2,
+          "layerThicknessM": 0.0125
+        }
+      }
+    ],
+    "openings": [
+      {
+        "id": "apt-1/door-bath",
+        "wallId": "apt-1/w-bed-east",
+        "kind": "Door",
+        "offsetM": 1.0,
+        "widthM": 0.8,
+        "sillM": 0.0,
+        "heightM": 2.05,
+        "leaf": {
+          "hinge": "Start",
+          "swingsInto": "apt-1/bedroom",
+          "thicknessM": 0.04,
+          "closer": {
+            "type": "none"
+          }
+        }
+      },
+      {
+        "id": "door-main",
+        "wallId": "s-south",
+        "kind": "Door",
+        "offsetM": 0.1,
+        "widthM": 0.6,
+        "sillM": 0.0,
+        "heightM": 2.05
+      },
+      {
+        "id": "win-a",
+        "wallId": "s-south",
+        "kind": "Window",
+        "offsetM": 1.8,
+        "widthM": 0.8,
+        "sillM": 0.8,
+        "heightM": 1.3
+      }
+    ],
+    "furniture": [
+      {
+        "id": "apt-1/bed",
+        "kind": "Bed",
+        "position": [
+          2.0,
+          1.0
+        ],
+        "yawRad": 0.0,
+        "sizeM": [
+          0.9,
+          0.5,
+          0.55
+        ],
+        "movable": false
+      },
+      {
+        "id": "apt-1/armchair",
+        "kind": "Armchair",
+        "position": [
+          0.5,
+          0.4
+        ],
+        "yawRad": 0.0,
+        "sizeM": [
+          0.6,
+          0.6,
+          1.0
+        ],
+        "movable": false
+      }
+    ],
+    "zones": []
+  },
+  "apartments": [
+    {
+      "id": "apt-1",
+      "number": 1,
+      "name": "apt-1",
+      "residentId": "resident-apt-1",
+      "robotId": "robot-apt-1",
+      "ceilingNodeId": "ceiling-node-apt-1",
+      "origin": [
+        -3.87,
+        1.39
+      ],
+      "yawRad": 0.0,
+      "door": [
+        0.0,
+        0.0
+      ],
+      "bed": [
+        0.0,
+        0.0
+      ],
+      "dock": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

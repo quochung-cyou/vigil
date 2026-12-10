@@ -1,0 +1,206 @@
+{
+  "format": "vigil-stream/2",
+  "generator": "vigil-optics 0.1.0 (vigil_render --stream)",
+  "recording": "wing_night_apt-1",
+  "recordingSha256": "277920c0b85e3da46681c5367e4b10f06b1a0124ce8f9b0bb5b080884668fbd7",
+  "fps": 10,
+  "recordingT0": 0.0,
+  "recordingTEnd": 1079.9,
+  "width": 2304,
+  "height": 1296,
+  "encoder": {
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "gop": 10,
+    "bFrames": 0,
+    "preset": "slow"
+  },
+  "quality": {
+    "metric": "VMAF (libvmaf, model vmaf_v0.6.1), mean over the clip's frames, of the decoded video against the lossless frames passed through the same scaling and colour conversion; luma only",
+    "threshold": 93.0,
+    "crfRange": [
+      18,
+      45
+    ]
+  },
+  "clips": [
+    {
+      "id": "episode-apt-1-1p1",
+      "purpose": "episode",
+      "episodes": [
+        {
+          "apartmentId": "apt-1",
+          "id": 1,
+          "piece": 1,
+          "pieces": 2
+        }
+      ],
+      "firstFrame": 585,
+      "t0": 58.5,
+      "frameCount": 701,
+      "durationS": 70.1,
+      "channels": {
+        "ir": {
+          "file": "episode-apt-1-1p1/ir.mp4",
+          "bytes": 1222523,
+          "sha256": "a7173a31238b3edc1171321ddedb1cfdee12052aa73156454a114793dfb071c1",
+          "size": [
+            960,
+            540
+          ],
+          "crf": 29,
+          "vmaf": 93.148484
+        }
+      }
+    },
+    {
+      "id": "episode-apt-1-1p2",
+      "purpose": "episode",
+      "episodes": [
+        {
+          "apartmentId": "apt-1",
+          "id": 1,
+          "piece": 2,
+          "pieces": 2
+        }
+      ],
+      "firstFrame": 2132,
+      "t0": 213.2,
+      "frameCount": 400,
+      "durationS": 40.0,
+      "channels": {
+        "ir": {
+          "file": "episode-apt-1-1p2/ir.mp4",
+          "bytes": 688667,
+          "sha256": "4cdd37cad57acdbc9670cf27a5ad154c432fa036a6ba606f7f6383af6b75b657",
+          "size": [
+            960,
+            540
+          ],
+          "crf": 29,
+          "vmaf": 93.169713
+        }
+      }
+    },
+    {
+      "id": "hero",
+      "purpose": "explicit",
+      "firstFrame": 3258,
+      "t0": 325.8,
+      "frameCount": 221,
+      "durationS": 22.1,
+      "channels": {
+        "ir": {
+          "file": "hero/ir.mp4",
+          "bytes": 805275,
+          "sha256": "8add912d4180c659b5dce3c3f3f86d6500369782fc59243e62838282f3b096a1",
+          "size": [
+            1152,
+            648
+          ],
+          "crf": 28,
+          "vmaf": 93.471387
+        }
+      }
+    }
+  ],
+  "display": {
+    "seg": {
+      "bed": [
+        111,
+        91,
+        214
+      ],
+      "floor": [
+        58,
+        49,
+        39
+      ],
+      "furniture": [
+        75,
+        79,
+        99
+      ],
+      "none": [
+        10,
+        10,
+        12
+      ],
+      "person": [
+        255,
+        93,
+        93
+      ],
+      "robot": [
+        255,
+        179,
+        71
+      ],
+      "walker": [
+        87,
+        209,
+        201
+      ],
+      "wall": [
+        40,
+        42,
+        50
+      ]
+    },
+    "classes": {
+      "0": "none",
+      "1": "floor",
+      "2": "wall",
+      "3": "bed",
+      "4": "furniture",
+      "5": "person",
+      "6": "robot",
+      "7": "walker"
+    },
+    "depthRamp": [
+      [
+        255,
+        196,
+        110
+      ],
+      [
+        240,
+        110,
+        120
+      ],
+      [
+        150,
+        100,
+        230
+      ],
+      [
+        40,
+        70,
+        160
+      ]
+    ],
+    "depthNone": [
+      8,
+      8,
+      12
+    ],
+    "depthMaxM": 7.0,
+    "ir": "8-bit grey: 255 * (DN / full scale)^(1/2.2), as the stills",
+    "privacy": "the stills' privacy palette (scene blues by surface orientation and range, people reds)"
+  },
+  "binning": 2,
+  "samplesPerAxis": 2,
+  "seed": 1592592464,
+  "notes": [
+    "Same radiometric model, sources, sensor noise and auto-exposure as the stills (renders.json physics); per-frame auto-exposure.",
+    "2x2 summed binning of the native 4608x2592 readout (4 native pixels per output pixel: read noise x2, full well x4).",
+    "2x2 samples per pixel (anti-aliasing; the signal is the mean over samples, so its level does not depend on the count).",
+    "Clip frame k is the recorded frame nearest t0 + k/10 s of its clip; video time = k/10.",
+    "10 fps: the product camera rate (docs/PLAN.md §4.5, G8).",
+    "Clips are the windows the site shows: around each alarm episode the room node recorded (episode clips), an explicitly chosen window, or the whole recording. Outside every clip there is no camera video.",
+    "Videos: IR 960x540 (clip hero 1152x648), the other channels 960x540, Lanczos-downscaled in linear light from the 2304x1296 frames (never upscaled); each at the highest CRF whose mean VMAF at its own size stays at or above 93 (quality.metric).",
+    "BT.709 limited-range 4:2:0, tagged; IR transfer is the 2.2 power tone map (bt470m), the display channels sRGB.",
+    "Depth, segmentation and privacy are display colours (lossy video cannot carry class ids or millimetres); see display.",
+    "Rendered in 2211 s on the cpu backend (VIGIL_OPTICS_BACKEND: the CPU reference or the GPU, parity-tested against it)."
+  ]
+}

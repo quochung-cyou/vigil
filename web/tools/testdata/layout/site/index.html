@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>layout probe fixture</title>
+    <!--
+      tools/probe_layout.mjs --check's site: #/planted holds one element of every kind the probe
+      reports (among them panel text under an opaque box, words drawn over words, lines of a
+      scroll box under a sheet over most of it, which scrolling moves them into a sliver of, a
+      list that scrolls down and also sideways, a row wider than it, a sentence squeezed into
+      a column a word wide, two SVG labels, one cut short with "…", one wider than its box, a box
+      a tenth of the viewport tall that scrolls through six times its height, two labels a
+      script cut short with "…", one whose full text is in a hidden caption beside it, one whose
+      full text is its title, two SVG labels a pixel apart, two that run into each other, two
+      slanted ones that run into each other along their line and a slanted one through an
+      upright one, an SVG wider than its box, and one wider than a box that scrolls down only,
+      which CSS lets scroll sideways too; and, hidden at rest, a menu whose item its box clips
+      once a click opens it, a bubble its hint opens past the edge of a narrow window, and one
+      nothing opens), #/clean the
+      near misses it must not (text under a box that paints nothing, under a faint veil, list
+      lines under a bar that the list scrolls them out from under, words under a transparent box
+      whose own words end before them, a strip that scrolls only sideways, a narrow note of a few
+      words a line, an SVG label that fits its box, one beside its bar with a "…" inside it, a
+      box that scrolls through over four times its height but is 64 % of the viewport tall, a
+      small one that holds under three times its height, three texts that end in "…" with
+      nothing fuller beside them: alone, beside a caption that does not begin with their words,
+      and with a title the same as them, SVG labels 6 px apart on a row, two lines stacked, a
+      label's own second run of text, slanted column headers a column apart, whose boxes on screen
+      overlap, an upright label in the empty corner of a slanted one's box on screen, an SVG wider
+      than a strip made to scroll sideways, one as wide as its box, and one placed past its box on
+      purpose, absolutely; a bubble that fades in 250 ms after the hover and fits, a menu that
+      fits, a bubble shown at rest, and a mark's bubble, its trigger an empty span under a range
+      input that opens it, as the playback bar's false alert ticks are), and #/never a page
+      that never says ready (a loader stays on screen; the label clipped beside it must not be
+      measured). Class names are
+      CSS-module style (_local_hash5_line), as vite builds them. expected.json holds what the
+      probe must print.
+      Each page is a template the route puts in <main>, as an app mounts only its page. The style
+      sheet's width queries are the clean page's own (the probe measures it at 1100 and 1064 px
+      too): a min-width one whose rule's selector holds a state (:hover), and a max-width one that
+      shows its menu, there but not shown at rest. The third selects nothing on either page (no
+      901 px), and the planted page has none of its own.
+    -->
+    <style>
+      body { margin: 8px; font: 16px/20px sans-serif; position: relative; }
+      .box { width: 120px; white-space: nowrap; }
+      ._menu_a1b2c_29 { display: none; position: absolute; left: 10px; top: 620px; }
+      @media (max-width: 1063px) { ._menu_a1b2c_29 { display: block; } }
+      @media (min-width: 1100px) { ._wrapped_a1b2c_9:hover { color: inherit; } }
+      @media (max-width: 900px) { ._absent_a1b2c_30 { color: red; } }
+      ._tip_a1b2c_76 { display: none; }
+      ._hint_a1b2c_75:hover + ._tip_a1b2c_76 { display: block; }
+      /* Tooltip.module.css's bubble: laid out on hover, its fade 250 ms late. */
+      ._answer_a1b2c_78 {
+        display: none; position: absolute; left: 0; top: 24px; white-space: nowrap; opacity: 0;
+        transition: opacity 120ms ease-out, display 120ms allow-discrete;
+      }
+      ._ask_a1b2c_77:hover ._answer_a1b2c_78 { display: block; opacity: 1; transition-delay: 250ms, 0s; }
+      @starting-style { ._ask_a1b2c_77:hover ._answer_a1b2c_78 { opacity: 0; } }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <template data-route="/planted"><section data-page-ready="true">
+      <span class="_label_a1b2c_1 box" style="display: inline-block; overflow: hidden">A label far too long for its box</span>
+      <div class="_name_a1b2c_2 box" style="overflow: hidden; text-overflow: ellipsis">Resident with a long name 12</div>
+      <p class="_note_a1b2c_3" style="width: 200px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">
+        A note that runs over far more than the two lines its box keeps, so its end is never seen.
+      </p>
+      <div class="_card_a1b2c_4" style="width: 160px; height: 40px; overflow: hidden">
+        <p class="_footnote_a1b2c_5" style="margin: 0">A footnote that wraps onto more lines than its card has room for.</p>
+      </div>
+      <svg class="_chart_a1b2c_6" width="120" height="40"><text x="60" y="24">Axis label 1234</text></svg>
+      <div class="_bubble_a1b2c_7" style="position: absolute; left: 700px; top: 400px; white-space: nowrap">A bubble that runs past the edge</div>
+      <div class="_panel_a1b2c_15" style="position: absolute; left: 300px; top: 300px; width: 200px">Panel text under the other panel</div>
+      <div class="_cover_a1b2c_16" style="position: absolute; left: 340px; top: 290px; width: 200px; height: 60px; background: rgba(24, 23, 21, 0.88)"></div>
+      <div class="_caption_a1b2c_23" style="position: absolute; left: 300px; top: 400px; width: 200px">Caption under a stamp</div>
+      <div class="_stamp_a1b2c_24" style="position: absolute; left: 320px; top: 398px; width: 200px">Stamp drawn over it</div>
+      <div class="_feed_a1b2c_27" style="position: absolute; left: 560px; top: 520px; width: 180px; height: 60px; overflow: auto">
+        <p style="margin: 0">Feed one</p>
+        <p style="margin: 0">Feed two, under the sheet</p>
+        <p style="margin: 0">Feed three, under the sheet</p>
+        <p style="margin: 0">Feed four</p>
+        <p style="margin: 0">Feed five</p>
+        <p style="margin: 0">Feed six</p>
+      </div>
+      <div class="_sheet_a1b2c_28" style="position: absolute; left: 560px; top: 538px; width: 180px; height: 42px; background: rgb(24, 23, 21)"></div>
+      <div class="_rows_a1b2c_31" style="position: absolute; left: 10px; top: 640px; width: 200px; height: 60px; overflow-y: auto">
+        <p style="margin: 0">Row one</p>
+        <p style="margin: 0; white-space: nowrap">Row two, far wider than the list that scrolls down</p>
+        <p style="margin: 0">Row three</p>
+        <p style="margin: 0">Row four</p>
+      </div>
+      <p class="_squeeze_a1b2c_33" style="position: absolute; left: 600px; top: 640px; width: 60px; margin: 0">Room one, a night from two: a visit with no aid, falls on the way back</p>
+      <svg class="_wires_a1b2c_35" width="340" height="40" style="position: absolute; left: 10px; top: 720px; font-size: 10px">
+        <g><rect width="60" height="30" fill="#333"></rect><text class="_tag_a1b2c_36" x="30" y="15" text-anchor="middle" dominant-baseline="central">Safety re…</text></g>
+        <g transform="translate(130, 0)"><rect class="_part_a1b2c_37" width="60" height="30" fill="#333"></rect><text class="_tag_a1b2c_36" x="4" y="15" dominant-baseline="central">Camera deserializer (bay)</text></g>
+      </svg>
+      <div class="_slots_a1b2c_41" style="position: absolute; left: 380px; top: 800px; width: 200px; height: 100px; overflow-y: auto">
+        <p style="margin: 0; height: 600px">Panels six times as tall as the box that shows them</p>
+      </div>
+      <div class="_pill_a1b2c_44" style="position: absolute; left: 10px; top: 920px; white-space: nowrap">
+        <span class="_title_a1b2c_45">Raspberry Pi 5 main compu…</span>
+        <span class="_detail_a1b2c_46" style="display: none">Raspberry Pi 5 main computer: the robot's QNX target</span>
+      </div>
+      <span class="_chip_a1b2c_47" style="position: absolute; left: 300px; top: 920px; white-space: nowrap" title="Commissioning: 11 open in the east wing">Commissioning: 11 open…</span>
+      <svg class="_axis_a1b2c_53" width="200" height="40" style="position: absolute; left: 10px; top: 960px; font-size: 10px">
+        <text class="_tick_a1b2c_54" x="100" y="14" text-anchor="end">10 ms</text>
+        <text class="_tick_a1b2c_54" x="101" y="14">100 ms</text>
+        <text class="_legend_a1b2c_55" x="10" y="34">Round trip</text>
+        <text class="_legend_a1b2c_55" x="50" y="34">Handler</text>
+      </svg>
+      <div class="_frame_a1b2c_56" style="position: absolute; left: 380px; top: 960px; width: 200px; padding: 10px; border: 1px solid #444">
+        <svg class="_diagram_a1b2c_57" width="220" height="20"></svg>
+      </div>
+      <div class="_queue_a1b2c_58" style="position: absolute; left: 380px; top: 1020px; width: 200px; height: 40px; overflow-y: auto">
+        <svg class="_timeline_a1b2c_59" width="240" height="20"></svg>
+      </div>
+      <svg class="_slant_a1b2c_82" width="200" height="80" style="position: absolute; left: 10px; top: 1180px; font-size: 11px">
+        <g transform="translate(20, 70) rotate(-45)">
+          <text class="_head_a1b2c_83" x="0" y="0">Lying in bed</text>
+          <text class="_head_a1b2c_83" x="50" y="0">On floor</text>
+        </g>
+      </svg>
+      <svg class="_cross_a1b2c_86" width="200" height="80" style="position: absolute; left: 300px; top: 1180px; font-size: 11px">
+        <text class="_total_a1b2c_87" x="10" y="40">Night total</text>
+        <text class="_slanted_a1b2c_88" transform="translate(20, 70) rotate(-45)">Sitting in bed</text>
+      </svg>
+      <button type="button" class="_open_a1b2c_70" style="position: absolute; left: 10px; top: 1100px" aria-haspopup="menu" aria-expanded="false" aria-controls="rooms">Rooms</button>
+      <div id="rooms" class="_rooms_a1b2c_71" style="position: absolute; left: 10px; top: 1130px; width: 200px" hidden>
+        <span class="_room_a1b2c_72" style="display: inline-block; width: 80px; overflow: hidden; white-space: nowrap">East wing, rooms 1 to 12</span>
+      </div>
+      <span class="_help_a1b2c_73" style="position: absolute; left: 300px; top: 1100px">Help<span class="_dead_a1b2c_74" role="tooltip" style="display: none">A bubble nothing opens</span></span>
+      <span class="_hint_a1b2c_75" style="position: absolute; left: 620px; top: 1100px" aria-describedby="hint">Hint</span>
+      <span id="hint" class="_tip_a1b2c_76" role="tooltip" style="position: absolute; left: 620px; top: 1124px; white-space: nowrap">A hint past the edge of a narrow window</span>
+    </section></template>
+    <template data-route="/clean"><section data-page-ready="true">
+      <div style="width: 160px; height: 40px; overflow: auto">
+        <p class="_scrolled_a1b2c_8" style="margin: 0">Text in a scroll box, more than it shows at once, reachable by scrolling it.</p>
+      </div>
+      <p class="_wrapped_a1b2c_9" style="width: 200px">Text that wraps over several lines and fits its box.</p>
+      <span class="_srOnly_a1b2c_10" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Visually hidden text for screen readers only</span>
+      <div class="_faded_a1b2c_11 box" style="opacity: 0; overflow: hidden">Transparent text that would be clipped</div>
+      <input class="_field_a1b2c_12" style="width: 80px" value="An input whose value is longer than the box can show" />
+      <div class="_fits_a1b2c_13" style="width: max-content; overflow: hidden; white-space: nowrap">Fits its box exactly</div>
+      <div style="width: 100px; height: 20px; overflow: hidden">
+        <span class="_escapes_a1b2c_14" style="position: absolute; left: 0; top: 200px; white-space: nowrap">Placed by the body, not by the clip box</span>
+      </div>
+      <div class="_seen_a1b2c_17" style="position: absolute; left: 10px; top: 300px; width: 170px">Under a box that paints nothing</div>
+      <div class="_empty_a1b2c_18" style="position: absolute; left: 20px; top: 290px; width: 150px; height: 60px"></div>
+      <div class="_faint_a1b2c_19" style="position: absolute; left: 200px; top: 300px; width: 170px">Under a faint veil</div>
+      <div class="_veil_a1b2c_20" style="position: absolute; left: 210px; top: 290px; width: 150px; height: 60px; background: rgba(0, 0, 0, 0.3)"></div>
+      <div class="_list_a1b2c_21" style="position: absolute; left: 10px; top: 400px; width: 200px; height: 100px; overflow: auto">
+        <p style="margin: 0">Line one of a list</p>
+        <p style="margin: 0">Line two of a list</p>
+        <p style="margin: 0">Line three of a list</p>
+        <p style="margin: 0">Line four, under the bar</p>
+        <p style="margin: 0">Line five, under the bar</p>
+        <p style="margin: 0">Line six, scrolled to</p>
+        <p style="margin: 0">Line seven, scrolled to</p>
+        <p style="margin: 0">Line eight, scrolled to</p>
+      </div>
+      <div class="_bar_a1b2c_22" style="position: absolute; left: 10px; top: 460px; width: 200px; height: 40px; background: rgb(24, 23, 21)"></div>
+      <div class="_beside_a1b2c_25" style="position: absolute; left: 100px; top: 560px; white-space: nowrap">Words beside a wide box</div>
+      <div class="_wide_a1b2c_26" style="position: absolute; left: 10px; top: 556px; width: 300px; height: 30px">Wide box</div>
+      <div class="_menu_a1b2c_29">Menu</div>
+      <div class="_strip_a1b2c_32" style="position: absolute; left: 240px; top: 400px; width: 120px; overflow-x: auto">
+        <p style="margin: 0; white-space: nowrap">A strip of chips wider than its box, scrolled sideways</p>
+      </div>
+      <p class="_narrow_a1b2c_34" style="position: absolute; left: 240px; top: 640px; width: 120px; margin: 0">A note of short words that wraps onto five lines or more here in a box</p>
+      <svg class="_marks_a1b2c_38" width="300" height="40" style="position: absolute; left: 10px; top: 800px; font-size: 10px">
+        <g><rect width="120" height="30" fill="#333"></rect><text class="_fitted_a1b2c_39" x="60" y="15" text-anchor="middle" dominant-baseline="central">Main computer</text></g>
+        <g transform="translate(130, 0)"><rect width="20" height="30" fill="#333"></rect><text class="_tick_a1b2c_40" x="26" y="15" dominant-baseline="central">0 … 1 m, beside its bar</text></g>
+      </svg>
+      <div class="_column_a1b2c_42" style="position: absolute; left: 10px; top: 900px; width: 160px; height: 640px; overflow-y: auto">
+        <p style="margin: 0; height: 3000px">A long column in a box tall enough to read it</p>
+      </div>
+      <div class="_short_a1b2c_43" style="position: absolute; left: 200px; top: 900px; width: 160px; height: 100px; overflow-y: auto">
+        <p style="margin: 0; height: 280px">A small box with under three times its height</p>
+      </div>
+      <p class="_status_a1b2c_48" style="position: absolute; left: 190px; top: 1020px; margin: 0; white-space: nowrap">Loading the night…</p>
+      <div class="_shift_a1b2c_49" style="position: absolute; left: 190px; top: 1060px; white-space: nowrap">
+        <span class="_now_a1b2c_50">Night shift…</span>
+        <span class="_next_a1b2c_51" style="display: none">Day shift from 07:00</span>
+      </div>
+      <span class="_same_a1b2c_52" style="position: absolute; left: 190px; top: 1100px; white-space: nowrap" title="Pending…">Pending…</span>
+      <svg class="_scale_a1b2c_60" width="300" height="100" style="position: absolute; left: 10px; top: 1140px; font-size: 10px">
+        <text class="_mark_a1b2c_61" x="100" y="14" text-anchor="end">10 ms</text>
+        <text class="_mark_a1b2c_61" x="106" y="14">100 ms</text>
+        <text class="_row_a1b2c_62" x="10" y="40">Line one</text>
+        <text class="_row_a1b2c_62" x="10" y="51">Line two</text>
+        <text class="_key_a1b2c_63" x="10" y="80">Round trip<tspan> p50</tspan></text>
+      </svg>
+      <div class="_track_a1b2c_64" style="position: absolute; left: 10px; top: 1260px; width: 200px; overflow-x: auto">
+        <svg class="_long_a1b2c_65" width="400" height="20"></svg>
+      </div>
+      <div class="_snug_a1b2c_66" style="position: absolute; left: 10px; top: 1310px; width: 200px; padding: 10px">
+        <svg class="_fill_a1b2c_67" width="200" height="20"></svg>
+      </div>
+      <div class="_spot_a1b2c_68" style="position: absolute; left: 10px; top: 1370px; width: 100px; height: 20px">
+        <svg class="_pin_a1b2c_69" width="60" height="20" style="position: absolute; left: 80px; top: 0"></svg>
+      </div>
+      <svg class="_matrix_a1b2c_84" width="200" height="80" style="position: absolute; left: 10px; top: 1540px; font-size: 11px">
+        <text class="_header_a1b2c_85" transform="translate(40, 70) rotate(-45)">Lying in bed</text>
+        <text class="_header_a1b2c_85" transform="translate(70, 70) rotate(-45)">Sitting on floor</text>
+        <text class="_header_a1b2c_85" transform="translate(100, 70) rotate(-45)">On bed edge</text>
+      </svg>
+      <svg class="_corner_a1b2c_89" width="200" height="100" style="position: absolute; left: 10px; top: 1640px; font-size: 11px">
+        <text class="_aslant_a1b2c_90" transform="translate(60, 90) rotate(-45)">Lying on floor</text>
+        <text class="_aside_a1b2c_91" x="62" y="40">Night</text>
+      </svg>
+      <span class="_ask_a1b2c_77" style="position: absolute; left: 10px; top: 1420px" aria-describedby="answer">Ask<span id="answer" class="_answer_a1b2c_78" role="tooltip">A short answer</span></span>
+      <button type="button" class="_more_a1b2c_79" style="position: absolute; left: 120px; top: 1420px" aria-expanded="false" aria-controls="more">More</button>
+      <ul id="more" class="_items_a1b2c_80" style="position: absolute; left: 120px; top: 1450px; width: 200px; margin: 0; padding: 0; list-style: none" hidden>
+        <li>First item</li>
+        <li>Second item</li>
+      </ul>
+      <span class="_shown_a1b2c_81" role="tooltip" style="position: absolute; left: 10px; top: 1500px">A bubble shown at rest</span>
+      <div class="_seekbar_a1b2c_92" style="position: absolute; left: 10px; top: 1800px; width: 200px; height: 20px">
+        <span class="_mark_a1b2c_93" style="position: absolute; left: 100px; top: 2px; width: 6px; height: 16px; margin-left: -3px; background: #888"><span class="_cue_a1b2c_94" aria-describedby="reason"></span><span id="reason" class="_reason_a1b2c_95" role="tooltip" style="position: absolute; bottom: 24px; left: 0; white-space: nowrap; opacity: 0">A false alert's reason</span></span>
+        <input type="range" class="_seek_a1b2c_96" style="position: absolute; left: 0; top: 0; width: 200px; height: 20px; margin: 0; opacity: 0.01" />
+      </div>
+    </section></template>
+    <template data-route="/never"><section>
+      <p class="_loading_a1b2c_53" role="status" aria-live="polite">Opening the night</p>
+      <span class="_label_a1b2c_54" style="display: inline-block; width: 60px; overflow: hidden; white-space: nowrap">A label far too long for its box</span>
+    </section></template>
+    <script>
+      function show() {
+        const route = location.hash.slice(1) || '/clean';
+        const page = document.querySelector(`template[data-route="${route}"]`);
+        document.querySelector('main').replaceChildren(page.content.cloneNode(true));
+      }
+      addEventListener('hashchange', show);
+      show();
+      // A menu button opens what its aria-controls names; a click again or Escape shuts it.
+      document.addEventListener('click', (e) => {
+        const button = e.target.closest('button[aria-controls]');
+        if (!button) return;
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        for (const button of document.querySelectorAll('button[aria-expanded="true"]')) {
+          button.setAttribute('aria-expanded', 'false');
+          document.getElementById(button.getAttribute('aria-controls')).hidden = true;
+        }
+      });
+      // The range input over the seek bar opens its mark's bubble while the pointer is within
+      // 6 px of the mark, as the playback bar's scrubber does; the mark gets no hover of its own.
+      document.addEventListener('pointermove', (e) => {
+        const reason = document.getElementById('reason');
+        const mark = reason?.parentElement.getBoundingClientRect();
+        const near = mark && e.target.matches('input[type="range"]') &&
+          Math.abs(e.clientX - (mark.left + mark.width / 2)) <= 6;
+        if (reason) reason.style.opacity = near ? '1' : '0';
+      });
+    </script>
+  </body>
+</html>

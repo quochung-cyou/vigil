@@ -1,0 +1,148 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Amendment C1 of RV.11: docs/results/perception_realvideo_c1.json",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "items", "items_sha256", "outcomes"],
+ "properties": {
+  "schema": {"const": "vigil-realvideo-c1-v1"},
+  "items": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["recorded", "label_map", "unlabelled", "empty_label", "excluded", "time", "falls", "kneeling", "first_floor"],
+   "properties": {
+    "recorded": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z$"},
+    "label_map": {"type": "object", "minProperties": 1, "additionalProperties": {"enum": ["floor", "not_floor", "ambiguous"]}},
+    "unlabelled": {"enum": ["not_scored", "not_floor"]},
+    "empty_label": {"enum": ["not_scored", "not_floor"]},
+    "excluded": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["onset_window_s", "videos"],
+     "properties": {
+      "onset_window_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 5}},
+      "videos": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "activity_folder", "reason"],
+        "properties": {
+         "subject": {"enum": ["subject-02", "subject-05", "subject-07", "subject-08"]},
+         "activity_folder": {"type": "string", "minLength": 1},
+         "reason": {"type": "string", "minLength": 1}
+        }
+       }
+      }
+     }
+    },
+    "time": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["frame_number", "k0", "fps"],
+     "properties": {
+      "frame_number": {"enum": ["name_digits", "sorted_index"]},
+      "k0": {"oneOf": [{"const": "first"}, {"type": "integer", "minimum": 0}]},
+      "fps": {"type": "number", "exclusiveMinimum": 0, "maximum": 120}
+     }
+    },
+    "falls": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["activity_folder_glob", "dev_videos"],
+     "properties": {
+      "activity_folder_glob": {"type": "string", "minLength": 1},
+      "dev_videos": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "string", "pattern": "^subject-0[2578]/.+$"}}
+     }
+    },
+    "kneeling": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["activity_folder_glob", "dev_videos"],
+     "properties": {
+      "activity_folder_glob": {"type": "string", "minLength": 1},
+      "dev_videos": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "string", "pattern": "^subject-0[2578]/.+$"}}
+     }
+    },
+    "first_floor": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["from", "offset_s"],
+     "properties": {
+      "from": {"const": "first_floor_frame"},
+      "offset_s": {"type": "number", "minimum": 0, "maximum": 5}
+     }
+    }
+   }
+  },
+  "items_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "outcomes": {
+   "oneOf": [
+    {"type": "null"},
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["recorded", "fit", "prep_check", "c3_measure", "c3_dev", "c4_dev", "sources"],
+     "properties": {
+      "recorded": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z$"},
+      "fit": {"enum": ["pillarbox", "centre-crop"]},
+      "prep_check": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["pillarbox", "centre-crop"],
+       "properties": {
+        "pillarbox": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["boxes", "whole", "median_area"],
+         "properties": {"boxes": {"type": "integer", "minimum": 1}, "whole": {"type": "number", "minimum": 0, "maximum": 1}, "median_area": {"type": "number", "minimum": 0, "maximum": 1}}
+        },
+        "centre-crop": {
+         "oneOf": [
+          {"type": "null"},
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": ["boxes", "whole", "median_area"],
+           "properties": {"boxes": {"type": "integer", "minimum": 1}, "whole": {"type": "number", "minimum": 0, "maximum": 1}, "median_area": {"type": "number", "minimum": 0, "maximum": 1}}
+          }
+         ]
+        }
+       }
+      },
+      "c3_measure": {"enum": ["alarm", "floor_state"]},
+      "c3_dev": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["falls_scored", "oracle_alarm", "oracle_floor_state"],
+       "properties": {"falls_scored": {"type": "integer", "minimum": 1}, "oracle_alarm": {"type": "integer", "minimum": 0}, "oracle_floor_state": {"type": "integer", "minimum": 0}}
+      },
+      "c4_dev": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["videos_scored", "b0_alarm"],
+       "properties": {"videos_scored": {"type": "integer", "minimum": 1}, "b0_alarm": {"type": "integer", "minimum": 0}}
+      },
+      "sources": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["prep_check", "dev_rules"],
+       "properties": {
+        "prep_check": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["pillarbox", "centre-crop"],
+         "properties": {
+          "pillarbox": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "centre-crop": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]}
+         }
+        },
+        "dev_rules": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

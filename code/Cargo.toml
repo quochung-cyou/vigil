@@ -1,0 +1,80 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vigil-core",
+    "crates/vigil-dsp",
+    "crates/vigil-radar",
+    "crates/vigil-sim",
+    "crates/vigil-bench",
+    "crates/vigil-ipc",
+    "crates/vigil-contract",
+    "crates/vigil-nav",
+    "crates/vigil-care",
+    "crates/vigil-robot",
+    "crates/vigil-world",
+    "crates/vigil-hw",
+    "crates/vigil-safety",
+    "crates/vigil-day",
+    "crates/vigil-optics",
+    "crates/vigil-glb",
+    "crates/vigil-scene",
+    "crates/vigil-body",
+    "crates/vigil-perception",
+    "crates/vigil-perception-lab",
+    "crates/vigil-wing",
+    "crates/vigil-nodes",
+    "crates/vigil-camd",
+    "crates/vigil-hil",
+    "crates/vigil-vitals-lab",
+    "crates/vigil-ecall",
+    "crates/vigil-audio",
+    "crates/vigil-supervisor",
+    "crates/vigil-insights",
+    "crates/vigil-insights-lab",
+    "crates/vigil-mapping",
+    "crates/vigil-mapping-lab",
+    "crates/vigil-cloud",
+    "crates/vigil-cloud-vercel",
+    "crates/vigil-uplink",
+    "crates/vigil-link",
+    "crates/vigil-sitelink",
+    "crates/vigil-room",
+    "crates/vigil-xm125",
+    "crates/vigil-mujoco",
+    "crates/vigil-provenance",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+rust-version = "1.87"
+
+[workspace.dependencies]
+vigil-core = { path = "crates/vigil-core" }
+vigil-dsp = { path = "crates/vigil-dsp" }
+vigil-radar = { path = "crates/vigil-radar" }
+vigil-sim = { path = "crates/vigil-sim" }
+serde = { version = "1", features = ["derive"] }
+rustfft = "6"
+rand = "0.8"
+rand_distr = "0.4"
+rand_chacha = "0.3"
+
+[profile.release]
+debug = 1
+
+# vigil-hw's harness router searches a half-million-cell grid for every cable of
+# the robot export; unoptimised it takes minutes, so its tests and debug tools
+# build vigil-hw optimised (the other crates keep the fast debug build).
+[profile.dev.package.vigil-hw]
+opt-level = 2
+
+# Upstream crates patched for Rust's QNX 8.0 targets (see third_party/README.md).
+[patch.crates-io]
+filetime = { path = "third_party/filetime" }
+getrandom = { path = "third_party/getrandom" }
+getrandom02 = { path = "third_party/getrandom-0.2", package = "getrandom" }
+inventory = { path = "third_party/inventory" }
+memmap2 = { path = "third_party/memmap2" }
+ring = { path = "third_party/ring" }

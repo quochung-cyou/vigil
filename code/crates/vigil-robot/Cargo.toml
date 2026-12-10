@@ -1,0 +1,23 @@
+[package]
+name = "vigil-robot"
+description = "Robot mission logic on the device: reacts to care alerts, plans, drives, lights, talks. Product code: must build for QNX."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-nav = { path = "../vigil-nav" }
+vigil-care = { path = "../vigil-care" }
+vigil-hw = { path = "../vigil-hw" }
+# Only for the simulator's checkpoint (feature sim-checkpoint).
+serde = { workspace = true, optional = true }
+
+[features]
+# State export/import for the simulator's checkpoint (vigil-wing, through vigil-nodes): never
+# in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = ["dep:serde", "vigil-nav/sim-checkpoint", "vigil-care/sim-checkpoint"]
+
+[dev-dependencies]
+# The checkpoint tests' state bytes (feature sim-checkpoint).
+postcard = { version = "1", default-features = false, features = ["use-std"] }

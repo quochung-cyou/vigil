@@ -1,0 +1,13 @@
+[package]
+name = "vigil-mujoco"
+description = "Safe Rust wrapper around the MuJoCo 4.0.0 C library: the simulator's one physics engine."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+# Exports DEP_MUJOCO_LIB_DIR to crates that depend on this one, so a binary built from them can
+# add the same rpath (rustc-link-arg reaches only this package's own targets).
+links = "mujoco"
+
+[build-dependencies]
+cc = "1"

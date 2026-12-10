@@ -1,0 +1,109 @@
+.bar {
+  position: relative;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  /* One row of 60 px, or taller when the scenario line wraps (AppShell measures it). */
+  min-height: var(--topbar-height);
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--hairline-soft);
+  background: rgba(13, 13, 13, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.floating {
+  position: absolute;
+  inset: 0 0 auto 0;
+  border-bottom: 0;
+  background: linear-gradient(to bottom, rgba(10, 9, 8, 0.82), rgba(10, 9, 8, 0));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.floating > * {
+  pointer-events: auto;
+}
+
+/* The scenario line beside the title while it fits, else on a row of its own under it, wrapping
+   there: never cut (#253). */
+.titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-lg);
+  white-space: nowrap;
+}
+
+.scenario {
+  min-width: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.clock {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.alarm {
+  text-decoration: none;
+  max-width: 380px;
+}
+
+/* Below StageLayout's breakpoint a stage page scrolls as a whole, its panels passing under the
+   bar: the page's own colour there, so they pass out of sight (through a glass bar their words
+   showed behind its title). The scene's framing already leaves the bar's height free
+   (StageLayout.module.css, #261; web/tools/lib/stageBreakpoint.test.mjs keeps the two widths
+   one). */
+@media (max-width: 1063px) {
+  .floating {
+    background: var(--page);
+    /* A tap on it is not a tap on a panel out of sight beneath it. */
+    pointer-events: auto;
+  }
+}
+
+/* A phone in portrait, below 600 px (NavRail.module.css): the title and the scenario line take the
+   bar's full width, and the alarm, the clock and the feed status a row of their own under them,
+   wrapping there; beside them the scenario line had a few words' width (#256). */
+@media (max-width: 599px) {
+  .bar {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .titles {
+    flex: 1 1 100%;
+  }
+
+  .title {
+    white-space: normal;
+  }
+
+  .right {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}

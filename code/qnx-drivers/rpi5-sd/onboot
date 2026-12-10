@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Run by the QNX SDP 8.0 Raspberry Pi 5 quick-start image's own mount_fs.sh
+# ("if [ -e /boot/onboot ]; then ksh /boot/onboot") right after it mounts the
+# FAT boot partition. /data and the RP1 interrupt server are not up yet, so
+# this only starts qnxdrv/start.sh detached and returns.
+on -d ksh /boot/qnxdrv/start.sh > /dev/null 2>&1 &

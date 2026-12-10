@@ -1,0 +1,670 @@
+{
+  "ceilingHeightM": 2.4,
+  "furniture": [
+    {
+      "id": "apt-1/bed",
+      "kind": "Bed",
+      "movable": false,
+      "position": [
+        1.15,
+        2.75
+      ],
+      "sizeM": [
+        2.05,
+        0.95,
+        0.55
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/nightstand",
+      "kind": "Nightstand",
+      "movable": false,
+      "position": [
+        0.32,
+        3.55
+      ],
+      "sizeM": [
+        0.45,
+        0.4,
+        0.6
+      ],
+      "yawRad": 1.5707963
+    },
+    {
+      "id": "apt-1/dock",
+      "kind": "RobotDock",
+      "movable": false,
+      "position": [
+        0.125,
+        1.7
+      ],
+      "sizeM": [
+        0.5,
+        0.13,
+        0.135
+      ],
+      "yawRad": 1.5707963
+    },
+    {
+      "id": "apt-1/armchair",
+      "kind": "Armchair",
+      "movable": false,
+      "position": [
+        2.2,
+        0.55
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.95
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-1/wardrobe",
+      "kind": "Wardrobe",
+      "movable": false,
+      "position": [
+        3.0,
+        4.3849998
+      ],
+      "sizeM": [
+        1.0,
+        0.55,
+        2.0
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/lamp",
+      "kind": "FloorLamp",
+      "movable": false,
+      "position": [
+        1.6,
+        0.25
+      ],
+      "sizeM": [
+        0.3,
+        0.3,
+        1.6
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/plant",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        4.2,
+        0.3
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.1
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/walker",
+      "kind": "Walker",
+      "movable": true,
+      "position": [
+        2.95,
+        1.15
+      ],
+      "sizeM": [
+        0.6,
+        0.55,
+        0.85
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/sofa",
+      "kind": "Sofa",
+      "movable": false,
+      "position": [
+        5.455,
+        1.7400001
+      ],
+      "sizeM": [
+        1.6,
+        0.8,
+        0.85
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/table",
+      "kind": "Table",
+      "movable": false,
+      "position": [
+        7.23,
+        1.7400001
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.75
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/dining-chair",
+      "kind": "DiningChair",
+      "movable": false,
+      "position": [
+        6.6,
+        1.9150001
+      ],
+      "sizeM": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "yawRad": 1.5707963
+    },
+    {
+      "id": "apt-1/plant-living",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        8.26,
+        1.95
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.0
+      ],
+      "yawRad": 0.0
+    },
+    {
+      "id": "apt-1/toilet",
+      "kind": "Toilet",
+      "movable": false,
+      "position": [
+        4.985,
+        2.96
+      ],
+      "sizeM": [
+        0.4,
+        0.65,
+        0.8
+      ],
+      "yawRad": 1.5707963
+    },
+    {
+      "id": "apt-1/sink",
+      "kind": "Sink",
+      "movable": false,
+      "position": [
+        5.735,
+        2.47
+      ],
+      "sizeM": [
+        0.55,
+        0.42,
+        0.73
+      ],
+      "yawRad": 3.1415927
+    }
+  ],
+  "name": "Vigil care home, east wing (simulated), Room 1",
+  "openings": [
+    {
+      "heightM": 2.05,
+      "id": "apt-1/door-living",
+      "kind": "Door",
+      "offsetM": 0.5,
+      "sillM": 0.0,
+      "wallId": "apt-1/w-bed-east",
+      "widthM": 0.9
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-1/door-bath",
+      "kind": "Door",
+      "leaf": {
+        "closer": {
+          "type": "none"
+        },
+        "hinge": "End",
+        "swingsInto": "apt-1/bedroom",
+        "thicknessM": 0.04
+      },
+      "offsetM": 3.62,
+      "sillM": 0.0,
+      "wallId": "apt-1/w-bed-east",
+      "widthM": 0.85
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-1/door-entry",
+      "kind": "Door",
+      "leaf": {
+        "closer": {
+          "leftRad": 1.5707964,
+          "type": "freeSwing"
+        },
+        "hinge": "Start",
+        "swingsInto": "apt-1/living",
+        "thicknessM": 0.04
+      },
+      "offsetM": 0.6,
+      "sillM": 0.0,
+      "wallId": "apt-1/w-east",
+      "widthM": 1.0
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-1/door-patio",
+      "kind": "Door",
+      "leaf": {
+        "closer": {
+          "type": "latched"
+        },
+        "hinge": "Start",
+        "swingsInto": "outside",
+        "thicknessM": 0.04
+      },
+      "offsetM": 3.4199998,
+      "sillM": 0.0,
+      "wallId": "apt-1/w-west",
+      "widthM": 0.9
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-1/win-bedroom",
+      "kind": "Window",
+      "offsetM": 2.5199997,
+      "sillM": 0.8,
+      "wallId": "apt-1/w-west",
+      "widthM": 0.6500001
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-1/win-bedroom-2",
+      "kind": "Window",
+      "offsetM": 0.15999985,
+      "sillM": 0.8,
+      "wallId": "apt-1/w-west",
+      "widthM": 0.78499985
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-1/win-living",
+      "kind": "Window",
+      "offsetM": 6.2,
+      "sillM": 0.8,
+      "wallId": "apt-1/w-south",
+      "widthM": 1.6
+    }
+  ],
+  "rooms": [
+    {
+      "floor": "Oak",
+      "id": "apt-1/bedroom",
+      "kind": "Bedroom",
+      "name": "Bedroom",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.5,
+          0.0
+        ],
+        [
+          4.5,
+          4.72
+        ],
+        [
+          0.0,
+          4.72
+        ]
+      ]
+    },
+    {
+      "floor": "Tile",
+      "id": "apt-1/bathroom",
+      "kind": "Bathroom",
+      "name": "Bathroom",
+      "polygon": [
+        [
+          4.5,
+          2.2
+        ],
+        [
+          7.12,
+          2.2
+        ],
+        [
+          7.12,
+          4.72
+        ],
+        [
+          4.5,
+          4.72
+        ]
+      ]
+    },
+    {
+      "floor": "Oak",
+      "id": "apt-1/living",
+      "kind": "Living",
+      "name": "Living room",
+      "polygon": [
+        [
+          4.5,
+          0.0
+        ],
+        [
+          8.5,
+          0.0
+        ],
+        [
+          8.5,
+          2.2
+        ],
+        [
+          4.5,
+          2.2
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "a": [
+        0.0,
+        0.0
+      ],
+      "b": [
+        8.5,
+        0.0
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        8.5,
+        0.0
+      ],
+      "b": [
+        8.5,
+        2.2
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        8.5,
+        2.2
+      ],
+      "b": [
+        7.12,
+        2.2
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-living-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        7.12,
+        4.72
+      ],
+      "b": [
+        0.0,
+        4.72
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        0.0,
+        4.72
+      ],
+      "b": [
+        0.0,
+        0.0
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-west",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        4.5,
+        0.0
+      ],
+      "b": [
+        4.5,
+        4.72
+      ],
+      "construction": {
+        "layerThicknessM": 0.0125,
+        "layers": 2,
+        "material": "Plasterboard"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-bed-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        4.5,
+        2.2
+      ],
+      "b": [
+        7.12,
+        2.2
+      ],
+      "construction": {
+        "layerThicknessM": 0.0125,
+        "layers": 2,
+        "material": "Plasterboard"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-bath-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        7.12,
+        2.2
+      ],
+      "b": [
+        7.12,
+        4.72
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-bath-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        4.56,
+        2.36
+      ],
+      "b": [
+        5.46,
+        2.36
+      ],
+      "construction": {
+        "layerThicknessM": 0.0125,
+        "layers": 2,
+        "material": "Plasterboard"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-bath-duct",
+      "thicknessM": 0.2
+    },
+    {
+      "a": [
+        4.61,
+        2.46
+      ],
+      "b": [
+        4.61,
+        3.16
+      ],
+      "construction": {
+        "layerThicknessM": 0.0125,
+        "layers": 2,
+        "material": "Plasterboard"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/w-bath-cistern",
+      "thicknessM": 0.100000024
+    },
+    {
+      "a": [
+        7.12,
+        4.72
+      ],
+      "b": [
+        8.5,
+        4.72
+      ],
+      "construction": {
+        "layerThicknessM": 0.12,
+        "layers": 1,
+        "material": "Concrete"
+      },
+      "heightM": 2.4,
+      "id": "apt-1/notch",
+      "thicknessM": 0.12
+    }
+  ],
+  "zones": [
+    {
+      "id": "apt-1/bed-exit",
+      "kind": "BedExit",
+      "polygon": [
+        [
+          0.4,
+          1.85
+        ],
+        [
+          2.1,
+          1.85
+        ],
+        [
+          2.1,
+          2.275
+        ],
+        [
+          0.4,
+          2.275
+        ]
+      ]
+    },
+    {
+      "id": "apt-1/bath-door",
+      "kind": "BathroomDoor",
+      "polygon": [
+        [
+          4.1,
+          3.62
+        ],
+        [
+          4.9,
+          3.62
+        ],
+        [
+          4.9,
+          4.47
+        ],
+        [
+          4.1,
+          4.47
+        ]
+      ]
+    },
+    {
+      "id": "apt-1/door-entry",
+      "kind": "ApartmentExit",
+      "polygon": [
+        [
+          8.56,
+          0.6
+        ],
+        [
+          8.56,
+          1.6
+        ],
+        [
+          7.94,
+          1.6
+        ],
+        [
+          7.94,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "apt-1/door-patio",
+      "kind": "ApartmentExit",
+      "polygon": [
+        [
+          -0.06,
+          1.3
+        ],
+        [
+          -0.06,
+          0.39999992
+        ],
+        [
+          0.56,
+          0.39999992
+        ],
+        [
+          0.56,
+          1.3
+        ]
+      ]
+    }
+  ]
+}

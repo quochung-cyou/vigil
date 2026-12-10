@@ -1,0 +1,24 @@
+# Local build and dependency output
+code/target/
+code/target-*/
+web/node_modules/
+web/dist/
+web/.deploy/
+web/screenshots/
+perception/data/
+perception/data-v2*/
+perception/runs/
+perception/real/
+hardware/cad/
+__pycache__/
+*.pyc
+*.swp
+*.log
+*.tsbuildinfo
+
+# Never publish local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12

@@ -1,0 +1,17 @@
+[package]
+name = "vigil-cloud-vercel"
+description = "Vigil Cloud as one Vercel Function (Rust runtime): every /api/v1/* and /device/v1/* request is rewritten to it and routed by vigil-cloud's router."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-cloud = { path = "../vigil-cloud" }
+vercel_runtime = { version = "2.4", features = ["axum"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+tower = { version = "0.5" }
+
+# Vercel builds one function per [[bin]] whose path is in api/ (vercel.com/docs/functions/runtimes/rust).
+[[bin]]
+name = "index"
+path = "api/index.rs"

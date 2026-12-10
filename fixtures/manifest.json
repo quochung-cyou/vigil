@@ -1,0 +1,104 @@
+{
+  "entries": {
+    "fixtures/recordings/hil/night_bed_exit.json.gz": {
+      "bytes": 492844,
+      "command": "gzip -9 -n -c web/public/recordings/night_bed_exit.json",
+      "commit": "4b81035",
+      "generator": "the deleted single-apartment loop (vigil-world vigil_record), published as web/public/recordings/night_bed_exit.json until the stage-1 regeneration",
+      "jsonBytes": 3233418,
+      "jsonSha256": "c3b13e394cf1334274659f8a2a762afd1dc3b1db6f732700a8408b8cddbe05e5",
+      "note": "The earlier showcase night (420 s, single apartment) that the QNX HIL replays: its pinned input (docs/results/qnx/inputs.sha256, recording.json). A HIL run on the home night follows with SCENE and perception v2.",
+      "sha256": "88f952ed58e75d3461f937f051dc044939824c9af0ceb78e14e1e599b6800390"
+    },
+    "fixtures/recordings/hil/night_bed_exit_perception.json.gz": {
+      "bytes": 424981,
+      "command": "gzip -9 -n -c web/public/recordings/night_bed_exit_perception.json",
+      "commit": "640bed7cc3bbe8aed9405c0ca9b0fb8640e7d3a6",
+      "generator": "the deleted single-apartment loop's perception (vigil-world vigil_record), published as web/public/recordings/night_bed_exit_perception.json until the stage-1 regeneration",
+      "jsonBytes": 1905491,
+      "jsonSha256": "5d6d388504aeb4261211504ef9bf42cc200846feb4151e8cf2a6b23a658e3913",
+      "note": "The earlier showcase night's camera perception, kept so ANALYTICS' published insights (docs/results/insights.md) stay reproducible from their own record.",
+      "sha256": "ddf63d7501c3437e042667bc90f464444a118754ce97f3613cc6b3d17fff3f85"
+    },
+    "fixtures/recordings/wing_night_apt-1.json.gz": {
+      "bytes": 1217551,
+      "command": "(cd code && vigil_wing_record --date 2026-11-11 --out-dir target/regen/home --site-dir ../web/public/recordings)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-1.json, gzip -9 -n)",
+      "jsonBytes": 12353213,
+      "jsonSha256": "277920c0b85e3da46681c5367e4b10f06b1a0124ce8f9b0bb5b080884668fbd7",
+      "note": "Apartment 1's full recording (10 Hz frames) of the showcase night of the whole home (02:00, 18 min); the site's recordings/wing_night_apt-1.json.gz is its keyframed copy.",
+      "sha256": "292c94cb0225d1f61a9341d89b11d3f47dc1984ba5fdce92022cc71cf8f431c6"
+    },
+    "fixtures/recordings/wing_night_apt-1_perception.json.gz": {
+      "bytes": 1160486,
+      "command": "(same)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-1_perception.json, gzip -9 -n)",
+      "jsonBytes": 5425466,
+      "jsonSha256": "582afbf12f72c183f92350afb796dd97e72442e5b16e8a9e5494d7dd1fdbd596",
+      "note": "Apartment 1's camera perception of that night (the run file, not the site's quantised copy).",
+      "sha256": "9e11021af7e0b4daeee4d23bfaede8c72f037173f47832d5c1e4f7f3da28b9a9"
+    },
+    "fixtures/recordings/wing_night_apt-3.json.gz": {
+      "bytes": 348054,
+      "command": "(cd code && vigil_wing_record --date 2026-11-11 --out-dir target/regen/home --site-dir ../web/public/recordings)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-3.json, gzip -9 -n)",
+      "jsonBytes": 10186079,
+      "jsonSha256": "cf9487c75c234bf824b255f6b063866a44a77f312e0fc5767bb3ce2cea059a24",
+      "note": "Apartment 3's full recording (10 Hz frames) of the showcase night of the whole home (02:00, 18 min); the site's recordings/wing_night_apt-3.json.gz is its keyframed copy. Its camera clips (renders/stream/wing_night_apt-3/) were rendered from it, and the gate's stream spot check renders from it again.",
+      "sha256": "fd95d326a11c2271b0879cbfae2aa843e8a93b41a911c6fb97c85152e9c93220"
+    },
+    "fixtures/recordings/wing_night_apt-4.json.gz": {
+      "bytes": 346672,
+      "command": "(cd code && vigil_wing_record --date 2026-11-11 --out-dir target/regen/home --site-dir ../web/public/recordings)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-4.json, gzip -9 -n)",
+      "jsonBytes": 12123023,
+      "jsonSha256": "54657e005b8bfb66b6ca03fa12c4af8a141d93e1900e62cfcdb99039923a33b9",
+      "note": "Apartment 4's full recording (10 Hz frames) of the showcase night of the whole home (02:00, 18 min); the site's recordings/wing_night_apt-4.json.gz is its keyframed copy. Its camera clips (renders/stream/wing_night_apt-4/) were rendered from it, and the gate's stream spot check renders from it again.",
+      "sha256": "44423ae95ee54b5bb6494c9539ba28327ea091a29ddf122393c5203b19618b28"
+    },
+    "fixtures/recordings/wing_night_apt-5.json.gz": {
+      "bytes": 351286,
+      "command": "(cd code && vigil_wing_record --date 2026-11-11 --out-dir target/regen/home --site-dir ../web/public/recordings)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-5.json, gzip -9 -n)",
+      "jsonBytes": 9439415,
+      "jsonSha256": "29d0324489bf350dfab666aee300c7ea86fce7670643691cd0eb3b9b9f2e8c35",
+      "note": "Apartment 5's full recording (10 Hz frames) of the showcase night of the whole home (02:00, 18 min); the site's recordings/wing_night_apt-5.json.gz is its keyframed copy. Its camera clips (renders/stream/wing_night_apt-5/) were rendered from it, and the gate's stream spot check renders from it again.",
+      "sha256": "d46ee2c23c9f0fb50b765f14b4e442b70ebb34587937db9b934b2e3143a3da5a"
+    },
+    "fixtures/recordings/wing_night_apt-6.json.gz": {
+      "bytes": 342343,
+      "command": "(cd code && vigil_wing_record --date 2026-11-11 --out-dir target/regen/home --site-dir ../web/public/recordings)",
+      "commit": "46dc78bc297119d9117ca5b90e0905725e0f2420",
+      "generator": "vigil-wing vigil_wing_record (code/target/regen/home/wing_night_apt-6.json, gzip -9 -n)",
+      "jsonBytes": 9076226,
+      "jsonSha256": "2ed5b8174ab3f28f1989657a156d7e05af6c4c786c5f266adc6a9c0d9a2652aa",
+      "note": "Apartment 6's full recording (10 Hz frames) of the showcase night of the whole home (02:00, 18 min); the site's recordings/wing_night_apt-6.json.gz is its keyframed copy. Its camera clips (renders/stream/wing_night_apt-6/) were rendered from it, and the gate's stream spot check renders from it again.",
+      "sha256": "27b11c8bc69a1bc49be57afc53dc1dad155b3b0b87768e75a36c42c6eb0a96b9"
+    },
+    "fixtures/wing/device_map_replies.json": {
+      "bytes": 79564,
+      "command": "(cd code && cargo run --release -p vigil-cloud --bin vigil_cloud -- device-map-replies --out ../fixtures/wing/device_map_replies.json)",
+      "commit": "43d1e5149e5f71aead69d4882ba29943dc709d3b",
+      "generator": "vigil-cloud vigil_cloud device-map-replies (replies::generate: the cloud's own onboarding of the layout record, demo::onboard, on a private Postgres, then each apartment's robot fetching its map from the device route as a device does; ids from the export's seed, the onboarding six hours before the showcase night's 02:00 start; pretty JSON, keys in order)",
+      "jsonBytes": 79564,
+      "jsonSha256": "61abdc0998cb94276a1c61f8ab87a40bc334df4fbc2d695edda110e725c1133d",
+      "note": "The demo's device map replies, one per apartment keyed by its id (8): what every simulated apartment, the QNX open loop and the mapping lab's traverse are commissioned from, through CommissionedMsg::from_reply (ledger N-32). Generated at B48's re-cut on 43d1e514 from fixtures/wing/layout.json alone; vigil-cloud tests/cloud.rs (T-REPLY) holds it byte for byte equal to a fresh generation.",
+      "sha256": "61abdc0998cb94276a1c61f8ab87a40bc334df4fbc2d695edda110e725c1133d"
+    },
+    "fixtures/wing/layout.json": {
+      "bytes": 127071,
+      "command": "(cd code && cargo run --release -p vigil-wing --bin vigil_wing_record -- --layout-only --out ../fixtures/wing/layout.json)",
+      "commit": "6dcbe481cbbaf967e3b5fd2a4eb5e61090298a9b",
+      "generator": "vigil-wing vigil_wing_record --layout-only (output::layout_record_json of vigil_wing::layout::build(): the WingRecording fields layout and apartments, each apartment with its care places, pretty JSON)",
+      "jsonBytes": 127071,
+      "jsonSha256": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab",
+      "note": "The wing's layout alone (B with the fire doors, C1, B31c2's sofa, DINING-2's turned dining set and B35's exit zones, nothing simulated), the layout source DEVICES' radio inputs are to read (row B32), and each apartment's care places (its mission places through its placement in the wing: the demo's commissioning, N-32); regenerated by vigil_wing_record --layout-only from B35's tree on 6dcbe481: every apartment's two exit zones (door-entry and door-patio) now cover the doorway's reveal, from the door wall's outer face to 0.5 m in from its inner face (vigil-perception exits), each 0.06 m longer at both ends than before (only those 16 zone polygons change; every wall, opening, room, item of furniture and apartment field, the care places included, is unchanged); vigil-wing tests/layout_fixture.rs holds it byte for byte equal to the generator's output.",
+      "sha256": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab"
+    }
+  }
+}

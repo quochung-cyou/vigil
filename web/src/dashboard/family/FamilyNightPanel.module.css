@@ -1,0 +1,117 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 360px;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 0 0 1px var(--hairline);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.2);
+}
+
+.ribbonWrap {
+  position: relative;
+  padding-top: 22px;
+}
+
+.pins {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20px;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: var(--radius-pill);
+  background: rgba(240, 164, 60, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(240, 164, 60, 0.4);
+  color: #f6d2a2;
+}
+
+.pin[data-kind='fall'] {
+  background: rgba(230, 80, 70, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(230, 80, 70, 0.55);
+  color: #ffb4ad;
+}
+
+.ribbon {
+  position: relative;
+  height: 18px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.piece {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  opacity: 0.85;
+}
+
+/* Floor, bathroom and away pieces are widened to stay visible; keep them on top. */
+.piece[data-activity='floor'],
+.piece[data-activity='bathroom'],
+.piece[data-activity='away'] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--ink-primary);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  /* Long durations ("7 h 34 min") wrap inside their cell, never into the next. */
+  overflow-wrap: anywhere;
+}
+
+.unit {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.label {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}

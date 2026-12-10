@@ -1,0 +1,19 @@
+[package]
+name = "vigil-xm125"
+description = "The room node's radar device: Vigil's RadarConfig and RadarFrame over libxm125 (code/qnx-drivers/xm125), an Acconeer XM125 running the Exploration Server on a serial line (RP1 UART0 on the Pi 5)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+vigil-core.workspace = true
+# The room-node runtime's RadarSource and feed (sources.rs); xm125d pushes into it.
+vigil-nodes = { path = "../vigil-nodes" }
+
+[dev-dependencies]
+# The restart test: the E-Call bridge's clock, which the radar's frame times must share.
+vigil-ecall = { path = "../vigil-ecall" }
+
+[build-dependencies]
+cc = "1"

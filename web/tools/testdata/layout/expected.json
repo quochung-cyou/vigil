@@ -1,0 +1,227 @@
+{
+ "about": "probe_layout.mjs --check: what the probe printed and wrote on site/index.html (#228; the covered page text, a page's own breakpoints and the phone width, #253; a box that scrolls down and sideways and squeezed text, #256; SVG text shortened or outside its box, #260; a box that scrolls in too small a window, #261; HTML text a script cut short with an ellipsis, its full text beside it, #263; a page never ready, not measured, #265; SVG labels that touch, upright or slanted, or cross drawn in two directions, and an SVG wider than its box, #264; bubbles and menus hidden at rest, opened one at a time, one under a range input that opens it, and one that does not open, #259). A message's numbers are compared as # (the px follow the fonts), a line's time to ready too.",
+ "routes": ["/clean", "/planted"],
+ "notReady": {
+  "about": "the page that never says ready (#265), run apart at a short wait: loaded twice, not measured, the probe exiting 1",
+  "routes": ["/never"],
+  "widths": [1600],
+  "readyMs": 2000,
+  "lines": [
+   "/never       1600 px: not ready after 2000 ms, loaded once more to wait 4000 ms",
+   "/never@1600: not ready after 4000 ms: not measured",
+   "layout: 0 finding(s) over 0 page(s) at 1600 px (swiftshader); 1 page-width not measured: not ready after 4000 ms"
+  ]
+ },
+ "widths": [1600, 760],
+ "phoneRoutes": ["/clean"],
+ "findings": [
+  {
+   "key": "/planted@1600: covered by div.cover: div.panel \"Panel text under the other panel\"",
+   "message": "covered by div.cover at 1600 px: div.panel \"Panel text under the other panel\": 2 of 6 points of the text lie under div.cover (rgba(24, 23, 21, 0.88)), the first at 400, 318"
+  },
+  {
+   "key": "/planted@760: covered by div.cover: div.panel \"Panel text under the other panel\"",
+   "message": "covered by div.cover at 760 px: div.panel \"Panel text under the other panel\": 2 of 6 points of the text lie under div.cover (rgba(24, 23, 21, 0.88)), the first at 400, 318"
+  },
+  {
+   "key": "/planted@1600: covered by div.sheet: div.feed p \"Feed two, under the sheet\"",
+   "message": "covered by div.sheet at 1600 px: div.feed p \"Feed two, under the sheet\": 6 of 6 points of the text lie under div.sheet (rgb(24, 23, 21)), the first at 589, 558"
+  },
+  {
+   "key": "/planted@760: covered by div.sheet: div.feed p \"Feed two, under the sheet\"",
+   "message": "covered by div.sheet at 760 px: div.feed p \"Feed two, under the sheet\": 6 of 6 points of the text lie under div.sheet (rgb(24, 23, 21)), the first at 589, 558"
+  },
+  {
+   "key": "/planted@1600: covered by div.stamp: div.caption \"Caption under a stamp\"",
+   "message": "covered by div.stamp at 1600 px: div.caption \"Caption under a stamp\": 3 of 3 points of the text lie under div.stamp (its own text), the first at 332, 418"
+  },
+  {
+   "key": "/planted@760: covered by div.stamp: div.caption \"Caption under a stamp\"",
+   "message": "covered by div.stamp at 760 px: div.caption \"Caption under a stamp\": 3 of 3 points of the text lie under div.stamp (its own text), the first at 332, 418"
+  },
+  {
+   "key": "/planted@1600: clipped: span.label \"A label far too long for its box\"",
+   "message": "clipped at 1600 px: span.label \"A label far too long for its box\": the text needs 206 px across, its box has 120 px (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@1600: cut by div.card: p.footnote \"A footnote that wraps onto more lines than its c…\"",
+   "message": "cut by div.card at 1600 px: p.footnote \"A footnote that wraps onto more lines than its card has room for.\": the text reaches 18 px past its bottom edge (overflow-y: hidden)"
+  },
+  {
+   "key": "/planted@1600: cut by svg.chart: svg.chart text \"Axis label ####\"",
+   "message": "cut by svg.chart at 1600 px: svg.chart text \"Axis label 1234\": the text reaches 49 px past its right edge (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@1600: ellipsis: div.name \"Resident with a long name ##\"",
+   "message": "ellipsis at 1600 px: div.name \"Resident with a long name 12\": the text needs 211 px across, its box has 120 px and ends it with \"…\""
+  },
+  {
+   "key": "/planted@1600: line-clamp: p.note \"A note that runs over far more than the two line…\"",
+   "message": "line-clamp at 1600 px: p.note \"A note that runs over far more than the two lines its box keeps, so its end is n…\": the text needs 80 px down, its box has 40 px (-webkit-line-clamp: 2)"
+  },
+  {
+   "key": "/planted@760: clipped: span.label \"A label far too long for its box\"",
+   "message": "clipped at 760 px: span.label \"A label far too long for its box\": the text needs 206 px across, its box has 120 px (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@760: cut by div.card: p.footnote \"A footnote that wraps onto more lines than its c…\"",
+   "message": "cut by div.card at 760 px: p.footnote \"A footnote that wraps onto more lines than its card has room for.\": the text reaches 18 px past its bottom edge (overflow-y: hidden)"
+  },
+  {
+   "key": "/planted@760: cut by svg.chart: svg.chart text \"Axis label ####\"",
+   "message": "cut by svg.chart at 760 px: svg.chart text \"Axis label 1234\": the text reaches 49 px past its right edge (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@760: ellipsis: div.name \"Resident with a long name ##\"",
+   "message": "ellipsis at 760 px: div.name \"Resident with a long name 12\": the text needs 211 px across, its box has 120 px and ends it with \"…\""
+  },
+  {
+   "key": "/planted@760: line-clamp: p.note \"A note that runs over far more than the two line…\"",
+   "message": "line-clamp at 760 px: p.note \"A note that runs over far more than the two lines its box keeps, so its end is n…\": the text needs 80 px down, its box has 40 px (-webkit-line-clamp: 2)"
+  },
+  {
+   "key": "/planted@760: page wider than the viewport",
+   "message": "page wider than the viewport at 760 px: the page is 938 px wide in a 760 px viewport"
+  },
+  {
+   "key": "/planted@760: past the viewport: div.bubble \"A bubble that runs past the edge\"",
+   "message": "past the viewport at 760 px: div.bubble \"A bubble that runs past the edge\": the text spans 708 to 939 px across a 760 px viewport"
+  },
+  {
+   "key": "/planted@1600: shortened: text.tag \"Safety re…\"",
+   "message": "shortened at 1600 px: text.tag \"Safety re…\": the text ends in \"…\", and SVG text neither wraps nor shortens itself: the page cut it"
+  },
+  {
+   "key": "/planted@760: shortened: text.tag \"Safety re…\"",
+   "message": "shortened at 760 px: text.tag \"Safety re…\": the text ends in \"…\", and SVG text neither wraps nor shortens itself: the page cut it"
+  },
+  {
+   "key": "/planted@1600: shortened: span.title \"Raspberry Pi # main compu…\"",
+   "message": "shortened at 1600 px: span.title \"Raspberry Pi 5 main compu…\": the text ends in \"…\", and the page holds it in full in span.detail: \"Raspberry Pi 5 main computer: the robot's QNX target\""
+  },
+  {
+   "key": "/planted@760: shortened: span.title \"Raspberry Pi # main compu…\"",
+   "message": "shortened at 760 px: span.title \"Raspberry Pi 5 main compu…\": the text ends in \"…\", and the page holds it in full in span.detail: \"Raspberry Pi 5 main computer: the robot's QNX target\""
+  },
+  {
+   "key": "/planted@1600: shortened: span.chip \"Commissioning: ## open…\"",
+   "message": "shortened at 1600 px: span.chip \"Commissioning: 11 open…\": the text ends in \"…\", and the page holds it in full in its title: \"Commissioning: 11 open in the east wing\""
+  },
+  {
+   "key": "/planted@760: shortened: span.chip \"Commissioning: ## open…\"",
+   "message": "shortened at 760 px: span.chip \"Commissioning: 11 open…\": the text ends in \"…\", and the page holds it in full in its title: \"Commissioning: 11 open in the east wing\""
+  },
+  {
+   "key": "/planted@1600: outside rect.part: text.tag \"Camera deserializer (bay)\"",
+   "message": "outside rect.part at 1600 px: text.tag \"Camera deserializer (bay)\": the text is 116 by 11 px, its box 60 by 30 px, and it reaches 60 px past the box's right edge"
+  },
+  {
+   "key": "/planted@760: outside rect.part: text.tag \"Camera deserializer (bay)\"",
+   "message": "outside rect.part at 760 px: text.tag \"Camera deserializer (bay)\": the text is 116 by 11 px, its box 60 by 30 px, and it reaches 60 px past the box's right edge"
+  },
+  {
+   "key": "/planted@1600: scrolls down and sideways: div.rows",
+   "message": "scrolls down and sideways at 1600 px: div.rows: its content is 341 px across in its 200 px and 80 px down in its 60 px (overflow-x: auto, overflow-y: auto); past its right edge: the farthest div.rows p by 141 px, and 1 element(s) with text, the first div.rows p \"Row two, far wider than the list that scrolls down\""
+  },
+  {
+   "key": "/planted@760: scrolls down and sideways: div.rows",
+   "message": "scrolls down and sideways at 760 px: div.rows: its content is 341 px across in its 200 px and 80 px down in its 60 px (overflow-x: auto, overflow-y: auto); past its right edge: the farthest div.rows p by 141 px, and 1 element(s) with text, the first div.rows p \"Row two, far wider than the list that scrolls down\""
+  },
+  {
+   "key": "/planted@1600: small scroll box: div.slots",
+   "message": "small scroll box at 1600 px: div.slots: it shows 100 px of its 600 px of content (6.0 times its height), 10 % of the 1000 px viewport's height"
+  },
+  {
+   "key": "/planted@760: small scroll box: div.slots",
+   "message": "small scroll box at 760 px: div.slots: it shows 100 px of its 600 px of content (6.0 times its height), 10 % of the 1000 px viewport's height"
+  },
+  {
+   "key": "/planted@1600: squeezed: p.squeeze \"Room one, a night from two: a visit with no aid,…\"",
+   "message": "squeezed at 1600 px: p.squeeze \"Room one, a night from two: a visit with no aid, falls on the way back\": the text wraps to 11 lines of 16 words in all, 59 px across"
+  },
+  {
+   "key": "/planted@760: squeezed: p.squeeze \"Room one, a night from two: a visit with no aid,…\"",
+   "message": "squeezed at 760 px: p.squeeze \"Room one, a night from two: a visit with no aid, falls on the way back\": the text wraps to 11 lines of 16 words in all, 59 px across"
+  },
+  {
+   "key": "/planted@1600: touching: text.tick \"## ms\"",
+   "message": "touching at 1600 px: text.tick \"10 ms\": the text lies 1.0 px from text.tick \"100 ms\" on its row, under a word space in its font (2.8 px)"
+  },
+  {
+   "key": "/planted@760: touching: text.tick \"## ms\"",
+   "message": "touching at 760 px: text.tick \"10 ms\": the text lies 1.0 px from text.tick \"100 ms\" on its row, under a word space in its font (2.8 px)"
+  },
+  {
+   "key": "/planted@1600: touching: text.legend \"Round trip\"",
+   "message": "touching at 1600 px: text.legend \"Round trip\": the text runs 8.0 px into text.legend \"Handler\" on its row (a word space in its font is 2.8 px)"
+  },
+  {
+   "key": "/planted@760: touching: text.legend \"Round trip\"",
+   "message": "touching at 760 px: text.legend \"Round trip\": the text runs 8.0 px into text.legend \"Handler\" on its row (a word space in its font is 2.8 px)"
+  },
+  {
+   "key": "/planted@1600: touching: text.head \"Lying in bed\"",
+   "message": "touching at 1600 px: text.head \"Lying in bed\": the text runs 13.0 px into text.head \"On floor\" on its row (a word space in its font is 3.1 px)"
+  },
+  {
+   "key": "/planted@760: touching: text.head \"Lying in bed\"",
+   "message": "touching at 760 px: text.head \"Lying in bed\": the text runs 13.0 px into text.head \"On floor\" on its row (a word space in its font is 3.1 px)"
+  },
+  {
+   "key": "/planted@1600: touching: text.total \"Night total\"",
+   "message": "touching at 1600 px: text.total \"Night total\": the text crosses text.slanted \"Sitting in bed\", drawn in another direction, by 12.0 px"
+  },
+  {
+   "key": "/planted@760: touching: text.total \"Night total\"",
+   "message": "touching at 760 px: text.total \"Night total\": the text crosses text.slanted \"Sitting in bed\", drawn in another direction, by 12.0 px"
+  },
+  {
+   "key": "/planted@1600: wider than div.frame: svg.diagram",
+   "message": "wider than div.frame at 1600 px: svg.diagram: the SVG is 220 px across, the content box of div.frame 200 px, and it reaches 20 px past that box's right edge"
+  },
+  {
+   "key": "/planted@760: wider than div.frame: svg.diagram",
+   "message": "wider than div.frame at 760 px: svg.diagram: the SVG is 220 px across, the content box of div.frame 200 px, and it reaches 20 px past that box's right edge"
+  },
+  {
+   "key": "/planted@1600: wider than div.queue: svg.timeline",
+   "message": "wider than div.queue at 1600 px: svg.timeline: the SVG is 240 px across, the content box of div.queue 200 px, and it reaches 40 px past that box's right edge"
+  },
+  {
+   "key": "/planted@760: wider than div.queue: svg.timeline",
+   "message": "wider than div.queue at 760 px: svg.timeline: the SVG is 240 px across, the content box of div.queue 200 px, and it reaches 40 px past that box's right edge"
+  },
+  {
+   "key": "/planted@1600 with button.open \"Rooms\" open: clipped: span.room \"East wing, rooms # to ##\"",
+   "message": "clipped at 1600 px, after clicking button.open \"Rooms\": span.room \"East wing, rooms 1 to 12\": the text needs 180 px across, its box has 80 px (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@760 with button.open \"Rooms\" open: clipped: span.room \"East wing, rooms # to ##\"",
+   "message": "clipped at 760 px, after clicking button.open \"Rooms\": span.room \"East wing, rooms 1 to 12\": the text needs 180 px across, its box has 80 px (overflow-x: hidden)"
+  },
+  {
+   "key": "/planted@1600: did not open: span.help \"Help\"",
+   "message": "did not open at 1600 px: span.help \"Help\": hovered, it showed no bubble within 3000 ms (its bubble stayed hidden)"
+  },
+  {
+   "key": "/planted@760: did not open: span.help \"Help\"",
+   "message": "did not open at 760 px: span.help \"Help\": hovered, it showed no bubble within 3000 ms (its bubble stayed hidden)"
+  },
+  {
+   "key": "/planted@760 with span.hint \"Hint\" open: past the viewport: span.tip \"A hint past the edge of a narrow window\"",
+   "message": "past the viewport at 760 px, hovering span.hint \"Hint\": span.tip \"A hint past the edge of a narrow window\": the text spans 620 to 920 px across a 760 px viewport"
+  }
+ ],
+ "lines": [
+  "phone: 390 x 664 px for /clean",
+  "/clean       also at 1100, 1064 px, where its own CSS switches layout (@media (max-width: 1063px), @media (min-width: 1100px))",
+  "/clean       1600 px: 0 finding(s) (ready in 2.2 s, 3 of 3 bubble(s) and menu(s) opened)",
+  "/clean       760 px: 0 finding(s) (ready in 2.1 s, 3 of 3 bubble(s) and menu(s) opened)",
+  "/clean       1100 px: 0 finding(s) (ready in 2.1 s, 3 of 3 bubble(s) and menu(s) opened)",
+  "/clean       1064 px: 0 finding(s) (ready in 2.1 s, 3 of 3 bubble(s) and menu(s) opened)",
+  "/clean       390 px: 0 finding(s) (ready in 2.1 s, 3 of 3 bubble(s) and menu(s) opened)",
+  "/planted     1600 px: 23 finding(s) (ready in 2.1 s, 2 of 3 bubble(s) and menu(s) opened)",
+  "/planted     760 px: 26 finding(s) (ready in 2.1 s, 2 of 3 bubble(s) and menu(s) opened)",
+  "layout: 49 finding(s) over 2 page(s) at 1600 and 760 px, 1100 px on 1 page and 1064 px on 1 page where a page's CSS switches layout, and 390 px for /clean (swiftshader); 19 of 21 bubble(s) and menu(s) opened"
+ ]
+}

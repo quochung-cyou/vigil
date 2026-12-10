@@ -1,0 +1,200 @@
+.stage {
+  /* Below the top bar as tall as it is now (AppShell measures it: a scenario line that wraps). */
+  --stage-top: calc(var(--topbar-block, var(--topbar-height)) + var(--space-3));
+  --stage-bottom: var(--space-5);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Above the playback dock as tall as it is (AppShell measures it: the bar wraps to two rows in a
+   narrow column), never less than one row's (before the bar has loaded). */
+.stage[data-playback] {
+  --stage-bottom: calc(
+    max(var(--playback-block, 0px), var(--playback-height) + var(--space-4)) + var(--space-4)
+  );
+}
+
+/* The scene is its own stacking context, under the overlay: labels drawn in
+   3D (drei <Html>, whatever their z-index) never cover a panel. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* The scene's free frame, below the top bar and above the playback bar: what StageLayout
+   measures as the bars' insets (an empty box that takes no pointer). */
+.frame {
+  position: absolute;
+  inset: var(--stage-top) var(--space-5) var(--stage-bottom);
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: var(--stage-top) var(--space-5) var(--stage-bottom);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+.topLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 460px;
+}
+
+.topRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.left,
+.right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: var(--side-panel-width);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A thin, visible scrollbar: a column taller than the stage must show that it scrolls,
+     or its last panel just looks cut off. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 239, 236, 0.22) transparent;
+}
+
+.left::-webkit-scrollbar,
+.right::-webkit-scrollbar {
+  width: 6px;
+}
+
+.left::-webkit-scrollbar-thumb,
+.right::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(240, 239, 236, 0.22);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+/* A side column starts below every top slot over its span, however tall that slot is and however
+   far across it reaches (StageLayout measures them: a header with a second row of chips, controls
+   that wrap or reach over the other side's column); below its own side's slot, at one control's
+   height, until measured. */
+.left {
+  top: var(--left-top, 0px);
+}
+
+.right {
+  top: var(--right-top, 0px);
+}
+
+.stage[data-top-left] .left {
+  top: var(--left-top, calc(44px + var(--space-3)));
+}
+
+.stage[data-top-right] .right {
+  top: var(--right-top, calc(44px + var(--space-3)));
+}
+
+.bottomLeft {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* Narrower than two side columns and the least free stage between them (1064 px: the 80 px nav,
+   the 20 px overlay insets, two 360 px columns, a 12 px gap on each side of a 200 px free stage;
+   web/tools/lib/stageBreakpoint.test.mjs derives it from the tokens), the slots stack: the scene
+   keeps the top of the stage at full width, the slots flow below it at their full height, the two
+   columns side by side where two fit, and the whole stage scrolls, between the top bar (opaque
+   here, TopBar.module.css) and the playback bar. Nothing but the top bar lies over the scene. In
+   a scrolling area of their own under the scene the slots had what it left them: 156 px of the
+   2347 the care home's take at a phone's 390 by 664 px, 448 of the 7568 the hardware page's take
+   at 600 by 1000 px (#261). */
+@media (max-width: 1063px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--stage-bottom);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 239, 236, 0.22) transparent;
+  }
+
+  /* The scroll ends above the playback bar, so no panel passes under it (the bar is glass). */
+  .stage[data-playback] {
+    bottom: var(--stage-bottom);
+    padding-bottom: var(--space-3);
+  }
+
+  /* At least half the stage (and 240 px below the top bar); the rest too when the slots need
+     less than the other half. */
+  .scene {
+    position: relative;
+    inset: auto;
+    flex: 1 0 auto;
+    min-height: max(calc(var(--stage-top) + 240px), 50%);
+  }
+
+  .frame {
+    bottom: 0;
+  }
+
+  .overlay {
+    position: relative;
+    inset: auto;
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5) 0;
+    pointer-events: auto;
+  }
+
+  /* Both columns side by side where two of them fit (never three: 3 x 360 + 2 x 12 > 944). */
+  .stage[data-columns='2'] .overlay {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--side-panel-width)), 1fr));
+  }
+
+  .topLeft,
+  .topRight,
+  .left,
+  .right,
+  .bottomLeft {
+    position: static;
+    width: auto;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .topLeft,
+  .topRight,
+  .bottomLeft {
+    grid-column: 1 / -1;
+  }
+
+  .topRight {
+    flex-wrap: wrap;
+  }
+}

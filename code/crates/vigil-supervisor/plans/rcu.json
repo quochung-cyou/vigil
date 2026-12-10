@@ -1,0 +1,132 @@
+{
+  "processes": [
+    {
+      "name": "vigil-ecall",
+      "path": "/data/vigil/bin/ecall-node",
+      "args": ["--pairings", "/data/vigil/ecall/pairings.json", "--state", "/data/vigil/ecall/counters.json", "--radio", "/data/vigil/ecall/radio.json"],
+      "service": "vigil-ecall",
+      "priority": 50,
+      "policy": "fifo",
+      "cpus": [2],
+      "critical": true,
+      "heartbeatMs": 500,
+      "timeoutMs": 1500,
+      "rationale": "[D] The resident's own call for help, and the receiver must answer inside the pendant's 30 ms listen window: highest product priority under the supervisor, on the alarm-path CPU."
+    },
+    {
+      "name": "ecall-modem",
+      "path": "/data/vigil/bin/ecall-modem",
+      "args": ["--serial", "/dev/ser3"],
+      "service": null,
+      "priority": 49,
+      "policy": "fifo",
+      "cpus": [2],
+      "critical": true,
+      "heartbeatMs": 1000,
+      "timeoutMs": 4000,
+      "rationale": "[D] The receiver LaunchPad's UART (RP1 UART2) to vigil-ecall and its events to the care rules (vigil_nodes::ecall_modem): every acknowledgement passes through it within the modem's 20 ms deadline, so it is just below the receiver it calls and above the care rules, on the alarm-path CPU. Exit-monitored: it calls services, it serves none."
+    },
+    {
+      "name": "care-node",
+      "path": "/data/vigil/bin/care-node",
+      "args": ["--state", "/data/vigil/care"],
+      "service": "vigil-care",
+      "priority": 45,
+      "policy": "fifo",
+      "cpus": [2],
+      "critical": true,
+      "heartbeatMs": 500,
+      "timeoutMs": 1500,
+      "rationale": "[D] Alarm rules (falls, bed exits): microseconds of CPU per observation, but they must never wait behind perception. PLAN section 4.5 budgets 2 s p95 from a transition to the staff phone."
+    },
+    {
+      "name": "vigil-sitelink",
+      "path": "/data/vigil/bin/vigil-sitelink",
+      "args": ["--serial-file", "/data/vigil/identity/serial", "--key", "/data/vigil/identity/sitelink.key", "--gateway-file", "/data/vigil/identity/site-gateway", "--gateway-public-file", "/data/vigil/identity/site-gateway.pub", "--dir", "/data/vigil/sitelink"],
+      "service": "vigil-sitelink",
+      "priority": 44,
+      "policy": "fifo",
+      "cpus": [2],
+      "critical": true,
+      "heartbeatMs": 500,
+      "timeoutMs": 1500,
+      "rationale": "[D] Carries the room node's alarms and episodes to the site gateway (docs/devices/UPLINK.md): on the alarm-path CPU just below the care rules, so an alarm never waits behind perception on its way to the staff phone. Blocked on storage or the link almost always."
+    },
+    {
+      "name": "vigil-audio",
+      "path": "/data/vigil/bin/audio-node",
+      "service": "vigil-audio",
+      "priority": 40,
+      "policy": "fifo",
+      "cpus": [2],
+      "critical": false,
+      "heartbeatMs": 1000,
+      "timeoutMs": 3000,
+      "rationale": "[D] Two-way audio moves 20 ms frames; above perception so a call does not crackle during inference, below the alarm path."
+    },
+    {
+      "name": "room-node",
+      "path": "/data/vigil/bin/room-node",
+      "args": ["--commands", "/data/vigil/room/commands.json"],
+      "service": "vigil-room-feed",
+      "priority": 30,
+      "policy": "fifo",
+      "cpus": [0, 1],
+      "critical": true,
+      "heartbeatMs": 1000,
+      "timeoutMs": 4000,
+      "rationale": "[D] The room-node runtime: camera and radar frames from its feed into perception, the care rules and the site link. Without it nothing reaches the care rules, so it is on the alarm path and restarted forever. Above perception, so a frame is handed on as soon as its inference returns; below the care rules it calls. On the perception CPUs, because most of its time is spent waiting on the ceiling node there. Liveness is a round trip to its feed service. A thread of its own takes the staff commands from the site link through the command gate to the care rules (`--commands`: the gate's state, docs/devices/SECURITY.md)."
+    },
+    {
+      "name": "camd",
+      "path": "/data/vigil/bin/camd",
+      "args": ["--publish", "--device", "1", "--width", "640", "--height", "360"],
+      "service": null,
+      "priority": 25,
+      "policy": "rr",
+      "cpus": [0, 1],
+      "critical": true,
+      "heartbeatMs": 1000,
+      "timeoutMs": 4000,
+      "rationale": "[D] The camera process (QNX Video Capture): the room node's only view of the resident, so it is restarted forever. Above perception, so a frame is never lost behind an inference. Exit-monitored: it is a feed producer, not a service."
+    },
+    {
+      "name": "xm125d",
+      "path": "/data/vigil/bin/xm125d",
+      "args": ["--publish", "--device", "/dev/ser2", "--baud", "921600"],
+      "service": null,
+      "priority": 26,
+      "policy": "rr",
+      "cpus": [0, 1],
+      "critical": true,
+      "heartbeatMs": 1000,
+      "timeoutMs": 4000,
+      "rationale": "[D] The ceiling radar's process: the XM125 on RP1 UART0 (/dev/ser2, 921600 baud, RTS/CTS) into the room-node feed; the breathing and presence path, so it is restarted forever. Above camd: a 20 Hz radar frame is a small read, and while it waits the UART's flow control holds the module back. Below the runtime it feeds. Exit-monitored: a feed producer, not a service."
+    },
+    {
+      "name": "ceiling-node",
+      "path": "/data/vigil/bin/ceiling-node",
+      "service": "vigil-ceiling-1",
+      "priority": 20,
+      "policy": "rr",
+      "cpus": [0, 1],
+      "critical": true,
+      "heartbeatMs": 1000,
+      "timeoutMs": 4000,
+      "rationale": "[D] Camera perception and radar DSP: the heavy work (one INT8 inference per 200 ms frame). Round robin on its own two CPUs, below everything on the alarm path. Its timeout covers one worst-case inference (227 ms max measured on the host, docs/audit E-09) many times over."
+    },
+    {
+      "name": "vigil-uplink",
+      "path": "/data/vigil/bin/vigil-uplink",
+      "service": "vigil-uplink",
+      "priority": 12,
+      "policy": "rr",
+      "cpus": [0, 1],
+      "critical": false,
+      "heartbeatMs": 2000,
+      "timeoutMs": 6000,
+      "args": ["--cloud", "https://vigil-care-blue.vercel.app", "--serial-file", "/data/vigil/identity/gateway-serial", "--factory-secret-file", "/data/vigil/identity/gateway-factory-secret", "--dir", "/data/vigil/uplink", "--site-listen", "0.0.0.0:7720", "--site-key", "/data/vigil/identity/site.key", "--site-allow", "/data/vigil/identity/site-allow"],
+      "rationale": "[D] Store-and-forward to the cloud: outputs are durable in the outbox before the sender runs, so the lowest priority loses nothing; local alarms never depend on it."
+    }
+  ]
+}

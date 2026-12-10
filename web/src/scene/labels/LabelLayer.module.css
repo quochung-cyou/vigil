@@ -1,0 +1,110 @@
+/* The stage kit's one 3D label style: a glass pill with a hairline leader. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  /* The pills' widest is a share of the stage's width (cqi, below). */
+  container-type: inline-size;
+}
+
+/* At most 260 px, and 45 % of the stage's width: on a phone's 390 px stage a long title wraps in
+   175 px and finds a slot beside its part, where on one line it found none and was hidden (#263:
+   the radar's "RS-485 transceiver (data, flow control)"). From a 578 px stage up, 260 px. */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(260px, 45cqi);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid rgba(240, 239, 236, 0.1);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: opacity 160ms ease;
+  will-change: transform;
+}
+
+.pill[data-tone='alert'] {
+  border-color: rgba(255, 77, 77, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(255, 77, 77, 0.25),
+    var(--shadow-pop);
+}
+
+.pill[data-tone='accent'] {
+  border-color: rgba(155, 123, 255, 0.5);
+}
+
+.pill[data-tone='muted'] {
+  color: var(--ink-secondary);
+  font-weight: 480;
+}
+
+/* A title longer than the pill wraps inside it, never ends in "…" (#228); the layer measures
+   each pill's own height. */
+.title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Details stay hidden until the pill is hovered or focused. The caption floats
+   under the pill, outside its box, so showing it never moves the label. */
+.caption {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid rgba(240, 239, 236, 0.1);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink-secondary);
+  font-weight: 420;
+  white-space: normal;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  z-index: 2;
+  outline: none;
+  border-color: rgba(240, 239, 236, 0.28);
+}
+
+.pill:hover .caption,
+.pill:focus-visible .caption {
+  display: block;
+}
+
+.leader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  transform-origin: 0 50%;
+  background: rgba(240, 239, 236, 0.45);
+  pointer-events: none;
+}
+
+.leader[data-tone='alert'] {
+  background: rgba(255, 77, 77, 0.7);
+}

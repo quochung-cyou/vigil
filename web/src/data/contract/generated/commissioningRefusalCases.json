@@ -1,0 +1,295 @@
+[
+  {
+    "name": "a normal run's entry: no uncalibratedAidPlaces",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    },
+    "readable": true,
+    "refusal": null
+  },
+  {
+    "name": "an entry from before the field",
+    "entry": {
+      "command": "c",
+      "commit": "x",
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab"
+    },
+    "readable": true,
+    "refusal": null
+  },
+  {
+    "name": "an empty uncalibratedAidPlaces list",
+    "entry": {
+      "command": "c",
+      "commit": "x",
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab",
+      "uncalibratedAidPlaces": []
+    },
+    "readable": true,
+    "refusal": null
+  },
+  {
+    "name": "one uncalibrated place",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-1",
+          "at": [
+            2.950000047683716,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "place moved: no row"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "commissioning run: uncalibrated aid places the walker's parking place at (2.950, 1.150) m in apt-1 (place moved: no row); not publishable"
+  },
+  {
+    "name": "two uncalibrated places",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-1",
+          "at": [
+            2.950000047683716,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "place moved: no row"
+        },
+        {
+          "apartmentId": "apt-1",
+          "at": [
+            2.8499999046325684,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "row dropped: place no longer an aid place"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "commissioning run: uncalibrated aid places the walker's parking place at (2.950, 1.150) m in apt-1 (place moved: no row) and the walker's parking place at (2.850, 1.150) m in apt-1 (row dropped: place no longer an aid place); not publishable"
+  },
+  {
+    "name": "one place in two apartments: one clause",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-1",
+          "at": [
+            2.950000047683716,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "place moved: no row"
+        },
+        {
+          "apartmentId": "apt-2",
+          "at": [
+            2.950000047683716,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "place moved: no row"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "commissioning run: uncalibrated aid places the walker's parking place at (2.950, 1.150) m in apt-1, apt-2 (place moved: no row); not publishable"
+  },
+  {
+    "name": "coordinates that round at the third decimal",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-3",
+          "at": [
+            1.2345000505447388,
+            0.0625
+          ],
+          "place": "the bedside place",
+          "reason": "place moved: no row"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "commissioning run: uncalibrated aid places the bedside place at (1.235, 0.062) m in apt-3 (place moved: no row); not publishable"
+  },
+  {
+    "name": "the same, as serde_json prints the entry (an f32's shortest digits)",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning",
+      "commit": "0000000000000000000000000000000000000000",
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-3",
+          "at": [
+            1.2345,
+            0.0625
+          ],
+          "place": "the bedside place",
+          "reason": "place moved: no row"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "commissioning run: uncalibrated aid places the bedside place at (1.235, 0.062) m in apt-3 (place moved: no row); not publishable"
+  },
+  {
+    "name": "uncalibratedAidPlaces null: not an entry",
+    "entry": {
+      "command": "c",
+      "commit": "x",
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab",
+      "uncalibratedAidPlaces": null
+    },
+    "readable": false,
+    "refusal": null
+  },
+  {
+    "name": "a draft run's entry: \"draft\": true and no commit",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --draft",
+      "draft": true,
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    },
+    "readable": true,
+    "refusal": "draft run: it records no commit; not publishable"
+  },
+  {
+    "name": "a draft commissioning run's entry: refused as a draft first",
+    "entry": {
+      "command": "vigil_wing_record --date 2026-11-11 --out-dir code/target/regen/home --commissioning --draft",
+      "draft": true,
+      "generator": "vigil-wing 0.1.0",
+      "inputs": {
+        "perception/models/vigilnet_int8.onnx": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+      },
+      "jsonBytes": 10,
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "siteSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "uncalibratedAidPlaces": [
+        {
+          "apartmentId": "apt-1",
+          "at": [
+            2.950000047683716,
+            1.149999976158142
+          ],
+          "place": "the walker's parking place",
+          "reason": "place moved: no row"
+        }
+      ]
+    },
+    "readable": true,
+    "refusal": "draft run: it records no commit; not publishable"
+  },
+  {
+    "name": "\"draft\": false beside a commit: a stamped run's entry",
+    "entry": {
+      "command": "c",
+      "commit": "x",
+      "draft": false,
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab"
+    },
+    "readable": true,
+    "refusal": null
+  },
+  {
+    "name": "neither a commit nor \"draft\": true: not an entry",
+    "entry": {
+      "command": "c",
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab"
+    },
+    "readable": false,
+    "refusal": null
+  },
+  {
+    "name": "a commit and \"draft\": true: not an entry",
+    "entry": {
+      "command": "c",
+      "commit": "x",
+      "draft": true,
+      "generator": "g",
+      "inputs": {},
+      "jsonBytes": 10,
+      "sha256": "ab"
+    },
+    "readable": false,
+    "refusal": null
+  }
+]

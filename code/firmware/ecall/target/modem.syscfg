@@ -1,0 +1,29 @@
+// @cliArgs --board /ti/boards/CC1312R1_LAUNCHXL --rtos freertos
+
+/*
+ * The E-Call receiver modem on a LAUNCHXL-CC1312R1: the radio
+ * (ecall_radio.syscfg.js) and UART2 (115200 8N1, set in modem_main.c) on the LaunchPad's UART pins
+ * (the XDS110 back-channel pins, DIO2 RX / DIO3 TX). With the XDS110 UART
+ * jumpers removed they go to the Room Compute Unit's RP1 UART2 (GPIO4 TX,
+ * GPIO5 RX, docs/devices/RCU.md).
+ */
+system.getScript("./ecall_radio.syscfg.js");
+
+/*
+ * The modem's ms clock (the RTC, from SCLK_LF) runs from the 48 MHz oscillator, the TCXO
+ * once the board is reworked, so the packet stamps it sends the Pi measure the receiver's
+ * own reference (vigil-ecall calibration.rs Discipline): SWCU185G Table 11-6,
+ * MODE_CONF.SCLK_LF_OPTION 0h, "31.25 kHz clock derived from 48 MHz XOSC". That source needs
+ * standby blocked (same table), which modem_main.c does. UNVERIFIED ON HARDWARE.
+ */
+const ccfg = scripting.addModule("ti/devices/CCFG");
+ccfg.srcClkLF = "Derived from HF XOSC";
+
+const UART2 = scripting.addModule("/ti/drivers/UART2");
+const uart = UART2.addInstance();
+if (system.deviceData.board && system.deviceData.board.components.XDS110UART) {
+    uart.$hardware = system.deviceData.board.components.XDS110UART;
+}
+uart.$name = "CONFIG_UART2_PI";
+
+const freertos_release_syscfg_js = system.getScript("freertos/builds/freertos_release.syscfg.js");

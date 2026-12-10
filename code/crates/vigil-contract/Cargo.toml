@@ -1,0 +1,40 @@
+[package]
+name = "vigil-contract"
+description = "JSON contract between the simulator/gateway and the website. TypeScript types are generated from it (ts-rs)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+# ts-rs 10 cannot parse `skip_serializing_if` and prints a pseudo-warning for
+# it. Fields using it carry an explicit `#[ts(optional, as = ...)]` instead;
+# tests/robot_view_shape.rs checks the TypeScript and the JSON agree.
+ts-rs = { version = "10", features = ["no-serde-warnings"] }
+vigil-core = { path = "../vigil-core", features = ["ts"] }
+# The one point-in-polygon test (layout.rs re-exports vigil_nav::geom::point_in_polygon); vigil-nav has
+# no dependencies of its own.
+vigil-nav = { path = "../vigil-nav" }
+# Fixture recordings are gzip (fixtures.rs).
+flate2 = "1"
+# A map's localisation surfaces are base64 i16 pairs (sitemap.rs MapSurfaces): pure Rust, builds for QNX.
+base64 = "0.22"
+serde_json = "1"
+# The signed staff-command bytes (`node_command_signing_bytes`): the same encoding the room node verifies.
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+
+[features]
+# Test fixtures other crates' tests build on (door::two_rooms); never in a product build.
+fixtures = []
+# The simulator's checkpoint helpers (`checkpoint_json`): turned on only by the
+# simulator (vigil-world, vigil-wing, vigil-body's own `checkpoint`) and by
+# vigil-nodes' `sim-checkpoint`. No product build or product test build has it
+# (gate check DEP-02 feature-firewall).
+checkpoint = []
+
+[dev-dependencies]
+# The pinned staff-command vector: the cloud signs and the node verifies with ring Ed25519.
+ring = "0.17"
+base64 = "0.22"
+
+

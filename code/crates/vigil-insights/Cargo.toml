@@ -1,0 +1,17 @@
+[package]
+name = "vigil-insights"
+description = "Sleep, behaviour and fall-risk insights from the product's own outputs: per-epoch sleep scoring and night summaries on the room node, baselines and care-plan suggestions in the cloud."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = "1"
+vigil-core = { path = "../vigil-core" }
+vigil-contract = { path = "../vigil-contract" }
+
+[features]
+# State export/import for the simulator's checkpoint (vigil-wing, through vigil-nodes): never
+# in a shipped build (gate check DEP-02 feature-firewall).
+sim-checkpoint = []

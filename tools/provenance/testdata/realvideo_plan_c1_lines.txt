@@ -1,0 +1,62 @@
+
+- **Amendment C1, 2026-12-06 (RV.6 step 5): its items, their notes, and its outcomes.** The text above, with
+  Amendments 1 to 3 (sha256 0e6a459f1389a1c582cc4b33ddf72766614f2d11a250ae8ed95bac968a438bf8), is unchanged. C1 is
+  docs/results/perception_realvideo_c1.json. Its items were recorded at 2026-12-06T13:12Z and frozen before any rule
+  ran (the items-only file, sha256 69b4344e5d8ded219f2bc105c2793e79ab8cf3abe7fb0eb0344865f3f5f680a2; items_sha256
+  4667e5bc755462fdbd7af0b1a0364019b5f270544be4800b4f65fecb161feed8). C1's schema holds no free text beside its items,
+  so these notes (frozen with the items, sha256 62416c8903548605375d8b8956ef0c358a789f3269e25d3acfe5c402713ceddf) are
+  stated here.
+  - **Sources.** The record's own metadata (its description and method text) and the four development subjects' own
+    files: their label files, classes.txt, frame names, the .avi headers, and the frames themselves. No test
+    subject's file was opened. "Dataset details.xlsx" and the 8 figures were not opened.
+  - **Item 1, what "fall" covers.** In all 20 development falls the label changes once, from class 0 (nofall) to
+    class 1 (fall), and stays 1 to the clip's end; all 20 activity videos are class 0 throughout. On the frames,
+    "fall" covers the time on the floor and starts near floor contact: among the 16 kept falls its first frame comes
+    between about 17 frames before contact (subject-07, Fall sitting) and about 17 frames after (subject-08, Fall
+    right), most 0 to 12 frames after. So class 1 maps to floor and class 0 to not_floor.
+  - **Item 1, empty label files.** empty_label is not_floor, by the YOLO convention (an empty file: nothing
+    labelled). The development side holds none. When the test side is scored at RV.6 step 11, the number of empty
+    label files on it is reported next to the result.
+  - **Item 2, the exclusions, as criteria.**
+    - E1: a fall video is excluded when the person is already on the floor in its first frame, with no descent in
+      view.
+    - E2: a fall video is excluded when its first fall label comes more than 1.0 s (the onset window) before or
+      after floor contact, the first frame in which a hand, a knee, the hips or the trunk rests on the floor.
+    - Both are judged by looking at the frames. No part of either can be read from the labels alone: in each of the
+      four videos they exclude, the label still changes once from 0 to 1, as in the videos kept. So they apply to the
+      development side only, and **the test side is scored with no video exclusions.** No test frame is looked at
+      before RV.6 step 11. The test side keeps only RV.2.1's label rules ("no scored frame", "no first on-the-floor
+      frame"), whose dropped videos are listed with the result.
+    - On the development side E1 excludes subject-08's Fall backwards, Fall forward and Fall left, and E2 excludes
+      subject-08's Fall sitting. No other development fall meets either.
+  - **Item 3, the frame rate.** fps 23, from the record's method text ("can capture video at a speed of 23 fps").
+    Every development .avi declares 20/1 and holds one frame fewer than its .png frames; it is XVID written by
+    Lavf57.83.100, so 20/1 is read as the writer's setting, not the capture rate. Sensitivity: the onset window of
+    1.0 s covers every kept development video at either rate (the largest offset, about 17 frames, is 0.74 s at
+    23 fps and 0.85 s at 20 fps).
+  - **The counts C-3 and C-4 use.**
+    - Development side (C1's rules, RV.3): 16 of the 20 falls are scored, so C-3's measure is fall alarms if the
+      oracle's alarm comes in the window on at least 12 of them, else floor-state start if it starts there on at
+      least 12, else the plan stops. C-4's check: B0 alarms in at least 8 of the 16 activity videos scored (kneeling
+      apart).
+    - Test side (RV.6 step 11, with no video exclusions): C-3 counts the test falls C1 scores, 30 with none dropped
+      by RV.2.1's label rules, and is uninformative if the oracle reaches C-3's measure on fewer than half of them,
+      rounded up (15 of 30). C-4 counts the test activity videos scored, 24 with none dropped, and is uninformative
+      if B0 alarms in fewer than half, rounded up (12 of 24).
+  - **The kinds count** (`caucafall_files.py kinds`, right after the items): every development subject's matches are
+    C1's lists; each test subject (folder names only, counts only) has 5 falls, 1 kneeling video, 4 activities and
+    none matching both.
+  - **The outcomes** (recorded 2026-12-06T13:20Z), from the development subjects only, labels and boxes only, no
+    model:
+    - the preparation check: the pillarbox passes, 7,747 boxes, 0.9974 wholly inside (needs 0.99), median area
+      0.0674 of the frame (needs 0.01), so the fit is the pillarbox and the centre crop was not checked
+      (`real_caucafall.py --check --out-json`, sha256 5f3b9e382150888960f73ffceb2e453bc0fe55a0658ed113ec4b00278c97c044);
+    - C-3's measure: the oracle's fall alarm comes in the window on 16 of the 16 scored development falls (its floor
+      state on 16), so C-3 is scored on fall alarms;
+    - C-4's development check: B0 alarms in 16 of the 16 scored activity videos, so it passes (both from
+      `vigil_realdata --dev-rules-out`, sha256 a41ee4683686fad274758bfe6222f79bbe62ee47a2f18e06788c81ef055ce6c8);
+    - the development side prepared with the pillarbox: frames.u8 sha256
+      79b84f4c786121983ea909efa642c6320b64dd69c0db2ae4c3ac288a35dfb4f2, index.jsonl sha256
+      41aaac1dfa53a3e85000914ce00a2fa25a4033df50a28101d8c8d326c39f5cc2.
+    - `c1.py check --complete --sources` on those two outputs: valid. No development frame meets RV.2.1's ir rule
+      (all 7,747 read as colour, subject-08's night frames included); that bears on C2 (RV-B, RV-C), not on C1.

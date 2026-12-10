@@ -1,0 +1,25 @@
+{
+ "tool": "tools/devices/sync_web.py",
+ "sources": {
+  "docs/devices/ecall_coverage.json": "b4f337e89357d66cabc4e13346aac0152c9217bda960a18063c132fdba77caaa",
+  "docs/devices/radio_channel/open.manifest.json": "4365d9467ab126be1c962db42c002ec22fef049f9700a47f3dd15b6e6194c124",
+  "docs/devices/radio_channel/open-h.manifest.json": "d5e4ce3de1741c6adc37ab094c7c5642f7c180834b93c64848cf9e606e8df368",
+  "docs/devices/radio_channel/closed.manifest.json": "a718aade3deb4ac24e8a061825903be17eb25db1a2a2eafd3ecec559129fae39",
+  "docs/devices/radio_channel/closed-h.manifest.json": "20f61ce7a01b7cf6461bd5459d816a7a9ff5692b64f0866900079a168e316adc",
+  "docs/devices/bedroom_acoustics.json": "39032007fa1d15e998a0032fc11dc60074c5d6e2161dde324a70a3452b37d73d",
+  "code/crates/vigil-supervisor/plans/rcu.json": "e485e3ececc359804912595ec884ae8cdc6a1a4c7501a6bd9cb7afdd6fc6f33e",
+  "docs/devices/ecall_field.json": "120373c4b93c27712e056bc3001de411401e2ef1a8d5576ce36e97345801abd0",
+  "docs/devices/ecall_field.bin": "9f0cf6fa4e6e0492bf6d46631f1670929bc24b73576bd13fb4188310512970ff"
+ },
+ "outputs": {
+  "bedroom_acoustics.json": "39032007fa1d15e998a0032fc11dc60074c5d6e2161dde324a70a3452b37d73d",
+  "ecall_coverage.json": "b4f337e89357d66cabc4e13346aac0152c9217bda960a18063c132fdba77caaa",
+  "ecall_field.bin": "9f0cf6fa4e6e0492bf6d46631f1670929bc24b73576bd13fb4188310512970ff",
+  "ecall_field.json": "120373c4b93c27712e056bc3001de411401e2ef1a8d5576ce36e97345801abd0",
+  "radio_channel/closed-h.manifest.json": "20f61ce7a01b7cf6461bd5459d816a7a9ff5692b64f0866900079a168e316adc",
+  "radio_channel/closed.manifest.json": "a718aade3deb4ac24e8a061825903be17eb25db1a2a2eafd3ecec559129fae39",
+  "radio_channel/open-h.manifest.json": "d5e4ce3de1741c6adc37ab094c7c5642f7c180834b93c64848cf9e606e8df368",
+  "radio_channel/open.manifest.json": "4365d9467ab126be1c962db42c002ec22fef049f9700a47f3dd15b6e6194c124",
+  "supervisor_rcu.json": "e485e3ececc359804912595ec884ae8cdc6a1a4c7501a6bd9cb7afdd6fc6f33e"
+ }
+}

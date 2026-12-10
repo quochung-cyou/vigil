@@ -1,0 +1,2077 @@
+{
+  "blockers": [
+    {
+      "apartmentId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    },
+    {
+      "apartmentId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "missing": [
+        "RobotMap",
+        "SensorPlacement",
+        "CameraCalibration",
+        "SensorRadiometry",
+        "RadarConfiguration",
+        "StaffRoster",
+        "PerceptionModel",
+        "NetworkSecurity",
+        "Consent",
+        "FloorReflectance",
+        "ExitsConfirmed"
+      ]
+    }
+  ],
+  "catalogue": [
+    {
+      "category": "BuildingLayout",
+      "collectedBy": "Map",
+      "demoHardCodes": "one apartment layout reused 8 times (vigil-world apartment.rs, vigil-wing layout.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Building and room layout"
+    },
+    {
+      "category": "Furniture",
+      "collectedBy": "Map",
+      "demoHardCodes": "bed, armchair, wardrobe, walker start (apartment.rs:142ff)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Furniture positions and heights"
+    },
+    {
+      "category": "Zones",
+      "collectedBy": "Map",
+      "demoHardCodes": "BedExit, BathroomDoor, ApartmentExit polygons (vigil-world apartment.rs build; an ApartmentExit zone per door out, vigil-perception exit_zones)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Nurse",
+      "title": "Care zones"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedBy": "Map",
+      "demoHardCodes": "one apartment's places reused 8 times, placed in the wing and entered through the commissioning route (vigil-world apartment.rs places_of, vigil-wing layout.rs care_places)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Care places (dock, bedside aid place, wait point)"
+    },
+    {
+      "category": "CommonAreas",
+      "collectedBy": "Map",
+      "demoHardCodes": "vigil-wing layout.rs:636-638",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Common areas (nurse station, lounge)"
+    },
+    {
+      "category": "RobotMap",
+      "collectedBy": "Map",
+      "demoHardCodes": "the confirmed floor plan's grid, no SLAM (vigil-mapping floor_plan.rs grid, through vigil-nodes commissioned.rs from_reply)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Robot navigation map"
+    },
+    {
+      "category": "SensorPlacement",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "one camera and radar mount for every room (devices.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Sensor placement, surveyed per room"
+    },
+    {
+      "category": "CameraCalibration",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "nominal fisheye, zero install error (camera.rs, calib.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Camera calibration"
+    },
+    {
+      "category": "SensorRadiometry",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "QE, read noise, full well [DS pending] (sensor.rs:67-91)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Camera night-image check"
+    },
+    {
+      "category": "IrIllumination",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "4x SFH 4715AS, moonlight 1e-3 W/m2 (sources.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "IR illumination and ambient light"
+    },
+    {
+      "category": "SurfaceProperties",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "NIR reflectances, RCS, friction (scene.rs, radar_link.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Surface properties (NIR, RF, floor)"
+    },
+    {
+      "category": "RadarConfiguration",
+      "collectedBy": "DeviceReport",
+      "demoHardCodes": "P3, HWAAS 32, 0.3-2.6 m (vigil-core radar.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Radar configuration"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "8 hard-coded profiles (vigil-day residents.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Resident",
+      "signOff": "Nurse",
+      "title": "Resident profile (care plan)"
+    },
+    {
+      "category": "ResidentPhysiology",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "stature 1.70 m for everyone (mannequin.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Resident",
+      "signOff": "Nurse",
+      "title": "Resident stature and baselines"
+    },
+    {
+      "category": "DailyRoutines",
+      "collectedBy": "Operation",
+      "demoHardCodes": "scripted day and night (vigil-day schedule)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Resident",
+      "signOff": "Nurse",
+      "title": "Daily routines"
+    },
+    {
+      "category": "StaffRoster",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "two night carers, Mai and Jonas (vigil-wing staff.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Staff roster and shifts"
+    },
+    {
+      "category": "StaffResponse",
+      "collectedBy": "Operation",
+      "demoHardCodes": "ack 18 s, walk 1.1 m/s, kneel 3 s (staff.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Staff response times"
+    },
+    {
+      "category": "DispatchPolicy",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "every Alarm, LongBathroomStay, nearest free worker, escalation after 120 s (the demo home's file, vigil-world demo_home.json)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Dispatch policy and call routing"
+    },
+    {
+      "category": "StaffApp",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "simulator fires staff-app events on proximity (C-26)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Staff app enrolment"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "night 21-07, debounce 0.5 s, aid 1.0 m, bathroom 10 min, resident 6's wander risk and night bed-exit call (the demo home's file, vigil-world demo_home.json)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Resident",
+      "signOff": "Nurse",
+      "title": "Alarm thresholds, signed off clinically"
+    },
+    {
+      "category": "PerceptionThresholds",
+      "collectedBy": "Release",
+      "demoHardCodes": "confirm 5 frames, tracker gates (vigil-perception state.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Release",
+      "signOff": "Admin",
+      "title": "Perception thresholds"
+    },
+    {
+      "category": "PerceptionModel",
+      "collectedBy": "Release",
+      "demoHardCodes": "synthetic-only model (perception/models)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Release",
+      "signOff": "Admin",
+      "title": "Perception model and site acceptance test"
+    },
+    {
+      "category": "RiskObjective",
+      "collectedBy": "Release",
+      "demoHardCodes": "10 x missed fall + 3 x missed bed exit + 1 x false event (validation.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Release",
+      "signOff": "Admin",
+      "title": "Risk analysis (ISO 14971)"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedBy": "DeviceReport",
+      "demoHardCodes": "ceiling-node-1 reused in every room (devices.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Device identities"
+    },
+    {
+      "category": "NetworkSecurity",
+      "collectedBy": "DeviceReport",
+      "demoHardCodes": "plaintext TCP gateway on 0.0.0.0:7701 (names.rs)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Network and security"
+    },
+    {
+      "category": "ProcessScheduling",
+      "collectedBy": "DeviceReport",
+      "demoHardCodes": "all nodes priority 10 round-robin (hil.sh)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Process scheduling on the devices"
+    },
+    {
+      "category": "RobotLimits",
+      "collectedBy": "DeviceReport",
+      "demoHardCodes": "0.6/1.0 m/s, braking 1.0 m/s2 (separation.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Device",
+      "signOff": "Admin",
+      "title": "Robot limits and site physics"
+    },
+    {
+      "category": "RobotProgramme",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "rounds at 10:30 and 15:30 (vigil-day robot.rs)",
+      "requiredForLive": false,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Nurse",
+      "title": "Robot programme"
+    },
+    {
+      "category": "ClockTimezone",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "seconds after local midnight, no date or zone (world.rs:76)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Site",
+      "signOff": "Admin",
+      "title": "Clock, date and time zone"
+    },
+    {
+      "category": "Consent",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "no consent flow; IR video by default (CameraPov.tsx:78)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Resident",
+      "signOff": "Nurse",
+      "title": "Consent and privacy"
+    },
+    {
+      "category": "FloorReflectance",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "floors not measured; the cliff ToF sensors need NIR reflectance >= 0.16 at 940 nm (hardware/robot/SAFETY_CHECKS.md)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "Floor reflectance for the robot's cliff sensors"
+    },
+    {
+      "category": "WalkerHitch",
+      "collectedBy": "Configuration",
+      "demoHardCodes": "retired 2026-11-15: the robot no longer brings walking aids, so no hitch is fitted",
+      "requiredForLive": false,
+      "retired": true,
+      "scope": "Resident",
+      "signOff": "Admin",
+      "title": "Walking aid hitch fitted (retired)"
+    },
+    {
+      "category": "ExitsConfirmed",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "exit zones from the authored layout (#150); the review kept every proposed zone ticked and could not add or edit one (ledger N-22, docs/CLOUD.md \"Exits confirmed\")",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Nurse",
+      "title": "Exits confirmed: every door out, and each ground-floor bedroom window"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedBy": "Measurement",
+      "demoHardCodes": "the authored layouts model no level changes, so the simulated robot never meets a step-down (ledger N-31)",
+      "requiredForLive": true,
+      "retired": false,
+      "scope": "Apartment",
+      "signOff": "Admin",
+      "title": "No step-downs in robot zones confirmed"
+    }
+  ],
+  "exits": [
+    {
+      "apartmentId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "mapId": "d31bc878-52a2-43fd-8e7d-3f6697ada2a3",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              8.56,
+              0.6
+            ],
+            [
+              8.56,
+              1.6
+            ],
+            [
+              7.94,
+              1.6
+            ],
+            [
+              7.94,
+              0.6
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "7a6059fe-9473-4eb7-ab3f-0ccb1a76155b"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              -0.06,
+              1.3
+            ],
+            [
+              -0.06,
+              0.39999992
+            ],
+            [
+              0.56,
+              0.39999992
+            ],
+            [
+              0.56,
+              1.3
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "0540e0a9-38f9-47b1-8490-f839ea587477"
+        }
+      ]
+    },
+    {
+      "apartmentId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "mapId": "0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              8.56,
+              5.5199995
+            ],
+            [
+              8.56,
+              6.5199995
+            ],
+            [
+              7.94,
+              6.5199995
+            ],
+            [
+              7.94,
+              5.5199995
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "ca6f731b-e6bd-4d84-b3bb-37288b82495d"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              -0.06,
+              6.2199993
+            ],
+            [
+              -0.06,
+              5.3199997
+            ],
+            [
+              0.56,
+              5.3199997
+            ],
+            [
+              0.56,
+              6.2199993
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "354bff20-0fa7-4ea6-905c-38923d47d395"
+        }
+      ]
+    },
+    {
+      "apartmentId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "mapId": "e5d8e235-d725-4fb7-8519-b7d0c026e9aa",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              8.56,
+              10.44
+            ],
+            [
+              8.56,
+              11.44
+            ],
+            [
+              7.94,
+              11.44
+            ],
+            [
+              7.94,
+              10.44
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "b85ced09-2c49-4c8c-9258-6996a9241f6a"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              -0.06,
+              11.139999
+            ],
+            [
+              -0.06,
+              10.239999
+            ],
+            [
+              0.56,
+              10.239999
+            ],
+            [
+              0.56,
+              11.139999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "cc38c399-4bac-45d3-88b5-cd8e7e923827"
+        }
+      ]
+    },
+    {
+      "apartmentId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "mapId": "d0588fb6-7fc8-47de-9824-d98880533e47",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              8.56,
+              15.359999
+            ],
+            [
+              8.56,
+              16.359999
+            ],
+            [
+              7.94,
+              16.359999
+            ],
+            [
+              7.94,
+              15.359999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "5878c8dd-dc94-4bf2-8e75-9f966ea13e29"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              -0.06,
+              16.059998
+            ],
+            [
+              -0.06,
+              15.159998
+            ],
+            [
+              0.56,
+              15.159998
+            ],
+            [
+              0.56,
+              16.059998
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "8beedc22-1424-42f8-9394-9b691b7afee1"
+        }
+      ]
+    },
+    {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "mapId": "866aea5f-62b6-4f24-8e3d-cb42dc975db7",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              10.839999,
+              4.12
+            ],
+            [
+              10.839999,
+              3.12
+            ],
+            [
+              11.459999,
+              3.12
+            ],
+            [
+              11.459999,
+              4.12
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "e8a5ffc8-e079-462d-a8fb-c1e3d210bb86"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              19.46,
+              3.4199998
+            ],
+            [
+              19.46,
+              4.3199997
+            ],
+            [
+              18.84,
+              4.3199997
+            ],
+            [
+              18.84,
+              3.4199998
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "5bbd17f8-b3c5-4c55-81cc-7dee397df0c3"
+        }
+      ]
+    },
+    {
+      "apartmentId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "mapId": "4309f1c1-6be4-483d-b990-adcfa9ff8f8c",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              10.839999,
+              9.039999
+            ],
+            [
+              10.839999,
+              8.039999
+            ],
+            [
+              11.459999,
+              8.039999
+            ],
+            [
+              11.459999,
+              9.039999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "9e97cfa1-7ccf-43e2-8caf-ce29b9dfafd6"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              19.46,
+              8.339999
+            ],
+            [
+              19.46,
+              9.24
+            ],
+            [
+              18.84,
+              9.24
+            ],
+            [
+              18.84,
+              8.339999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "ec0fa8a5-ed8f-4da0-8e34-bd95d33a7bc2"
+        }
+      ]
+    },
+    {
+      "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "mapId": "2aa333c0-415a-4d21-99b5-cc8af8f176d5",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              10.839999,
+              13.959999
+            ],
+            [
+              10.839999,
+              12.959999
+            ],
+            [
+              11.459999,
+              12.959999
+            ],
+            [
+              11.459999,
+              13.959999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "c6aceea2-2554-4c0f-b679-5851f5fc3f2c"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              19.46,
+              13.259999
+            ],
+            [
+              19.46,
+              14.16
+            ],
+            [
+              18.84,
+              14.16
+            ],
+            [
+              18.84,
+              13.259999
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "b16cccf2-c223-47fb-b62c-b1d2c046c4c6"
+        }
+      ]
+    },
+    {
+      "apartmentId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "mapId": "7708ff52-58d5-4940-a534-928a0e85a4cb",
+      "status": "Missing",
+      "version": 1,
+      "windows": [],
+      "windowsKnown": false,
+      "zones": [
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              10.839999,
+              18.879997
+            ],
+            [
+              10.839999,
+              17.879997
+            ],
+            [
+              11.459999,
+              17.879997
+            ],
+            [
+              11.459999,
+              18.879997
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "d4c6b1cc-6552-4d79-aa0d-b7e7d4195675"
+        },
+        {
+          "label": "Apartment exit",
+          "origin": "Proposed",
+          "polygon": [
+            [
+              19.46,
+              18.179998
+            ],
+            [
+              19.46,
+              19.079998
+            ],
+            [
+              18.84,
+              19.079998
+            ],
+            [
+              18.84,
+              18.179998
+            ]
+          ],
+          "watch": "Unwatched",
+          "window": null,
+          "zoneId": "0b2d7314-21fb-488e-93d3-3b020947cf82"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "150a5c2e-600a-41c7-9cf5-1f6ebb30791a",
+      "scopeId": "27aa38ea-cd5b-468f-bec1-c9af855c06c4",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 8 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "ea1c363a47ae3b31441ee7af303ccbc9430531bffa809b341ec2765a3aa00af2"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "3a3d5108-663d-4a7f-b05b-3034d0d4c83b",
+      "scopeId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 5 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "8d4376c55ee5bb872f42fc834459b4a5a4b9ddcce75b56cfddf3f342959b9ba3"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "44c004d7-dfeb-4f8b-b76a-68ddaac057ca",
+      "scopeId": "3de50490-e090-420f-a316-69738b95f79c",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 2 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "85d9137eefbbd181a7bd04c1840e93b04224ec57b8e7df9266e9de0ea99e79b8"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "74e77e92-c149-44d8-849a-dcf97cb53b6f",
+      "scopeId": "40158878-c3c4-482c-b324-8c7c0a99471d",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 3 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "903584198c27559e96a4ff2d669178ea33767f81be538c4bd69b1afb2babf468"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "c6b4aa5f-6023-413d-a8d1-7520111ffcef",
+      "scopeId": "4a101c00-e75a-4964-a2ff-4333dcd1c12d",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 1 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "176e6fe59f7f7ca21fcb5bc2a5a00409192de184a7e0893c45bd7643d355f827"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "e62532da-f0ef-4f70-bf98-0ac73c1dca37",
+      "scopeId": "5ddbf371-6549-4188-8a7e-3d11b252ce4b",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 7 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "611409c261f782b003e7507c7f2d3141c40e94a7eade504744f18276d90dc194"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "dcfd62fe-18c3-409b-aa96-31ba02b71bad",
+      "scopeId": "6f90bab5-040c-4cf2-a3ce-d95b4fe92b52",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": true, \"carePlanRef\": \"Simulated care plan, resident 6 (wander risk) [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": true}",
+      "valueSha256": "352a3998d962b32e8592e53950853d1c42daf499b3c8ba932f7be8b61d0e2ff3"
+    },
+    {
+      "category": "AlarmThresholds",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "aeb9d866-b44e-430c-a9eb-7d6bcd85ad06",
+      "scopeId": "cf8158d7-cd9f-46e9-a0d1-34639c200533",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"nightEnd\": \"07:00\", \"aidReachM\": null, \"debounceS\": null, \"exitDwellS\": null, \"nightStart\": \"21:00\", \"wanderRisk\": false, \"carePlanRef\": \"Simulated care plan, resident 4 [D]\", \"longBathroomMin\": 10.0, \"apartmentDoorAlert\": true, \"bedExitCallAtNight\": false}",
+      "valueSha256": "a2e1a5634e6e782f92e2fa5636c6f8aa64fe0066bc7771a57056fd67bccb0a87"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "191c46fb-f0e8-4943-a595-14fc97c90796",
+      "scopeId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d31bc878-52a2-43fd-8e7d-3f6697ada2a3\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "c9bfdf31e8a321ced5995e5ae4c5de2082920e68f14770eb794f39b49ae7fd7c"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "413451da-7677-4d35-ae98-bbaee09fda38",
+      "scopeId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"866aea5f-62b6-4f24-8e3d-cb42dc975db7\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "51a6a28ae51b787673648fe85cba3aaf4be5c6439bc8dae9f112e959feef5a54"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "41947f4c-11d2-4856-8c8d-4d9763fbe2ce",
+      "scopeId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"e5d8e235-d725-4fb7-8519-b7d0c026e9aa\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "ee7ad3f29060f4592d6580489a791ba370880777cd30f2aed953a56f273a5349"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "16004d77-e366-4273-b937-ce143acb11d4",
+      "scopeId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "0ed74a3fac58bc76af43d0203805f9d2e96d3a5a6fde89976ce7f8f250933364"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "ff684f3a-f2b4-4685-b8ef-f7a48bfaab33",
+      "scopeId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"7708ff52-58d5-4940-a534-928a0e85a4cb\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "d44f738c54bee3db10ca7bc366d98f8def39a4e47ebd669f677115002ee5c207"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "9db612aa-cd0d-411a-8332-ca50ac037fc7",
+      "scopeId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d0588fb6-7fc8-47de-9824-d98880533e47\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "a7a20f0250aa330e51ae311925474eef2532cdf971ce9ac6f0bfba6a8e2d4460"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "fa1dfaa7-ce01-438d-9ebf-94ca3a947c91",
+      "scopeId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"4309f1c1-6be4-483d-b990-adcfa9ff8f8c\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "e289340c7dd14feb681b00c8caa1c22e279d69a15a8405c601caf97b54958b04"
+    },
+    {
+      "category": "BuildingLayout",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "683c6b75-c99e-4f10-b5bc-4c5b06143190",
+      "scopeId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"2aa333c0-415a-4d21-99b5-cc8af8f176d5\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"rooms\": 3, \"walls\": 11, \"openings\": 7}",
+      "valueSha256": "ff98104401d7af93959b26e629bde88ceb9555acaa405e2b904b177af0380418"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "86f4c09c-2bab-4930-88be-1a86f00d34d8",
+      "scopeId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [0.3880999982357025, 1.7000000476837158, 0.0], \"mapId\": \"d31bc878-52a2-43fd-8e7d-3f6697ada2a3\", \"standUp\": [1.2999999523162842, 1.9500000476837158], \"version\": 1, \"waitPoint\": [3.5999999046325684, 1.2000000476837158], \"aidBedside\": [1.850000023841858, 1.899999976158142], \"aidParkedYaw\": 0.0}",
+      "valueSha256": "9cf375d1b03f38f3a12f2e5e22b8e923dad4d854fd4cd0469354a8414238d425"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "973b297a-57e7-4bf8-b566-4c4546adb4c7",
+      "scopeId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [19.011899948120117, 3.0199997425079346, 3.1415927410125732], \"mapId\": \"866aea5f-62b6-4f24-8e3d-cb42dc975db7\", \"standUp\": [18.100000381469727, 2.7699997425079346], \"version\": 1, \"waitPoint\": [15.799999237060547, 3.5199997425079346], \"aidBedside\": [17.549999237060547, 2.8199996948242188], \"aidParkedYaw\": 3.1415927410125732}",
+      "valueSha256": "fb60a07c7a34b6ebb29b4d6b8b9d6aef6cf50745891af8e83c7b3617d1086dc3"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "a2fba72d-97aa-4a37-9bd4-5472830865e3",
+      "scopeId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [0.3880999982357025, 11.539999008178711, 0.0], \"mapId\": \"e5d8e235-d725-4fb7-8519-b7d0c026e9aa\", \"standUp\": [1.2999999523162842, 11.789999008178711], \"version\": 1, \"waitPoint\": [3.5999999046325684, 11.039999008178711], \"aidBedside\": [1.850000023841858, 11.739998817443848], \"aidParkedYaw\": 0.0}",
+      "valueSha256": "7706f262422084b18ab739ecd38945742d4b2d322ac1aff609c815a9a5c232cc"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "4b802aa7-fed5-47eb-89b0-665d0457eea5",
+      "scopeId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [0.3880999982357025, 6.619999885559082, 0.0], \"mapId\": \"0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e\", \"standUp\": [1.2999999523162842, 6.869999885559082], \"version\": 1, \"waitPoint\": [3.5999999046325684, 6.119999885559082], \"aidBedside\": [1.850000023841858, 6.819999694824219], \"aidParkedYaw\": 0.0}",
+      "valueSha256": "651c55b0125229065d4f73cfc0dce6de2df3568bdaea961383d80ca26dcdf873"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "3f038eaf-7ac8-4c61-960d-eef28743c16b",
+      "scopeId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [19.011899948120117, 17.779996871948242, 3.1415927410125732], \"mapId\": \"7708ff52-58d5-4940-a534-928a0e85a4cb\", \"standUp\": [18.100000381469727, 17.529996871948242], \"version\": 1, \"waitPoint\": [15.799999237060547, 18.279996871948242], \"aidBedside\": [17.549999237060547, 17.579998016357422], \"aidParkedYaw\": 3.1415927410125732}",
+      "valueSha256": "bbc41b54dcccc1b75718eaa9fc0e6d5691f09f38b169d07ce9310eaf16372703"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "13bdfed1-039b-4c28-82a0-45d160b41ced",
+      "scopeId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [0.3880999982357025, 16.459999084472656, 0.0], \"mapId\": \"d0588fb6-7fc8-47de-9824-d98880533e47\", \"standUp\": [1.2999999523162842, 16.709999084472656], \"version\": 1, \"waitPoint\": [3.5999999046325684, 15.95999813079834], \"aidBedside\": [1.850000023841858, 16.659997940063477], \"aidParkedYaw\": 0.0}",
+      "valueSha256": "0d5010d058d8023e8edf5acafeb69353c4ea0b3a0333c8c684477c9bbd879b20"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "e5a4bed4-7b6a-4941-8183-16deb8029c66",
+      "scopeId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [19.011899948120117, 7.939999580383301, 3.1415927410125732], \"mapId\": \"4309f1c1-6be4-483d-b990-adcfa9ff8f8c\", \"standUp\": [18.100000381469727, 7.689999580383301], \"version\": 1, \"waitPoint\": [15.799999237060547, 8.4399995803833], \"aidBedside\": [17.549999237060547, 7.739999294281006], \"aidParkedYaw\": 3.1415927410125732}",
+      "valueSha256": "84b077154baa9b7a50f27ffc33ca92cf1fea20fabb50d27f4abd028f13fb2ba1"
+    },
+    {
+      "category": "CarePlaces",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "07c87bdd-1a0d-4e6c-be1b-005a9dbd35f2",
+      "scopeId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"dock\": [19.011899948120117, 12.859999656677246, 3.1415927410125732], \"mapId\": \"2aa333c0-415a-4d21-99b5-cc8af8f176d5\", \"standUp\": [18.100000381469727, 12.609999656677246], \"version\": 1, \"waitPoint\": [15.799999237060547, 13.359999656677246], \"aidBedside\": [17.549999237060547, 12.65999984741211], \"aidParkedYaw\": 3.1415927410125732}",
+      "valueSha256": "12f0c50b4d54f8738b2d62cfb1c8ff1a815887f18ee06c636a74c83ed7a112f4"
+    },
+    {
+      "category": "ClockTimezone",
+      "collectedAt": "2026-11-11T20:05:00.000Z",
+      "id": "b7126e14-8c5c-4252-8a89-60bd556b23bc",
+      "scopeId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "signedOffAt": "2026-11-11T20:05:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"clock\": \"UTC from the cloud; devices keep UTC and convert for display\", \"timezone\": \"UTC\"}",
+      "valueSha256": "1357da851aa6d6e149d541b6722fe1f9200401b062477e70f8cd3f3853f6c08a"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "4073055e-0b35-48a5-97b4-d37ed2d2bca0",
+      "scopeId": "027630b3-ddf8-4306-9338-a59e59c35519",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0004\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "12bd9f17b3bb1d359a2bd8ddc91e20c32e6d54cb201fae6ede9bf451df418bc5"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "bfd1183d-e6c8-40a4-bda0-ce9c0c6d272f",
+      "scopeId": "033150b6-5775-4c6c-8ef5-526883938da2",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0002\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "98db067b6c9291d5f768620b34e2b09419f77d20e75ae8c01370cc496b9a2797"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "b18c2db5-b83b-4d90-82c3-c620388aa910",
+      "scopeId": "0d7942f1-8d6f-400e-812f-3c17bb5577ce",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0004\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "1d20f9817dae0c83e208b02947e59386c89bb4e83c32e068cae38fd5bf52506a"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "79ab33f4-8527-4e2b-840b-943b531f25eb",
+      "scopeId": "13fdddcb-4344-4331-83f4-af12db7312c1",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0005\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "16ad876e95e1664394ad0a4cce7847befbfd390e3f4a102db91b371ecee2df6a"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "54b17e6a-b92e-4c37-8b6a-55461886a59a",
+      "scopeId": "273fb877-05ae-4ad4-8055-7ba8781ca550",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0001\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "47a27ea3477503684fa6e29d1edc8440dea5c9a17f2c2132d5d896a959d17ec4"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "80f08585-4ec0-44dd-a254-588e9de60784",
+      "scopeId": "527a95a0-424c-4ddb-b6fb-f225a981237a",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0001\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "fee8cdafce9aad3c6cf7793af8782dc0f9836587fc8754deaa6ffb2d5532b6b4"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "843d22e2-9200-4957-8690-184f06e16c73",
+      "scopeId": "6a26baeb-1adf-4466-a497-bc86d20c56a1",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Gateway\", \"model\": \"Vigil Gateway · Raspberry Pi 5 8 GB on QNX 8.0 (vigil-nodes gateway)\", \"serial\": \"VGW-D0001\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "a3798b101b9605aee3c4ee9ad64f7edcfb039bc8ef8cab1d66cd46f25b5594aa"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "e03d394e-0d28-425b-a188-f59977c7c51b",
+      "scopeId": "7778ddcd-8038-413c-af1c-2762044840fb",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0003\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "ea9b0a8d71e2951ff106fd0bc18147bc01b6e4b79b0eff98343448c239b9ab0f"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "45180c0a-fd39-470a-874b-bb255d4ca2c5",
+      "scopeId": "7dedbf70-31ba-4df6-a8e7-88de20957266",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0006\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "68620aaf89aad67560110305e64d220351604e9f67c633e926e18087c646320a"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "b9c3f794-d27b-4d48-aa2f-5412bf64ce23",
+      "scopeId": "80fb5c9b-6e68-4922-9222-a17ffd8282bb",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0008\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "2f5c443207d0f71962be3414aa534f50c31e8fb9b5881000c158a766afc35231"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "36b1212e-5363-428d-a5aa-9effa30e551b",
+      "scopeId": "88bf573d-8ada-4d2e-a792-3f41ee408d39",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0005\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "4999693357bc38fdd14ec152875f7489f3518bd98d82a23dcccd1a58165c03f6"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "49f0c97c-9719-48c0-9221-6d087519dd2f",
+      "scopeId": "b8eb9b17-07dd-46fc-8b4f-549819c6e56f",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0003\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "e45bf01b68ba8021cba64499be1817a127dfc99c557f1e73a8423ca0f49f36b1"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "a7c48e25-f0a9-45e8-8623-9d18af0aea0e",
+      "scopeId": "c13d938f-1642-42fc-80ac-34f152b517a5",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0002\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "5cc4bfdaf39acde9f8adc2d2693e574aededd012ae9f80199742a2e30067aff7"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "0258c97c-08e3-488f-b63a-51eba5f62ded",
+      "scopeId": "c1d6439f-bb8e-4a3a-96ed-7fdd956cdd25",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0007\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "6ec6eda39e18f3f752151cd1f7c2333788570f03726ec98a4fcd0c67914210fd"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "8d603dca-61cd-4619-a4be-690d4364f87b",
+      "scopeId": "c80bfcd9-0d38-4391-860f-032758a507f5",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"RoomNode\", \"model\": \"Vigil Room Node · Raspberry Pi 5 8 GB, Camera Module 3 Wide NoIR, TI CC1312R E-Call receiver\", \"serial\": \"VRN-D0006\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "ddff6008fb34365fb87a76b8d4a5aab8c07b4e7b3b20e32c0ca543ca6f6b1b17"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "0c6a1697-1403-4ff5-8be0-3b4bdd3eef7c",
+      "scopeId": "db40cce8-2da5-4592-867f-e57a10f8f27b",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0007\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "dff6d17667733fdd1cca3f1b5eba64dcba1b6b1a1d2a15dcfe47b73a72b8c877"
+    },
+    {
+      "category": "DeviceIds",
+      "collectedAt": "2026-11-11T20:40:00.000Z",
+      "id": "68068596-0d7a-44ba-94a5-706c60a96e34",
+      "scopeId": "e6bbfbdd-290d-468f-88ac-fc19376d6016",
+      "signedOffAt": "2026-11-11T20:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"kind\": \"Robot\", \"model\": \"Vigil Robot · Raspberry Pi 5 8 GB + TI TMS570LC4357, RPLIDAR C1, RealSense D435, A121 head radar\", \"serial\": \"VRB-D0008\", \"claimedWithLabelCode\": true}",
+      "valueSha256": "c96b27d3ee1a295dd4dbdbd1ec0b7d08e2a89b2666f45e9d2657a78e4331cfbd"
+    },
+    {
+      "category": "DispatchPolicy",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "c1b20fe3-0e55-4031-bee9-ef7d98c1d91d",
+      "scopeId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"assignment\": \"NearestFree\", \"callStaffFor\": [\"LongBathroomStay\"], \"escalateAfterS\": 120.0}",
+      "valueSha256": "7bfa35884ac0263d80d4d191c0323bb35d4cacee78ed475d10cc15274126de20"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "d19c078d-6054-4c47-8536-ba636394ce89",
+      "scopeId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d31bc878-52a2-43fd-8e7d-3f6697ada2a3\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [1.149999976158142, 2.75]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [0.3199999928474426, 3.549999952316284]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [0.125, 1.7000000476837158]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [2.200000047683716, 0.550000011920929]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [3.0, 4.384999752044678]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [1.600000023841858, 0.25]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [4.199999809265137, 0.30000001192092896]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [2.950000047683716, 1.149999976158142]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [5.454999923706055, 1.7400001287460327]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [7.230000019073486, 1.7400001287460327]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [6.599999904632568, 1.915000081062317]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [8.260000228881836, 1.9500000476837158]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [4.985000133514404, 2.9600000381469727]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [5.735000133514404, 2.4700000286102295]}]}",
+      "valueSha256": "98f14581d2af84ce05aeec518ef5527e2af2b4c5113e6fbfffede0f9eb3a74d6"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "1f09767b-c513-43c7-bc32-a3874459ebc3",
+      "scopeId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"866aea5f-62b6-4f24-8e3d-cb42dc975db7\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [18.25, 1.9699997901916504]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [19.079999923706055, 1.1699998378753662]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [19.274999618530273, 3.0199997425079346]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [17.19999885559082, 4.169999599456787]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [16.399999618530273, 0.33500003814697266]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [17.799999237060547, 4.46999979019165]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [15.199999809265137, 4.419999599456787]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [16.44999885559082, 3.5699996948242188]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [13.944999694824219, 2.979999542236328]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [12.170000076293945, 2.979999542236328]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [12.799999237060547, 2.804999828338623]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [11.139999389648438, 2.7699997425079346]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [14.414999008178711, 1.7599997520446777]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [13.664999008178711, 2.249999761581421]}]}",
+      "valueSha256": "ad885732ad5c37845b868248ee226f7910e568b3914487ae561ba9c920bbc468"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "575b33b8-a39f-4aa7-bce7-07c4d805e247",
+      "scopeId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"e5d8e235-d725-4fb7-8519-b7d0c026e9aa\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [1.149999976158142, 12.589999198913574]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [0.3199999928474426, 13.389999389648438]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [0.125, 11.539999008178711]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [2.200000047683716, 10.389999389648438]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [3.0, 14.224998474121094]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [1.600000023841858, 10.089999198913574]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [4.199999809265137, 10.139999389648438]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [2.950000047683716, 10.989998817443848]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [5.454999923706055, 11.579998970031738]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [7.230000019073486, 11.579998970031738]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [6.599999904632568, 11.754999160766602]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [8.260000228881836, 11.789999008178711]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [4.985000133514404, 12.799999237060547]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [5.735000133514404, 12.309999465942383]}]}",
+      "valueSha256": "3199c8bdd8ae494eb012c64d6d62e61a7180c38abc3ee6d9e665d94dbd500602"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "a0a6478f-a0c0-4140-b65a-422ac72b4686",
+      "scopeId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [1.149999976158142, 7.669999599456787]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [0.3199999928474426, 8.469999313354492]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [0.125, 6.619999885559082]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [2.200000047683716, 5.46999979019165]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [3.0, 9.304999351501465]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [1.600000023841858, 5.169999599456787]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [4.199999809265137, 5.21999979019165]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [2.950000047683716, 6.069999694824219]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [5.454999923706055, 6.659999847412109]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [7.230000019073486, 6.659999847412109]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [6.599999904632568, 6.8349995613098145]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [8.260000228881836, 6.869999885559082]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [4.985000133514404, 7.87999963760376]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [5.735000133514404, 7.3899993896484375]}]}",
+      "valueSha256": "9f80ffb633381660c34f73d41ed466572acfce338a7533d101d10a2ab92ac262"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "4e442a41-fe86-49d9-83bf-30e333ec3e50",
+      "scopeId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"7708ff52-58d5-4940-a534-928a0e85a4cb\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [18.25, 16.729997634887695]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [19.079999923706055, 15.929997444152832]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [19.274999618530273, 17.779996871948242]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [17.19999885559082, 18.92999839782715]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [16.399999618530273, 15.09499740600586]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [17.799999237060547, 19.229997634887695]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [15.199999809265137, 19.17999839782715]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [16.44999885559082, 18.329998016357422]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [13.944999694824219, 17.73999786376953]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [12.170000076293945, 17.73999786376953]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [12.799999237060547, 17.56499671936035]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [11.139999389648438, 17.529996871948242]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [14.414999008178711, 16.519996643066406]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [13.664999008178711, 17.009998321533203]}]}",
+      "valueSha256": "2bf9a1bb08aaa35208c33cb29a271acaa7f34457743fe1ce3c8c80245fd8d622"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "085aa0f0-b450-4ffe-b1d9-667e23bb9ca0",
+      "scopeId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d0588fb6-7fc8-47de-9824-d98880533e47\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [1.149999976158142, 17.509998321533203]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [0.3199999928474426, 18.30999755859375]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [0.125, 16.459999084472656]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [2.200000047683716, 15.309998512268066]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [3.0, 19.14499855041504]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [1.600000023841858, 15.009998321533203]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [4.199999809265137, 15.059998512268066]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [2.950000047683716, 15.909997940063477]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [5.454999923706055, 16.499998092651367]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [7.230000019073486, 16.499998092651367]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [6.599999904632568, 16.674999237060547]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [8.260000228881836, 16.709999084472656]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [4.985000133514404, 17.71999740600586]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [5.735000133514404, 17.229997634887695]}]}",
+      "valueSha256": "9de1750bb2e64842db7ea8169e6e2272e4e63ce32c32790e695400746495d4f2"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "5296871d-3c20-4ac0-a540-ce7391595d3f",
+      "scopeId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"4309f1c1-6be4-483d-b990-adcfa9ff8f8c\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [18.25, 6.8899993896484375]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [19.079999923706055, 6.089999198913574]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [19.274999618530273, 7.939999580383301]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [17.19999885559082, 9.089999198913574]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [16.399999618530273, 5.25499963760376]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [17.799999237060547, 9.389999389648438]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [15.199999809265137, 9.339999198913574]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [16.44999885559082, 8.489999771118164]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [13.944999694824219, 7.899999141693115]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [12.170000076293945, 7.899999141693115]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [12.799999237060547, 7.72499942779541]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [11.139999389648438, 7.689999580383301]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [14.414999008178711, 6.679999351501465]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [13.664999008178711, 7.169999122619629]}]}",
+      "valueSha256": "d1ec5ee6aefed1cb9655a4c991fddab51b493573b1fb452533c8da3682b6274a"
+    },
+    {
+      "category": "Furniture",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "224fec22-a8b8-4ee7-b261-4e99f54a6850",
+      "scopeId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"2aa333c0-415a-4d21-99b5-cc8af8f176d5\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"items\": [{\"kind\": \"Bed\", \"sizeM\": [2.049999952316284, 0.949999988079071, 0.550000011920929], \"position\": [18.25, 11.809999465942383]}, {\"kind\": \"Nightstand\", \"sizeM\": [0.44999998807907104, 0.4000000059604645, 0.6000000238418579], \"position\": [19.079999923706055, 11.00999927520752]}, {\"kind\": \"RobotDock\", \"sizeM\": [0.5, 0.12999999523162842, 0.13500000536441803], \"position\": [19.274999618530273, 12.859999656677246]}, {\"kind\": \"Armchair\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.949999988079071], \"position\": [17.19999885559082, 14.00999927520752]}, {\"kind\": \"Wardrobe\", \"sizeM\": [1.0, 0.550000011920929, 2.0], \"position\": [16.399999618530273, 10.174999237060547]}, {\"kind\": \"FloorLamp\", \"sizeM\": [0.30000001192092896, 0.30000001192092896, 1.600000023841858], \"position\": [17.799999237060547, 14.309999465942383]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.100000023841858], \"position\": [15.199999809265137, 14.25999927520752]}, {\"kind\": \"Walker\", \"sizeM\": [0.6000000238418579, 0.550000011920929, 0.8500000238418579], \"position\": [16.44999885559082, 13.40999984741211]}, {\"kind\": \"Sofa\", \"sizeM\": [1.600000023841858, 0.800000011920929, 0.8500000238418579], \"position\": [13.944999694824219, 12.819999694824219]}, {\"kind\": \"Table\", \"sizeM\": [0.800000011920929, 0.800000011920929, 0.75], \"position\": [12.170000076293945, 12.819999694824219]}, {\"kind\": \"DiningChair\", \"sizeM\": [0.44999998807907104, 0.44999998807907104, 0.8999999761581421], \"position\": [12.799999237060547, 12.644999504089355]}, {\"kind\": \"Plant\", \"sizeM\": [0.3499999940395355, 0.3499999940395355, 1.0], \"position\": [11.139999389648438, 12.609999656677246]}, {\"kind\": \"Toilet\", \"sizeM\": [0.4000000059604645, 0.6499999761581421, 0.800000011920929], \"position\": [14.414999008178711, 11.59999942779541]}, {\"kind\": \"Sink\", \"sizeM\": [0.550000011920929, 0.41999998688697815, 0.7300000190734863], \"position\": [13.664999008178711, 12.089999198913574]}]}",
+      "valueSha256": "e75f0c222dafb8fbd3f36d2cc9d159823754df2b7a117462b497c8139718b705"
+    },
+    {
+      "category": "NetworkSecurity",
+      "collectedAt": "2026-11-11T20:45:00.000Z",
+      "id": "792f9197-620d-49af-b23e-f63e9ce6c8c0",
+      "scopeId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "signedOffAt": null,
+      "signedOffBy": null,
+      "source": "device:VGW-D0001",
+      "status": "Collected",
+      "value": "{\"uplink\": \"HTTPS to the cloud's device API; room nodes and robots have no internet route\", \"gateway\": \"VGW-D0001\", \"siteDevices\": 17, \"credentialIssuedAt\": \"2026-11-11T20:45:00.000Z\"}",
+      "valueSha256": "0efa11213a450ba14c0dd9546266b954dade8d13d6860ae3f659dee3abfe443a"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "c785f992-2bd4-456f-91e9-e333d65e3999",
+      "scopeId": "27aa38ea-cd5b-468f-bec1-c9af855c06c4",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Low\", \"pseudonym\": \"R-1H4V6RR7\", \"usesWalkingAid\": false}",
+      "valueSha256": "a99a927450740a1624be74ed423073117c9e09ea238eadbde7d087ca0949456c"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "0ce056b5-beb9-4d5f-9292-2e1a7fe9bc00",
+      "scopeId": "394d3f82-e6d2-492a-9473-9936c2cd2ebf",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"High\", \"pseudonym\": \"R-AWY6GXP7\", \"usesWalkingAid\": true}",
+      "valueSha256": "2c5f1edaa5e81de58f4a90c7a8d1c364a22e21ea871a54579ee1a1235ba1a251"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "fdddf241-9a4d-4952-a49c-1b7b0065138b",
+      "scopeId": "3de50490-e090-420f-a316-69738b95f79c",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Low\", \"pseudonym\": \"R-NK9GFZ60\", \"usesWalkingAid\": false}",
+      "valueSha256": "e0b7aa9dd37f314e5f21540ddfbbb6cf6226f59381337479489b7d84a32fbe24"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "6abf5b84-875f-4c07-b5fb-9552a9517813",
+      "scopeId": "40158878-c3c4-482c-b324-8c7c0a99471d",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Medium\", \"pseudonym\": \"R-1QHPHRZ2\", \"usesWalkingAid\": true}",
+      "valueSha256": "95fdeaa73e9eda13c43a661d2ca6befbcd178c211f4746803775ae995cf7052e"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "2788999a-5f97-4695-93d9-65778445a191",
+      "scopeId": "4a101c00-e75a-4964-a2ff-4333dcd1c12d",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"High\", \"pseudonym\": \"R-T0KJ2PHM\", \"usesWalkingAid\": true}",
+      "valueSha256": "5e868235615441eef86cef72def3e731256a49b7fd8c20309745341ce8b5d615"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "581cdec8-dc6f-42e5-8980-8ea7298f0c8b",
+      "scopeId": "5ddbf371-6549-4188-8a7e-3d11b252ce4b",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Medium\", \"pseudonym\": \"R-4S5B59JJ\", \"usesWalkingAid\": true}",
+      "valueSha256": "3860080477e99d9c623b1ebda927842aea93ae97a75fed46cd4266310b0b780c"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "f973d12a-e66f-4abe-bfbd-0d0cd7f4a5fa",
+      "scopeId": "6f90bab5-040c-4cf2-a3ce-d95b4fe92b52",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Low\", \"pseudonym\": \"R-M8AK9EQR\", \"usesWalkingAid\": false}",
+      "valueSha256": "e0c47ea51ca8c6f9fd8bcd0e3ad9d1b152bef908d601d50f51ff2adc61bacdb4"
+    },
+    {
+      "category": "ResidentProfile",
+      "collectedAt": "2026-11-11T21:40:00.000Z",
+      "id": "6e325270-05d6-4488-8f1d-93d13d1dbdf0",
+      "scopeId": "cf8158d7-cd9f-46e9-a0d1-34639c200533",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Mai",
+      "status": "SignedOff",
+      "value": "{\"fallRisk\": \"Medium\", \"pseudonym\": \"R-AG64HKET\", \"usesWalkingAid\": false}",
+      "valueSha256": "9edd4bf5be694d9dbbe7484d456e3d3abb6c933bdf1991d90b3c73a25be1d14b"
+    },
+    {
+      "category": "StaffApp",
+      "collectedAt": "2026-11-11T21:30:00.000Z",
+      "id": "f8a91fca-3640-4b28-ace8-ce43f5c9699e",
+      "scopeId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+      "signedOffAt": "2026-11-11T21:30:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"carers\": [\"jonas@vigil-demo.example\", \"mai@vigil-demo.example\"]}",
+      "valueSha256": "928c7cc86c55d2643f62e7c272776acf14ab3ad94feb2d5ac556aa716e114ef3"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "1f6b0d81-3244-47d3-990a-ad93dcac28a2",
+      "scopeId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"d31bc878-52a2-43fd-8e7d-3f6697ada2a3\", \"rooms\": [{\"roomId\": \"apt-1/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-1/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-1/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "f4d3912e38138daa35d66e2da7416543b2a791b67e1f323d4f7ad1fad435a154"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "58c1902c-3e51-4c1b-8ee8-146127aceef5",
+      "scopeId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"866aea5f-62b6-4f24-8e3d-cb42dc975db7\", \"rooms\": [{\"roomId\": \"apt-5/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-5/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-5/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "a0b3bf804bd384ba568305a279dd29a712d8957d8dfd6469a8f0135e5d389c16"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "bbea9f1b-b22f-439f-9601-e964840e87da",
+      "scopeId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"e5d8e235-d725-4fb7-8519-b7d0c026e9aa\", \"rooms\": [{\"roomId\": \"apt-3/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-3/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-3/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "a847d602a31eb853b27af7f20e97c24389e72093a92adc9ee4f24633acc22060"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "6e1c54bb-1e77-40cf-a8ed-f5eb9785976b",
+      "scopeId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e\", \"rooms\": [{\"roomId\": \"apt-2/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-2/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-2/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "f4532e1bb172e1262da95840693d4ddeeb83afecce847c3763b97a9270eed671"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "460816cb-982b-404f-87c6-a81d541c45e2",
+      "scopeId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"7708ff52-58d5-4940-a534-928a0e85a4cb\", \"rooms\": [{\"roomId\": \"apt-8/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-8/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-8/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "025af3f29675b4cf6ca668eb008196df67dd7ecdacea1361c8c7ab9f6ac8c9dc"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "6d17e2a0-d3fb-4a9f-919c-f87466d13879",
+      "scopeId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"d0588fb6-7fc8-47de-9824-d98880533e47\", \"rooms\": [{\"roomId\": \"apt-4/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-4/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-4/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "f66c65a725aee55f6da1c2ed05fa468a3fc6486ee2591713f58e5e652647d6b7"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "d168752c-4fa0-4439-8e73-9dc0ef279189",
+      "scopeId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"4309f1c1-6be4-483d-b990-adcfa9ff8f8c\", \"rooms\": [{\"roomId\": \"apt-6/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-6/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-6/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "4d1a229e03c263492a1d2b4bc2c1af73cdd6477e2eeadc9126eef393c97e47f2"
+    },
+    {
+      "category": "StepDownsConfirmed",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "36e6dd0c-135a-4319-9786-6c5eb15d92de",
+      "scopeId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "signedOffAt": "2026-11-11T21:00:00.000Z",
+      "signedOffBy": "Demo admin",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"mapId\": \"2aa333c0-415a-4d21-99b5-cc8af8f176d5\", \"rooms\": [{\"roomId\": \"apt-7/bedroom\", \"noStepDown\": true}, {\"roomId\": \"apt-7/bathroom\", \"noStepDown\": true}, {\"roomId\": \"apt-7/living\", \"noStepDown\": true}], \"version\": 1, \"checkedBy\": \"Demo: the simulated layout has no level changes\", \"thresholdsRemoved\": true}",
+      "valueSha256": "bfa672c2f22217f244638e229e9d4e9ccb778da986ebe742ed3cbe2607ecda94"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "ca4344e5-4a06-4a7a-b5b6-4be9f4716f2c",
+      "scopeId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d31bc878-52a2-43fd-8e7d-3f6697ada2a3\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"eb72edc9-90fa-4c6b-b03f-acf828fba2d4\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[0.4000000059604645, 1.850000023841858], [2.0999999046325684, 1.850000023841858], [2.0999999046325684, 2.2750000953674316], [0.4000000059604645, 2.2750000953674316]]}, {\"id\": \"364f6e75-147b-4648-b4df-d5db1809ed01\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[4.099999904632568, 3.619999885559082], [4.900000095367432, 3.619999885559082], [4.900000095367432, 4.46999979019165], [4.099999904632568, 4.46999979019165]]}, {\"id\": \"7a6059fe-9473-4eb7-ab3f-0ccb1a76155b\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[8.5600004196167, 0.6000000238418579], [8.5600004196167, 1.600000023841858], [7.940000057220459, 1.600000023841858], [7.940000057220459, 0.6000000238418579]]}, {\"id\": \"0540e0a9-38f9-47b1-8490-f839ea587477\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[-0.05999999865889549, 1.2999999523162842], [-0.05999999865889549, 0.3999999165534973], [0.5600000023841858, 0.3999999165534973], [0.5600000023841858, 1.2999999523162842]]}]}",
+      "valueSha256": "40127c9f8efaaf8ab95bec0e3d6c1fb1cd025d29ac802c4d3ebc0cfc6a6b9c6c"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "c4d4fb68-cff3-40dd-b4ac-fff4dc2016f7",
+      "scopeId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"866aea5f-62b6-4f24-8e3d-cb42dc975db7\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"92ea4fb4-491e-4530-be75-8531def36db5\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[19.0, 2.869999885559082], [17.299999237060547, 2.869999885559082], [17.299999237060547, 2.4449996948242188], [19.0, 2.4449996948242188]]}, {\"id\": \"e52b0fae-8bb4-413e-861f-549822da5a62\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[15.299999237060549, 1.0999999046325684], [14.5, 1.0999999046325684], [14.5, 0.25], [15.299999237060549, 0.25]]}, {\"id\": \"e8a5ffc8-e079-462d-a8fb-c1e3d210bb86\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[10.839999198913574, 4.119999885559082], [10.839999198913574, 3.119999885559082], [11.459999084472656, 3.119999885559082], [11.459999084472656, 4.119999885559082]]}, {\"id\": \"5bbd17f8-b3c5-4c55-81cc-7dee397df0c3\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[19.459999084472656, 3.419999837875366], [19.459999084472656, 4.319999694824219], [18.84000015258789, 4.319999694824219], [18.84000015258789, 3.419999837875366]]}]}",
+      "valueSha256": "f1764ef85ca6678a06f91c914422c9b76c3180112ca1052196fdc25dba137a19"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "1411e6a7-3fd2-445a-b8d2-3af185853995",
+      "scopeId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"e5d8e235-d725-4fb7-8519-b7d0c026e9aa\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"ca4f5508-a1ea-451f-9d3f-748adea1ffc9\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[0.4000000059604645, 11.6899995803833], [2.0999999046325684, 11.6899995803833], [2.0999999046325684, 12.114999771118164], [0.4000000059604645, 12.114999771118164]]}, {\"id\": \"2b3751cf-bf4a-4b52-acf3-c049f31f42bc\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[4.099999904632568, 13.459999084472656], [4.900000095367432, 13.459999084472656], [4.900000095367432, 14.309999465942385], [4.099999904632568, 14.309999465942385]]}, {\"id\": \"b85ced09-2c49-4c8c-9258-6996a9241f6a\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[8.5600004196167, 10.4399995803833], [8.5600004196167, 11.4399995803833], [7.940000057220459, 11.4399995803833], [7.940000057220459, 10.4399995803833]]}, {\"id\": \"cc38c399-4bac-45d3-88b5-cd8e7e923827\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[-0.05999999865889549, 11.139999389648438], [-0.05999999865889549, 10.239998817443848], [0.5600000023841858, 10.239998817443848], [0.5600000023841858, 11.139999389648438]]}]}",
+      "valueSha256": "2df4610b1b19c7ac04cec95857161c33d711ba11fe1fda24af344a01d3ca75b8"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "d4808dbd-a1ae-474a-9ef3-ed4eb180f0d1",
+      "scopeId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"a5991a3b-c4c8-4066-9201-1f52a5579a25\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[0.4000000059604645, 6.7699995040893555], [2.0999999046325684, 6.7699995040893555], [2.0999999046325684, 7.194999694824219], [0.4000000059604645, 7.194999694824219]]}, {\"id\": \"9e635c50-8017-4d30-b37c-fc0207af4021\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[4.099999904632568, 8.539999008178711], [4.900000095367432, 8.539999008178711], [4.900000095367432, 9.389999389648438], [4.099999904632568, 9.389999389648438]]}, {\"id\": \"ca6f731b-e6bd-4d84-b3bb-37288b82495d\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[8.5600004196167, 5.5199995040893555], [8.5600004196167, 6.5199995040893555], [7.940000057220459, 6.5199995040893555], [7.940000057220459, 5.5199995040893555]]}, {\"id\": \"354bff20-0fa7-4ea6-905c-38923d47d395\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[-0.05999999865889549, 6.219999313354492], [-0.05999999865889549, 5.319999694824219], [0.5600000023841858, 5.319999694824219], [0.5600000023841858, 6.219999313354492]]}]}",
+      "valueSha256": "5b616d0148f52da257267070161308ed92b34a38241bc694d08901dc11becc92"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "9037f650-64bb-4db4-819c-968b412267d8",
+      "scopeId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"7708ff52-58d5-4940-a534-928a0e85a4cb\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"ba962daf-1ac8-428c-88e5-351d77caa13c\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[19.0, 17.62999725341797], [17.299999237060547, 17.62999725341797], [17.299999237060547, 17.204998016357422], [19.0, 17.204998016357422]]}, {\"id\": \"c74e2309-eaa1-404a-a9c0-e1dc251a2e06\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[15.299999237060549, 15.859997749328612], [14.5, 15.859997749328612], [14.5, 15.009998321533203], [15.299999237060549, 15.009998321533203]]}, {\"id\": \"d4c6b1cc-6552-4d79-aa0d-b7e7d4195675\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[10.839999198913574, 18.87999725341797], [10.839999198913574, 17.87999725341797], [11.459999084472656, 17.87999725341797], [11.459999084472656, 18.87999725341797]]}, {\"id\": \"0b2d7314-21fb-488e-93d3-3b020947cf82\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[19.459999084472656, 18.17999839782715], [19.459999084472656, 19.079998016357425], [18.84000015258789, 19.079998016357425], [18.84000015258789, 18.17999839782715]]}]}",
+      "valueSha256": "92a50e6f3f86493ab5ba0ab108f245827f600a278a9e8a7e779d3550469483bc"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "44583e8d-7054-4287-98ad-ebec8cfebf65",
+      "scopeId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"d0588fb6-7fc8-47de-9824-d98880533e47\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"90938bc7-b9d4-4865-99d0-cb07161936af\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[0.4000000059604645, 16.60999870300293], [2.0999999046325684, 16.60999870300293], [2.0999999046325684, 17.034997940063477], [0.4000000059604645, 17.034997940063477]]}, {\"id\": \"4903c266-2dbe-4223-a333-6f84ffc920e6\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[4.099999904632568, 18.37999725341797], [4.900000095367432, 18.37999725341797], [4.900000095367432, 19.229997634887695], [4.099999904632568, 19.229997634887695]]}, {\"id\": \"5878c8dd-dc94-4bf2-8e75-9f966ea13e29\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[8.5600004196167, 15.35999870300293], [8.5600004196167, 16.35999870300293], [7.940000057220459, 16.35999870300293], [7.940000057220459, 15.35999870300293]]}, {\"id\": \"8beedc22-1424-42f8-9394-9b691b7afee1\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[-0.05999999865889549, 16.05999755859375], [-0.05999999865889549, 15.159997940063477], [0.5600000023841858, 15.159997940063477], [0.5600000023841858, 16.05999755859375]]}]}",
+      "valueSha256": "7455543cd45933852a118512ba9fcd60a6ac4446f5a8631808b6137b204cfe6a"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "824ec48b-f3c6-4a84-b474-442ccd127925",
+      "scopeId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"4309f1c1-6be4-483d-b990-adcfa9ff8f8c\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"cc8d80d9-9284-4080-b8f2-ed6d8fa65f4b\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[19.0, 7.789999485015869], [17.299999237060547, 7.789999485015869], [17.299999237060547, 7.364999294281006], [19.0, 7.364999294281006]]}, {\"id\": \"745423e7-f48b-4719-97f2-00e1d644acb0\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[15.299999237060549, 6.0199995040893555], [14.5, 6.0199995040893555], [14.5, 5.169999599456787], [15.299999237060549, 5.169999599456787]]}, {\"id\": \"9e97cfa1-7ccf-43e2-8caf-ce29b9dfafd6\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[10.839999198913574, 9.039999008178713], [10.839999198913574, 8.039999008178711], [11.459999084472656, 8.039999008178711], [11.459999084472656, 9.039999008178713]]}, {\"id\": \"ec0fa8a5-ed8f-4da0-8e34-bd95d33a7bc2\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[19.459999084472656, 8.339999198913574], [19.459999084472656, 9.239999771118164], [18.84000015258789, 9.239999771118164], [18.84000015258789, 8.339999198913574]]}]}",
+      "valueSha256": "2523b175e88ca0c7f279169deb0b98e4a4102fcaf7349043006dc4f19f44b619"
+    },
+    {
+      "category": "Zones",
+      "collectedAt": "2026-11-11T21:00:00.000Z",
+      "id": "1b368a0a-3ab1-4558-afe7-623d7a6aba9d",
+      "scopeId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "signedOffAt": "2026-11-11T21:40:00.000Z",
+      "signedOffBy": "Mai",
+      "source": "Demo admin",
+      "status": "SignedOff",
+      "value": "{\"from\": {\"mapId\": \"2aa333c0-415a-4d21-99b5-cc8af8f176d5\", \"format\": \"vigil-layout/1\", \"version\": 1}, \"zones\": [{\"id\": \"dabdd238-c603-4559-9815-eceacaec33ec\", \"kind\": \"BedExit\", \"label\": \"Bed exit\", \"origin\": \"Proposed\", \"polygon\": [[19.0, 12.709999084472656], [17.299999237060547, 12.709999084472656], [17.299999237060547, 12.28499984741211], [19.0, 12.28499984741211]]}, {\"id\": \"9106a532-0c73-4e87-a398-4737e7d1abe5\", \"kind\": \"BathroomDoor\", \"label\": \"Bathroom door\", \"origin\": \"Proposed\", \"polygon\": [[15.299999237060549, 10.9399995803833], [14.5, 10.9399995803833], [14.5, 10.09000015258789], [15.299999237060549, 10.09000015258789]]}, {\"id\": \"c6aceea2-2554-4c0f-b679-5851f5fc3f2c\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[10.839999198913574, 13.959999084472656], [10.839999198913574, 12.959999084472656], [11.459999084472656, 12.959999084472656], [11.459999084472656, 13.959999084472656]]}, {\"id\": \"b16cccf2-c223-47fb-b62c-b1d2c046c4c6\", \"kind\": \"ApartmentExit\", \"label\": \"Apartment exit\", \"origin\": \"Proposed\", \"polygon\": [[19.459999084472656, 13.25999927520752], [19.459999084472656, 14.15999984741211], [18.84000015258789, 14.15999984741211], [18.84000015258789, 13.25999927520752]]}]}",
+      "valueSha256": "c447f32e751f2edb1fd58c8d284efe25fe537dc0fbc9441e14065e7dfe5b07b7"
+    }
+  ],
+  "siteId": "a68fe0bb-fee2-4dac-bc98-52316b04a01b",
+  "stepDowns": [
+    {
+      "apartmentId": "04b41518-e6c1-4803-a5e3-00e5888f4d6e",
+      "mapId": "d31bc878-52a2-43fd-8e7d-3f6697ada2a3",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-1/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-1/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-1/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "550d474f-8b0b-4f77-a020-7331f69cb4c1",
+      "mapId": "0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-2/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-2/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-2/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "19d620cf-7597-42de-b70b-c137fe1bd1e5",
+      "mapId": "e5d8e235-d725-4fb7-8519-b7d0c026e9aa",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-3/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-3/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-3/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "bb0023b3-af06-457d-8a78-f05706e96ea2",
+      "mapId": "d0588fb6-7fc8-47de-9824-d98880533e47",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-4/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-4/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-4/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "0684e024-1a67-4a38-9b9d-2f2524da47ad",
+      "mapId": "866aea5f-62b6-4f24-8e3d-cb42dc975db7",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-5/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-5/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-5/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "df9fe548-c548-4762-ad74-e6c3acc4aa54",
+      "mapId": "4309f1c1-6be4-483d-b990-adcfa9ff8f8c",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-6/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-6/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-6/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "f2d13d0e-0d02-4d18-92a9-294faf9feb17",
+      "mapId": "2aa333c0-415a-4d21-99b5-cc8af8f176d5",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-7/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-7/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-7/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    },
+    {
+      "apartmentId": "81023dff-ec56-4843-86fe-6d6e4e35a571",
+      "mapId": "7708ff52-58d5-4940-a534-928a0e85a4cb",
+      "rooms": [
+        {
+          "label": "Bedroom",
+          "roomId": "apt-8/bedroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Bathroom",
+          "roomId": "apt-8/bathroom",
+          "watch": "Confirmed"
+        },
+        {
+          "label": "Living room",
+          "roomId": "apt-8/living",
+          "watch": "Confirmed"
+        }
+      ],
+      "status": "SignedOff",
+      "thresholdsRemoved": true,
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "generator": "tools/web_evidence/sync.py",
+ "command": "cargo run -q -p vigil-vitals-lab --bin vigil_radar_config_json -- --check",
+ "sources": {
+  "code/crates/vigil-vitals-lab/src/bin/vigil_radar_config_json.rs": "7043fae7b2bc1e88c038458429b41adec1fb75088df0e7ac36d3872bafbfab68"
+ },
+ "outputs": {
+  "ceiling_radar.json": "173037ea7206397246a73573d3dbe9e0c0967209412622aed4097311b84f282f"
+ }
+}

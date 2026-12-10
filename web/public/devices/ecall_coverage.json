@@ -1,0 +1,1012 @@
+{
+  "attempts": 6,
+  "bodyLossNote": "body-worn antenna loss is a swept parameter [D]; it is not yet computed full-wave",
+  "closedDoorsLowerFraction": 0.4951971785215912,
+  "closedDoorsLowerNote": "with the four door sets: share of (point, height) pairs where the path to the point's own receiver (the worse polarisation) is lower with the interior doors closed than open",
+  "command": "vigil_ecall_coverage --full out --layout layout.json --out ecall_coverage.json --md ecall_coverage.md",
+  "criterion": "delivery probability within the first 6 attempts >= 0.999",
+  "crossPolarLowerFraction": 0.1863307558987887,
+  "crossPolarLowerNote": "share of (point, height) pairs where the path to the point's own receiver is lower for the cross-polar dipole",
+  "frequency": {
+    "assumptions": {
+      "checkInS": 600.0,
+      "demmafc0LsbHz": 37.5,
+      "demmafc0NoiseLsb": 1.0,
+      "dockFrames": 16,
+      "dockRxBwHz": 49000.0,
+      "factoryAccuracyPpm": 0.05,
+      "fractStepHz": 15.2587890625,
+      "maxStepPerAck": 32,
+      "maxTotalSteps": 456,
+      "note": "[D] values: calibration.rs; the loop sees the static terms, the temperature, load and supply terms stay whole in what the filter sees (units.rs)",
+      "receiverResidualPpm": 0.085,
+      "trackAlpha": 0.125,
+      "trackHoldoffS": 21600.0,
+      "trackMinFrames": 8,
+      "trackThresholdHz": 50.0,
+      "yearS": 31557600.0
+    },
+    "byYear": [
+      {
+        "ackLoss": {
+          "byDays": [
+            {
+              "days": 1.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 7.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 14.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 30.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 60.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 90.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 180.0,
+              "pairsInsideFilter": 0.996765
+            },
+            {
+              "days": 365.0,
+              "pairsInsideFilter": 0.89932
+            }
+          ],
+          "note": "the pendant keeps its last correction and ages from there; the receiver stays disciplined",
+          "worstCaseDaysInsideFilter": 22.353941898864466
+        },
+        "correctionsPerPair": {
+          "max": 16.0,
+          "p50": 2.0,
+          "p99": 8.0,
+          "p999": 11.0
+        },
+        "dockRoundsMax": 1,
+        "fastestAgeingHzPerDay": 3.5697125256378945,
+        "offsetAbsHz": {
+          "max": 1143.4819845207346,
+          "p50": 263.2878488249511,
+          "p99": 844.5009018015095,
+          "p999": 970.4800300412877
+        },
+        "pairsInsideFilterCalibrated": 1.0,
+        "pairsInsideFilterEveryCheckInOfTheLastDay": 1.0,
+        "pairsInsideFilterUncalibrated": 0.60173,
+        "pairsWithACheckInUnheard": 0.0,
+        "receiverHoldover": {
+          "byDays": [
+            {
+              "days": 1.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 7.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 14.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 30.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 60.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 90.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 180.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 365.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            }
+          ],
+          "note": "the receiver keeps its last correction and ages from there; the pendants follow it through their tracking, so the pairs stay inside the filter while each pendant's total stays within its clamp",
+          "worstCaseDaysWithinEtsiPendant": 323.8112349641379,
+          "worstCaseDaysWithinEtsiReceiver": 509.1890066624318
+        },
+        "receiverResidualAbsPpm": {
+          "max": 0.08499998044674058,
+          "p50": 0.0424065405445619,
+          "p99": 0.08417786469935352,
+          "p999": 0.0849196908939422
+        },
+        "residualAbsHz": {
+          "max": 53.28785360624204,
+          "p50": 11.606687783304778,
+          "p99": 31.030173266649285,
+          "p999": 39.770566097308944
+        },
+        "trackedDays": 30.0,
+        "txErrorAbsHz": {
+          "pendantCalibrated": {
+            "max": 667.0844420010202,
+            "p50": 217.08883934853475,
+            "p99": 538.2201231347518,
+            "p999": 601.1751791288065
+          },
+          "pendantUncalibrated": {
+            "max": 3069.268017217933,
+            "p50": 782.7669300402603,
+            "p99": 2493.1886864432404,
+            "p999": 2807.4421422881605
+          },
+          "receiverCalibrated": {
+            "max": 669.6180052792644,
+            "p50": 217.7559957614687,
+            "p99": 535.9784390074458,
+            "p999": 598.835782970809
+          },
+          "receiverUncalibrated": {
+            "max": 3104.420215334904,
+            "p50": 781.0767564785232,
+            "p99": 2489.854528624848,
+            "p999": 2801.113472172161
+          }
+        },
+        "txErrorWithinEtsi": {
+          "pendantCalibrated": 1.0,
+          "pendantUncalibrated": 0.99037,
+          "receiverCalibrated": 1.0,
+          "receiverUncalibrated": 0.990555
+        },
+        "uncalibratedOffsetAbsHz": {
+          "max": 5532.4000569362,
+          "p50": 1081.2395991202725,
+          "p99": 3823.784028847243,
+          "p999": 4599.903557684856
+        },
+        "years": 1.0
+      },
+      {
+        "ackLoss": {
+          "byDays": [
+            {
+              "days": 1.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 7.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 14.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 30.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 60.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 90.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 180.0,
+              "pairsInsideFilter": 1.0
+            },
+            {
+              "days": 365.0,
+              "pairsInsideFilter": 0.99999
+            }
+          ],
+          "note": "the pendant keeps its last correction and ages from there; the receiver stays disciplined",
+          "worstCaseDaysInsideFilter": 79.89593463981595
+        },
+        "correctionsPerPair": {
+          "max": 24.0,
+          "p50": 3.0,
+          "p99": 12.0,
+          "p999": 16.0
+        },
+        "dockRoundsMax": 1,
+        "fastestAgeingHzPerDay": 0.9519233386200626,
+        "offsetAbsHz": {
+          "max": 1114.2838366037242,
+          "p50": 263.3781582560222,
+          "p99": 844.996442499725,
+          "p999": 968.9172776523526
+        },
+        "pairsInsideFilterCalibrated": 1.0,
+        "pairsInsideFilterEveryCheckInOfTheLastDay": 1.0,
+        "pairsInsideFilterUncalibrated": 0.26986,
+        "pairsWithACheckInUnheard": 0.0,
+        "receiverHoldover": {
+          "byDays": [
+            {
+              "days": 1.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 7.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 14.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 30.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 60.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 90.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 180.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            },
+            {
+              "days": 365.0,
+              "pendantsWithinEtsi": 1.0,
+              "pendantsWithinTheirTotalClamp": 1.0,
+              "receiversWithinEtsi": 1.0
+            }
+          ],
+          "note": "the receiver keeps its last correction and ages from there; the pendants follow it through their tracking, so the pairs stay inside the filter while each pendant's total stays within its clamp",
+          "worstCaseDaysWithinEtsiPendant": 1210.3607854753577,
+          "worstCaseDaysWithinEtsiReceiver": 1909.4587780933425
+        },
+        "receiverResidualAbsPpm": {
+          "max": 0.08499957775613155,
+          "p50": 0.042417200130395724,
+          "p99": 0.08413243079963899,
+          "p999": 0.08491334486395767
+        },
+        "residualAbsHz": {
+          "max": 57.03019515549636,
+          "p50": 10.630776511349268,
+          "p99": 28.311354116477105,
+          "p999": 39.80048474356022
+        },
+        "trackedDays": 60.0,
+        "txErrorAbsHz": {
+          "pendantCalibrated": {
+            "max": 675.9655676844789,
+            "p50": 217.01910334153538,
+            "p99": 538.1921701584455,
+            "p999": 602.8768073889986
+          },
+          "pendantUncalibrated": {
+            "max": 6031.717127903939,
+            "p50": 2169.1392895282193,
+            "p99": 5254.431459882237,
+            "p999": 5713.662841749215
+          },
+          "receiverCalibrated": {
+            "max": 663.7760565455271,
+            "p50": 217.46236987496764,
+            "p99": 535.2816963903398,
+            "p999": 598.8380071035596
+          },
+          "receiverUncalibrated": {
+            "max": 6124.103338248132,
+            "p50": 2174.6084949785327,
+            "p99": 5247.355771342525,
+            "p999": 5711.872737724676
+          }
+        },
+        "txErrorWithinEtsi": {
+          "pendantCalibrated": 1.0,
+          "pendantUncalibrated": 0.57515,
+          "receiverCalibrated": 1.0,
+          "receiverUncalibrated": 0.574095
+        },
+        "uncalibratedOffsetAbsHz": {
+          "max": 11529.131916155795,
+          "p50": 2662.598635558006,
+          "p99": 8618.306936149093,
+          "p999": 9860.656327262992
+        },
+        "years": 10.0
+      }
+    ],
+    "draw": "vigil_ecall::units::draw_units(0..200000): the World's draw (ChaCha8, seed + 20), each vigil_hw::radio::terms(&TCXO) term uniform within its limit",
+    "etsiMaxFrequencyErrorHz": 2500.0,
+    "filterHz": 1350.0,
+    "pairs": 200000
+  },
+  "frequencyNote": "deliveredOwnRcuFraction and deliveredSiteNetworkFraction assume the pair inside the receive filter; the ...WithFrequency fields average over the draw's pairs (frequency)",
+  "inputs": {
+    "fullSet": {
+      "runs": [
+        {
+          "interiorDoors": "open",
+          "manifest": "docs/devices/radio_channel/open.manifest.json",
+          "set": "radio-open",
+          "sha256": "4365d9467ab126be1c962db42c002ec22fef049f9700a47f3dd15b6e6194c124"
+        },
+        {
+          "interiorDoors": "open",
+          "manifest": "docs/devices/radio_channel/open-h.manifest.json",
+          "set": "radio-open-h",
+          "sha256": "d5e4ce3de1741c6adc37ab094c7c5642f7c180834b93c64848cf9e606e8df368"
+        },
+        {
+          "interiorDoors": "closed",
+          "manifest": "docs/devices/radio_channel/closed.manifest.json",
+          "set": "radio-closed",
+          "sha256": "a718aade3deb4ac24e8a061825903be17eb25db1a2a2eafd3ecec559129fae39"
+        },
+        {
+          "interiorDoors": "closed",
+          "manifest": "docs/devices/radio_channel/closed-h.manifest.json",
+          "set": "radio-closed-h",
+          "sha256": "20f61ce7a01b7cf6461bd5459d816a7a9ff5692b64f0866900079a168e316adc"
+        }
+      ],
+      "sums": "tools/radio/SHA256SUMS",
+      "sumsSha256": "388ee813f599a6fbfb948957e12f64d29c34259d302a7ca9256d4863d313eeeb"
+    },
+    "layout": {
+      "path": "layout.json",
+      "sha256": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab"
+    }
+  },
+  "polarisation": "the worse of the receiver's vertical and cross-polar (0.707, 0.707, 0) dipole, and of the interior doors open and closed, per cell",
+  "receivers": [
+    {
+      "apartment": "apt-1",
+      "convergenceMedianDb": 0.0007781982421875,
+      "positionM": [
+        4.38,
+        0.12,
+        2.2
+      ],
+      "sha256": "5f02463cf098c16868c3b1a0d5c87ea7028c3956201cf0e85396748ed312ac62"
+    },
+    {
+      "apartment": "apt-2",
+      "convergenceMedianDb": 0.0006256103515625,
+      "positionM": [
+        4.38,
+        5.04,
+        2.2
+      ],
+      "sha256": "9c49e6b37cf720e1934596a412ab19f8bc3637aaee65e40be3fb4f0e953086b9"
+    },
+    {
+      "apartment": "apt-3",
+      "convergenceMedianDb": 0.00058746337890625,
+      "positionM": [
+        4.38,
+        9.96,
+        2.2
+      ],
+      "sha256": "28c1b9ea272f47a1eed9df4b9fff4c3a4f541a0555fee8f21ce4b64e95c90e24"
+    },
+    {
+      "apartment": "apt-4",
+      "convergenceMedianDb": 0.00070953369140625,
+      "positionM": [
+        4.38,
+        14.88,
+        2.2
+      ],
+      "sha256": "e6ad487ddffad74fca912a5d8d5bffb449c1ad75174754cff946ede9f11c97a4"
+    },
+    {
+      "apartment": "apt-5",
+      "convergenceMedianDb": 0.00074005126953125,
+      "positionM": [
+        15.02,
+        4.6,
+        2.2
+      ],
+      "sha256": "43990af4edd40edff90675fc9eb2d8388de8bbd045c1d94967d6141ad51a3dbc"
+    },
+    {
+      "apartment": "apt-6",
+      "convergenceMedianDb": 0.0006103515625,
+      "positionM": [
+        15.02,
+        9.52,
+        2.2
+      ],
+      "sha256": "d4cfc6b94c2734d6b1534d00d67305f27c1195135a5becfed4509dd05610b7f2"
+    },
+    {
+      "apartment": "apt-7",
+      "convergenceMedianDb": 0.0006103515625,
+      "positionM": [
+        15.02,
+        14.44,
+        2.2
+      ],
+      "sha256": "1d19f3f8d891a6966fc549639322eca635422bdea060243ff25a0aba574f3516"
+    },
+    {
+      "apartment": "apt-8",
+      "convergenceMedianDb": 0.00069427490234375,
+      "positionM": [
+        15.02,
+        19.36,
+        2.2
+      ],
+      "sha256": "2a9f159972be85af3ac29b27bb445eddc0c1fd1730323ba1dedabac875579b7c"
+    }
+  ],
+  "scenarios": [
+    {
+      "bestRcuRxDbm": {
+        "p1": -49.674888610839844,
+        "p5": -46.186641693115234,
+        "p50": -38.14334487915039
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -50.4869499206543,
+        "p5": -46.22850036621094,
+        "p50": -38.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -54.674888610839844,
+        "p5": -51.186641693115234,
+        "p50": -43.14334487915039
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854773313357319
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -55.4869499206543,
+        "p5": -51.22850036621094,
+        "p50": -43.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -59.674888610839844,
+        "p5": -56.186641693115234,
+        "p50": -48.14334487915039
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854719238724808
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -60.4869499206543,
+        "p5": -56.22850036621094,
+        "p50": -48.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -45.674888610839844,
+        "p5": -42.186641693115234,
+        "p50": -34.14334487915039
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -46.4869499206543,
+        "p5": -42.22850036621094,
+        "p50": -34.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -50.674888610839844,
+        "p5": -47.186641693115234,
+        "p50": -39.14334487915039
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.98547748773806
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -51.4869499206543,
+        "p5": -47.22850036621094,
+        "p50": -39.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -55.674888610839844,
+        "p5": -52.186641693115234,
+        "p50": -44.14334487915039
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854771267618212
+      },
+      "heightM": 0.15,
+      "ownRcuRxDbm": {
+        "p1": -56.4869499206543,
+        "p5": -52.22850036621094,
+        "p50": -44.14334487915039
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -48.6475830078125,
+        "p5": -44.796409606933594,
+        "p50": -35.843849182128906
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -49.189849853515625,
+        "p5": -44.88386154174805,
+        "p50": -35.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -53.6475830078125,
+        "p5": -49.796409606933594,
+        "p50": -40.843849182128906
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774759819
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -54.189849853515625,
+        "p5": -49.88386154174805,
+        "p50": -40.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -58.6475830078125,
+        "p5": -54.796409606933594,
+        "p50": -45.843849182128906
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854768372544325
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -59.189849853515625,
+        "p5": -54.88386154174805,
+        "p50": -45.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -44.6475830078125,
+        "p5": -40.796409606933594,
+        "p50": -31.843849182128906
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -45.189849853515625,
+        "p5": -40.88386154174805,
+        "p50": -31.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -49.6475830078125,
+        "p5": -45.796409606933594,
+        "p50": -36.843849182128906
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -50.189849853515625,
+        "p5": -45.88386154174805,
+        "p50": -36.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -54.6475830078125,
+        "p5": -50.796409606933594,
+        "p50": -41.843849182128906
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774639031624
+      },
+      "heightM": 0.6,
+      "ownRcuRxDbm": {
+        "p1": -55.189849853515625,
+        "p5": -50.88386154174805,
+        "p50": -41.843849182128906
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -48.666236877441406,
+        "p5": -44.60847473144531,
+        "p50": -34.749874114990234
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -49.63178634643555,
+        "p5": -45.05989074707031,
+        "p50": -34.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -53.666236877441406,
+        "p5": -49.60847473144531,
+        "p50": -39.749874114990234
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -54.63178634643555,
+        "p5": -50.05989074707031,
+        "p50": -39.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -58.666236877441406,
+        "p5": -54.60847473144531,
+        "p50": -44.749874114990234
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854770767503511
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -59.63178634643555,
+        "p5": -55.05989074707031,
+        "p50": -44.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 10.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -44.666236877441406,
+        "p5": -40.60847473144531,
+        "p50": -30.749874114990234
+      },
+      "bodyLossDb": 0.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -45.63178634643555,
+        "p5": -41.05989074707031,
+        "p50": -30.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -49.666236877441406,
+        "p5": -45.60847473144531,
+        "p50": -35.749874114990234
+      },
+      "bodyLossDb": 5.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -50.63178634643555,
+        "p5": -46.05989074707031,
+        "p50": -35.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    },
+    {
+      "bestRcuRxDbm": {
+        "p1": -54.666236877441406,
+        "p5": -50.60847473144531,
+        "p50": -40.749874114990234
+      },
+      "bodyLossDb": 10.0,
+      "deliveredOwnRcuFraction": 1.0,
+      "deliveredOwnRcuWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.6017299999963917
+      },
+      "deliveredSiteNetworkFraction": 1.0,
+      "deliveredSiteNetworkWithFrequency": {
+        "calibratedYear1": 1.0,
+        "calibratedYear10": 1.0,
+        "uncalibrated": 0.9854774999960074
+      },
+      "heightM": 1.2,
+      "ownRcuRxDbm": {
+        "p1": -55.63178634643555,
+        "p5": -51.05989074707031,
+        "p50": -40.749874114990234
+      },
+      "points": 418504,
+      "txDbm": 14.0,
+      "undeliveredSiteNetwork": []
+    }
+  ],
+  "sensitivityDbm": -118.0,
+  "tool": "vigil_ecall_coverage"
+}

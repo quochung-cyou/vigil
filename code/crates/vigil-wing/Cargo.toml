@@ -1,0 +1,46 @@
+[package]
+name = "vigil-wing"
+description = "The care home at night, one simulation: eight apartments along a corridor, each running the apartment engine (vigil-world: devices + the real product behind its bus), shared rooms and night staff; writes the wing's WingRecording and every apartment's own Recording from the same run. Linux simulation only."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-core.workspace = true
+vigil-sim.workspace = true
+vigil-radar.workspace = true
+# The checkpoint's contract values as JSON and its walk (checkpoint.rs, door.rs: checkpoint_json).
+vigil-contract = { path = "../vigil-contract", features = ["checkpoint"] }
+# The scoring reference's care rules (scoring.rs) in the checkpoint: sim-checkpoint (checkpoint.rs).
+vigil-care = { path = "../vigil-care", features = ["sim-checkpoint"] }
+vigil-nav = { path = "../vigil-nav", features = ["sim-checkpoint"] }
+vigil-nodes = { path = "../vigil-nodes" }
+vigil-robot = { path = "../vigil-robot" }
+# The product's floor-plan rasteriser (grid.rs), already in the tree through vigil-nodes.
+vigil-mapping = { path = "../vigil-mapping" }
+vigil-world = { path = "../vigil-world" }
+vigil-day = { path = "../vigil-day" }
+# The run's stamp, its inputs by content and its recorded command (ledger N-29 (3)), never git.
+vigil-provenance = { path = "../vigil-provenance" }
+vigil-perception = { path = "../vigil-perception" }
+# The render's classes and ranges (scoring only): who owns a pixel
+# (vigil_perception_trace), the walker's class ids (vigil_reperceive --walker-cells).
+vigil-optics = { path = "../vigil-optics" }
+# vigil_reperceive --move-walker: the walker's footprint (scoring only), checked
+# clear of the furniture by the perception lab's oriented rectangles.
+vigil-hw = { path = "../vigil-hw" }
+vigil-perception-lab = { path = "../vigil-perception-lab" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+sha2 = "0.10"
+rayon = "1"
+# The checkpoint's state body (checkpoint.rs): exact for every f32 and f64.
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+
+[dev-dependencies]
+# The N-07 decision record's layouts (vigil-world apartment::n07) for the wing's N-07 and N-13 tests.
+vigil-world = { path = "../vigil-world", features = ["n07-record"] }
+# tests/wall_construction.rs: the scene shell's wall layers and the scene
+# manifest's ITU-R P.2040 classes against every wall's construction.
+vigil-scene = { path = "../vigil-scene" }

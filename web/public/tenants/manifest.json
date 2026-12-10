@@ -1,0 +1,59 @@
+{
+  "generator": "vigil_cloud export 0.1.0",
+  "commit": "46dc78bc",
+  "provenance": {
+    "command": "(cd code && cargo run -p vigil-cloud --bin vigil_cloud -- export --wing ../web/public/recordings/wing_night.json.gz --layout ../fixtures/wing/layout.json --home ../code/crates/vigil-world/demo_home.json --out ../web/public/tenants)"
+  },
+  "apiVersion": 1,
+  "nightStart": "2026-11-12T02:00:00.000Z",
+  "nightDurationS": 1080.0,
+  "inputs": {
+    "code/crates/vigil-world/demo_home.json": "2e04f6f129549dc5f32410a3e5c6d27cef7243e4b93435ac59e82294f6c7e76c",
+    "fixtures/wing/layout.json": "f3cd771d9aa122f56455507bfc402694a87262851ff825f6bb53a4f5092f33ab",
+    "web/public/recordings/wing_night.json.gz": "49f0e30e5ba58860a3016192d62b45a23a177b9e6aaeb452a7466026f73dd926"
+  },
+  "replay": {
+    "uplinks": 456,
+    "batches": 66,
+    "staffActions": 13,
+    "commandsAnswered": 0,
+    "refused": [
+      "apt-1 t=338.01: Resolve refused: a fall is resolved with the post-fall checks (NICE QS86 statements 4-6)"
+    ]
+  },
+  "outputs": {
+    "api/v1/me.json": "f46b4e9e991a11909aa10225af31f5f88ba066477b25658d6148ff12e365a6f1",
+    "api/v1/t/demo.json": "3306451fe966432ed3dfc16195dc3932f600c452b46ae13ba3b9f35a681db787",
+    "api/v1/t/demo/apartments/04b41518-e6c1-4803-a5e3-00e5888f4d6e.json": "82db65e4f575f980d048411ecf3f3a1e2e78ab701f9f397c12c5411d50424d81",
+    "api/v1/t/demo/apartments/0684e024-1a67-4a38-9b9d-2f2524da47ad.json": "7dac38611cc42237682ae463e0656ed6552fd1ed42f3d1857aacea56e8440255",
+    "api/v1/t/demo/apartments/19d620cf-7597-42de-b70b-c137fe1bd1e5.json": "b908e242008e33312201fb633fe81cd1cafe5b5da51d1700750f3d51fbefed38",
+    "api/v1/t/demo/apartments/550d474f-8b0b-4f77-a020-7331f69cb4c1.json": "78357caf0c67b6205feac09d0cedd186c4a96f19baa1b9d38b272d1525dd5ee6",
+    "api/v1/t/demo/apartments/81023dff-ec56-4843-86fe-6d6e4e35a571.json": "b1d860b11b785040ca4552b250fa81ab703d08995ff6602833f9dcc464ad07e5",
+    "api/v1/t/demo/apartments/bb0023b3-af06-457d-8a78-f05706e96ea2.json": "3bec4624df1fb9b0b02efca16c6964baff08b2f272bd1429ff58fcbe20cc2e60",
+    "api/v1/t/demo/apartments/df9fe548-c548-4762-ad74-e6c3acc4aa54.json": "ce4d656f1bad75f6b043a123de15597f1c535ccaddabcbd2ce0bee040962053c",
+    "api/v1/t/demo/apartments/f2d13d0e-0d02-4d18-92a9-294faf9feb17.json": "f6d525d98ac751fc0709144e23577acec5ed8b8ba8cf04143ab6d00477fc4dc3",
+    "api/v1/t/demo/devices.json": "84439bfb76469698a19c89a9d1f7e0b3dfbf1af059b70c56b992af502c8310ab",
+    "api/v1/t/demo/maps/0fd23e4f-a527-45a7-9df4-3d2ce2d40f1e/document.json": "be45d3d2c3b4f251249160ba68e080a9a6399a960209be03c4347b278c1bf8c4",
+    "api/v1/t/demo/maps/2aa333c0-415a-4d21-99b5-cc8af8f176d5/document.json": "92e1553969b6a1e27ed2bfa97b665215d1be078917d0e9bd377ec3984b38c9d2",
+    "api/v1/t/demo/maps/4309f1c1-6be4-483d-b990-adcfa9ff8f8c/document.json": "49545cf6c4ebfa77a2a7ddecf5b0d6b2fd5443faf9013133e9a99eee1356c388",
+    "api/v1/t/demo/maps/7708ff52-58d5-4940-a534-928a0e85a4cb/document.json": "33e9e9e23fac9bf4add376b5939a98791d914ec88cceb9d182ab3d9d4dfe7be6",
+    "api/v1/t/demo/maps/866aea5f-62b6-4f24-8e3d-cb42dc975db7/document.json": "711491a62af84a5fff5a2e3644ad254f4dd2b85abeb5e5ba58b0c19fecc46be3",
+    "api/v1/t/demo/maps/d0588fb6-7fc8-47de-9824-d98880533e47/document.json": "40ccb7690489f4a9bbb1a274dc38574e563f22882fd9a3e25cb17f34620c90ac",
+    "api/v1/t/demo/maps/d31bc878-52a2-43fd-8e7d-3f6697ada2a3/document.json": "1244d08b315844eb43542e466c598726de7c051d845215b9553f756a8b1e89ac",
+    "api/v1/t/demo/maps/e5d8e235-d725-4fb7-8519-b7d0c026e9aa/document.json": "a38ea230d376c9392d50b78e5e40f91af0758a146531d574e4663b9f53a4ec87",
+    "api/v1/t/demo/residents/27aa38ea-cd5b-468f-bec1-c9af855c06c4/insights.json": "cf04a4aab00b7e79874bb5c0dacf4a3e0719c5d957bc9dd8d723f59f9304a24a",
+    "api/v1/t/demo/residents/394d3f82-e6d2-492a-9473-9936c2cd2ebf/insights.json": "dfb2dbf27c20c4ef336f7bd4733ab0cfa39cdbcb92891a5904f20d649b2c31e8",
+    "api/v1/t/demo/residents/3de50490-e090-420f-a316-69738b95f79c/insights.json": "13f167d4480597a69cec4f20a3c697b621b496904d7576b568c957406b9cf3e9",
+    "api/v1/t/demo/residents/40158878-c3c4-482c-b324-8c7c0a99471d/insights.json": "0ea1a262d8ff84e56cda499d7fdc90c050148a90148e53052d23071bf8e9e7ef",
+    "api/v1/t/demo/residents/4a101c00-e75a-4964-a2ff-4333dcd1c12d/insights.json": "e7bddfadeba6cd2c5ae8d814db469a3ed9f677c7ec626f3321b79898654ced4b",
+    "api/v1/t/demo/residents/5ddbf371-6549-4188-8a7e-3d11b252ce4b/insights.json": "9f19a3518d841be64c34b84a9b0964ef6fc97e267a455c5707861a25113d9623",
+    "api/v1/t/demo/residents/6f90bab5-040c-4cf2-a3ce-d95b4fe92b52/insights.json": "8b9b416d4ca9bc3a23529fa03c430f159e8f50284865bc450e7e4b0b4d27f4f2",
+    "api/v1/t/demo/residents/cf8158d7-cd9f-46e9-a0d1-34639c200533/insights.json": "27eaf312f268e7b3088decdf2b52b1290cdb8ca3f5dd62067bfe70db51b2d85d",
+    "api/v1/t/demo/sites/a68fe0bb-fee2-4dac-bc98-52316b04a01b.json": "609be089641382aa65f6068213778c99e27fce55e943b06d74f3adafcb529776",
+    "api/v1/t/demo/sites/a68fe0bb-fee2-4dac-bc98-52316b04a01b/alarms.json": "be0d42e7b4b00dba152d82fcf5baf4c784099e3ada25ad6cac2b0f03f82d9205",
+    "api/v1/t/demo/sites/a68fe0bb-fee2-4dac-bc98-52316b04a01b/commissioning.json": "c32db3b202be00e7c8880b9cafde32a8f6205e49399fa1c3a3afd08d9c01f917",
+    "api/v1/t/demo/sites/a68fe0bb-fee2-4dac-bc98-52316b04a01b/events.json": "c7cc3a63c07fba3561dec869a7fae6a053bbcfb1145c5c57f11a53219a3e76f6",
+    "api/v1/t/demo/sites/a68fe0bb-fee2-4dac-bc98-52316b04a01b/status.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "api/v1/tenants.json": "6093c866fda0a82699e74fcfbac91e6da7df7e0533c12b0f3ca526360ed1919e"
+  }
+}

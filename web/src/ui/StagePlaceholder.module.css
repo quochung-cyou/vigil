@@ -1,0 +1,6 @@
+/* The scene canvas's wrap (scene/SceneCanvas.module.css): same box, same backdrop. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: #070605;
+}

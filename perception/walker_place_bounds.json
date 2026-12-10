@@ -1,0 +1,433 @@
+{
+  "about": "A commissioning calibration of the room node's centroid walker estimate at the installation's aid places: per place, its steady error (the correction the room node takes off an estimate whose raw position lies there) and the bound it states with the corrected estimate; elsewhere a bound only. A real installation measures it per place with the walker placed there, and again whenever the camera moves. This one is measured on simulated nights with this perception model and the standard apartment's layout. Every split shares that apartment's layout and furniture and each resident's body (fixed by the resident id), so none covers other rooms or other bodies. The held-out nights (routine windows) share no frame with the fit nights (vigil_contract::split) and vary the routine and where the walker is left. The same-scene nights (the scripted night with other seeds) share the fit nights' world frames and vary the sensor noise only. A bound covers 99 % on the fit nights; what it covers on the other two splits is in each row and may be far less.",
+  "modelSha256": "e8cda22388b7288ede382bae5f04183c5dd62d419ce51d35f354e8db8caee9fc",
+  "places": [
+    {
+      "name": "the walker's parking place",
+      "at": [
+        2.95,
+        1.15
+      ],
+      "correctionM": [
+        0.20774502,
+        -0.045036495
+      ],
+      "boundM": 0.09133163,
+      "fitFrames": 13858,
+      "fitP99M": 0.09133163,
+      "heldOut": {
+        "frames": 0,
+        "p99M": null,
+        "covered": null
+      },
+      "sameScenes": {
+        "frames": 9958,
+        "p99M": 0.09133163,
+        "covered": 0.9925687889134365
+      },
+      "gettingUpFit": {
+        "frames": 0,
+        "p99M": null,
+        "covered": null
+      },
+      "gettingUpHeldOut": {
+        "frames": 0,
+        "p99M": null,
+        "covered": null
+      },
+      "gettingUpSameScenes": {
+        "frames": 0,
+        "p99M": null,
+        "covered": null
+      }
+    },
+    {
+      "name": "the bedside place",
+      "at": [
+        1.85,
+        1.9
+      ],
+      "correctionM": [
+        0.17480128,
+        -0.019941429
+      ],
+      "boundM": 0.16823629,
+      "fitFrames": 27523,
+      "fitP99M": 0.16823629,
+      "heldOut": {
+        "frames": 20,
+        "p99M": 0.4870068,
+        "covered": 0.35
+      },
+      "sameScenes": {
+        "frames": 17086,
+        "p99M": 0.14499074,
+        "covered": 0.9907526629989465
+      },
+      "gettingUpFit": {
+        "frames": 66,
+        "p99M": 0.37508488,
+        "covered": 0.24242424242424243
+      },
+      "gettingUpHeldOut": {
+        "frames": 6,
+        "p99M": 0.4870068,
+        "covered": 0.8333333333333334
+      },
+      "gettingUpSameScenes": {
+        "frames": 70,
+        "p99M": 0.37508488,
+        "covered": 0.2714285714285714
+      }
+    }
+  ],
+  "elsewhere": {
+    "name": "elsewhere",
+    "at": null,
+    "correctionM": null,
+    "boundM": 0.73022,
+    "fitFrames": 504,
+    "fitP99M": 0.73022,
+    "heldOut": {
+      "frames": 25,
+      "p99M": 0.81740886,
+      "covered": 0.92
+    },
+    "sameScenes": {
+      "frames": 484,
+      "p99M": 0.71890765,
+      "covered": 1.0
+    },
+    "gettingUpFit": {
+      "frames": 444,
+      "p99M": 0.5196754,
+      "covered": 1.0
+    },
+    "gettingUpHeldOut": {
+      "frames": 0,
+      "p99M": null,
+      "covered": null
+    },
+    "gettingUpSameScenes": {
+      "frames": 446,
+      "p99M": 0.5196754,
+      "covered": 1.0
+    }
+  },
+  "fitNights": [
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-1.json",
+      "sha256": "7b34a5819ecd3befcb16428cc1c172411a78065c66966e23e69dc90f4c6731bb",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-2.json",
+      "sha256": "78d399aebaa747d73183b7ce6b18e69539827d48f2444c3f150d87305a83213e",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-3.json",
+      "sha256": "b4424a29ec4d547f42603ff90573f479497ab62d549ea36795a00efc292d0288",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-4.json",
+      "sha256": "efa5e7225a55d61c8c60113a444cb050654ec1ea3d21cd0aea98a6fcb07d2134",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-5.json",
+      "sha256": "745c73272744e76b82b50307a34663a39b8c8f99cba9ed3e79212612adae7bcd",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-6.json",
+      "sha256": "cea4a9989ada0bc5ddf097762f460fb4204b13155e4ae020a94e10c2a98aa6d1",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-7.json",
+      "sha256": "0e05468805de698dd7171183894e5aa97c6f963d198f1fd72a29d5b6142937f7",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "wing-r19b",
+      "recording": "wing_night_apt-8.json",
+      "sha256": "765d0ceb8b5311162b898e3874445e97183ed08dac50afbcfe3ec31610547cf9",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-r19b --date 2026-11-11 --duration 900"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-1.json",
+      "sha256": "fee65d0fa581abc1135aeb6d5dbbce363822b552f5040d72a47a76a7b2403021",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-2.json",
+      "sha256": "c1e2734ddbfe6b7ff7219776555c3a05f997d9990bfd02a27ec61087ce27788c",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-3.json",
+      "sha256": "150591aa661d87a5b5ab35de00daeeff5f8f6d7a3441a63243f7cbc544e0bbc4",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-4.json",
+      "sha256": "d894a2fe1188cd05d40ac81880cd15aa29b33a16241ceff374e8cf5a15a663af",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-5.json",
+      "sha256": "1ddb47ca3bb31f23084fe1b1a6e3fcc8a5f0ecf3886a2dc9cd5433a341086b21",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-6.json",
+      "sha256": "08766c201b503e1d421af5530ba88626f7d78b6c7848fe7c11ceca64a32367ff",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-7.json",
+      "sha256": "2fa9b2b4b6c5491d9de82b17724b17ba59bfc97b3f60c5b49f7a582492dac682",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    },
+    {
+      "night": "home",
+      "recording": "wing_night_apt-8.json",
+      "sha256": "23d2b82745314abe60e70e71eed3dc3331cd46dad254c8dc4874272db264d1b8",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir home --date 2026-11-11"
+    }
+  ],
+  "heldOutNights": [
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-1.json",
+      "sha256": "60f945b1076add14bce348f8e172ac67cf55f2efce5c1b443fd2cf65d9dbb9f5",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-2.json",
+      "sha256": "a3215a292568b4101ce9de162c2566b31cc8c7e90895c9fb302f9e5cef6af7bf",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-3.json",
+      "sha256": "f80d15850759cc557a752e72da469dc707d250091ddc3e6a320382990db3243b",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-4.json",
+      "sha256": "2559c22d868f462c17e59f100eec2058dd316a1c6f853b3cf175a385b37eb726",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-6.json",
+      "sha256": "4fe2f4a92793236bf81319008ebecc8e1ba214752c3c79448420f2abac602f92",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d5-0220",
+      "recording": "wing_routine_d05_0220_600s_apt-8.json",
+      "sha256": "6bc62184719cf60da5cd74327915ed4bf883f8be45c3d77afdfb6a69ba2c1b3c",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d5-0220 --date 2026-11-15 --routine-window 02:20 600 --day 5 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-1.json",
+      "sha256": "5863e4f21e132b3d4fb2eed0aa59f8b8406d9207f9bbbf08e2f9ef5c7c52b22e",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-2.json",
+      "sha256": "5c8181386ae1fec7fe19f9cc4e3220f492f70780026bb28ab3e6f5c8b83a3f31",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-3.json",
+      "sha256": "517077e462bd6845ee747744946a74143fadaef855353297a7a12cea0459f304",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-4.json",
+      "sha256": "29b8003caa8f399d518dd573fa45db60d56249df40613d7415910c92c6804e05",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-6.json",
+      "sha256": "e22adc7e5390be2b92f2adf1cead5db698161f2e6630af88d93a419a906b9a51",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    },
+    {
+      "night": "wing-rw-d6-0504",
+      "recording": "wing_routine_d06_0504_600s_apt-8.json",
+      "sha256": "094087fc8b83360b94342b69e0ccc63e5c7e305dd67eb825bad77eb1128387d0",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-rw-d6-0504 --date 2026-11-16 --routine-window 05:04 600 --day 6 --detail full"
+    }
+  ],
+  "sameScenesNights": [
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-1.json",
+      "sha256": "87422ff0c5fd2df9a49c90fdc1d1d77f5e987abcc45d9c8531613862c6191969",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-2.json",
+      "sha256": "50b19b827a7ce8d061e83f416c661b8e6acfb1e922018c728b5e6fd53ada03fa",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-3.json",
+      "sha256": "f7a116946fe4d06fbeaf6b7001ea5625e2de4681d5e5c654505e74b5605ad01e",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-4.json",
+      "sha256": "322b16889ffc980d551b39e7ba7c5925e40bbc52a084df68c1c87794a551544c",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-5.json",
+      "sha256": "129a8170619bc43d29de9ae0775119ab608980fc3e9f1265ea23af428143b61a",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-6.json",
+      "sha256": "a7f726954f59146e81784db9b87f6114fee8f54808ce35b3ef792da1872f8f56",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-7.json",
+      "sha256": "8632dbd0bc305e6509e1fc6dd7443200a8482baae7661be37276fbf15f742ada",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s20011",
+      "recording": "wing_night_apt-8.json",
+      "sha256": "c065c92a1622445e546e5972e06fc1a2863d29b30a0191b4aa23dbe66343cabe",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s20011 --date 2026-11-11 --duration 600 --seed 20011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-1.json",
+      "sha256": "0bc221bc6be3b8ae2d9e6ca07bd580644bb84c0ae8cb45d98250887861453164",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-2.json",
+      "sha256": "b282d6338ff38734f449d8beb50650a4656ab7539cf443edd622c7d24938d26a",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-3.json",
+      "sha256": "74f789321df166ff1d9c01bf5cee2140bbcbbfc70eebbe45a39939756e5b001b",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-4.json",
+      "sha256": "8c596162eae16b04bab0a65fdf89786c40003988584a233ee3d2d201712b7ecb",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-5.json",
+      "sha256": "b13b3424a93a4e2b6c52dacd536fbe5ba5595c1f235ce62cc11e266541048e06",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-6.json",
+      "sha256": "6699e0cd172fcdefe11bfe54e6de849fdfcef2e82337668b9ddcd3b6eeb173ae",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-7.json",
+      "sha256": "997753b9b943ce7fad333ec3de581b8fb3e4fb9190501b5e0572df7076fe1799",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    },
+    {
+      "night": "wing-s30011",
+      "recording": "wing_night_apt-8.json",
+      "sha256": "1629c9571c13eb2c763d117fb3d8355680197f701037e0572b53cd9c51775de5",
+      "commit": "c6ddd0479943539a3405229430df4e7e95d0c0e7",
+      "command": "vigil_wing_record --commissioning --commit c6ddd0479943539a3405229430df4e7e95d0c0e7 --force --out-dir wing-s30011 --date 2026-11-11 --duration 600 --seed 30011"
+    }
+  ],
+  "rule": "A place is the one the raw (uncorrected) estimate lies within 0.6 m of. At a corrected place (parking, bedside), the correction is the mean error (estimate − truth) on the fit nights and the bound the p99 of the corrected errors there; at any other place and elsewhere, no correction and the bound is the p99 of the raw errors. The bound is never widened by the held-out or same-scene nights: their coverage is recorded per row (robotsens-21, decision A). The bedside place is corrected (robotsens-21's decision (iii) reversed for the care alert, 2026-11-15, docs/results/aid_out_of_reach.md): uncorrected, its bound is the p99 of the raw errors and so carries their steady error, and that error plus the bound called a walker truly 0.55 m from the standing point possibly out of reach in 252 of 252 same-scene decisions (0 of 252 corrected). The price: a walker moved 0.6 m from the place whose estimate lies at it gets the corrected place's tighter bound, 11 of 252 same-scene and 2 of 89 held-out decisions missed at +0.6 m. The place's bound holds for a walker truly at the place: a walker at the standing point 0.55 m away, seen as one 4-cell piece whose estimate lies at the place, inherits it (the held-out row's coverage).",
+  "generator": "vigil_robot_stream --place-bounds --correct parking bedside --fit ca/wing-r19b/wing_night_apt-1.json ca/reperceive/centroid/wing-r19b_apt-1.json ca/wing-r19b/wing_night_apt-2.json ca/reperceive/centroid/wing-r19b_apt-2.json ca/wing-r19b/wing_night_apt-3.json ca/reperceive/centroid/wing-r19b_apt-3.json ca/wing-r19b/wing_night_apt-4.json ca/reperceive/centroid/wing-r19b_apt-4.json ca/wing-r19b/wing_night_apt-5.json ca/reperceive/centroid/wing-r19b_apt-5.json ca/wing-r19b/wing_night_apt-6.json ca/reperceive/centroid/wing-r19b_apt-6.json ca/wing-r19b/wing_night_apt-7.json ca/reperceive/centroid/wing-r19b_apt-7.json ca/wing-r19b/wing_night_apt-8.json ca/reperceive/centroid/wing-r19b_apt-8.json ca/home/wing_night_apt-1.json ca/reperceive/centroid/home_apt-1.json ca/home/wing_night_apt-2.json ca/reperceive/centroid/home_apt-2.json ca/home/wing_night_apt-3.json ca/reperceive/centroid/home_apt-3.json ca/home/wing_night_apt-4.json ca/reperceive/centroid/home_apt-4.json ca/home/wing_night_apt-5.json ca/reperceive/centroid/home_apt-5.json ca/home/wing_night_apt-6.json ca/reperceive/centroid/home_apt-6.json ca/home/wing_night_apt-7.json ca/reperceive/centroid/home_apt-7.json ca/home/wing_night_apt-8.json ca/reperceive/centroid/home_apt-8.json --held-out ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-1.json ca/reperceive/centroid/wing-rw-d5-0220_apt-1.json ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-2.json ca/reperceive/centroid/wing-rw-d5-0220_apt-2.json ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-3.json ca/reperceive/centroid/wing-rw-d5-0220_apt-3.json ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-4.json ca/reperceive/centroid/wing-rw-d5-0220_apt-4.json ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-6.json ca/reperceive/centroid/wing-rw-d5-0220_apt-6.json ca/wing-rw-d5-0220/wing_routine_d05_0220_600s_apt-8.json ca/reperceive/centroid/wing-rw-d5-0220_apt-8.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-1.json ca/reperceive/centroid/wing-rw-d6-0504_apt-1.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-2.json ca/reperceive/centroid/wing-rw-d6-0504_apt-2.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-3.json ca/reperceive/centroid/wing-rw-d6-0504_apt-3.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-4.json ca/reperceive/centroid/wing-rw-d6-0504_apt-4.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-6.json ca/reperceive/centroid/wing-rw-d6-0504_apt-6.json ca/wing-rw-d6-0504/wing_routine_d06_0504_600s_apt-8.json ca/reperceive/centroid/wing-rw-d6-0504_apt-8.json --same-scenes ca/wing-s20011/wing_night_apt-1.json ca/reperceive/centroid/wing-s20011_apt-1.json ca/wing-s20011/wing_night_apt-2.json ca/reperceive/centroid/wing-s20011_apt-2.json ca/wing-s20011/wing_night_apt-3.json ca/reperceive/centroid/wing-s20011_apt-3.json ca/wing-s20011/wing_night_apt-4.json ca/reperceive/centroid/wing-s20011_apt-4.json ca/wing-s20011/wing_night_apt-5.json ca/reperceive/centroid/wing-s20011_apt-5.json ca/wing-s20011/wing_night_apt-6.json ca/reperceive/centroid/wing-s20011_apt-6.json ca/wing-s20011/wing_night_apt-7.json ca/reperceive/centroid/wing-s20011_apt-7.json ca/wing-s20011/wing_night_apt-8.json ca/reperceive/centroid/wing-s20011_apt-8.json ca/wing-s30011/wing_night_apt-1.json ca/reperceive/centroid/wing-s30011_apt-1.json ca/wing-s30011/wing_night_apt-2.json ca/reperceive/centroid/wing-s30011_apt-2.json ca/wing-s30011/wing_night_apt-3.json ca/reperceive/centroid/wing-s30011_apt-3.json ca/wing-s30011/wing_night_apt-4.json ca/reperceive/centroid/wing-s30011_apt-4.json ca/wing-s30011/wing_night_apt-5.json ca/reperceive/centroid/wing-s30011_apt-5.json ca/wing-s30011/wing_night_apt-6.json ca/reperceive/centroid/wing-s30011_apt-6.json ca/wing-s30011/wing_night_apt-7.json ca/reperceive/centroid/wing-s30011_apt-7.json ca/wing-s30011/wing_night_apt-8.json ca/reperceive/centroid/wing-s30011_apt-8.json --write ca-fit/walker_place_bounds.json"
+}

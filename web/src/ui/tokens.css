@@ -1,0 +1,129 @@
+/*
+ * Design tokens. Every colour, size and duration in the UI comes from here.
+ * Chart and status values follow the dataviz guidance (dark mode) exactly;
+ * the categorical palette was checked with the dataviz validator against
+ * the #1a1a19 chart surface (lightness, chroma, CVD and contrast all pass).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page: #0d0d0d;
+  --page-warm: #110f0d;
+  --surface: #1a1a19;
+  --surface-raised: #222220;
+  --surface-sunken: #141413;
+  --glass: rgba(24, 23, 21, 0.72);
+  --glass-strong: rgba(24, 23, 21, 0.88);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-soft: rgba(255, 255, 255, 0.06);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --hover-wash: rgba(255, 255, 255, 0.05);
+  --press-wash: rgba(255, 255, 255, 0.09);
+
+  /* Ink (text is always one of these, never a series or status colour) */
+  --ink-primary: #f0efec;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --ink-on-accent: #121110;
+
+  /* Chart furniture */
+  --viz-surface: #1a1a19;
+  --viz-grid: #2c2c2a;
+  --viz-axis: #383835;
+  --viz-ring: rgba(255, 255, 255, 0.1);
+
+  /* Categorical series, fixed order, at most three per chart */
+  --viz-series-1: #3987e5;
+  --viz-series-2: #d95926;
+  --viz-series-3: #199e70;
+
+  /* Status: reserved for alarms and states, always paired with an icon and a label */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #898781;
+
+  /* Brand accents for chrome and the 3D overlays (never data marks) */
+  --accent-amber: #f0a43c;
+  --accent-violet: #9b7bff;
+  --accent-resident: #5aa2ff;
+  --accent-staff: #3ecf8e;
+  --focus-ring: #8fb8ff;
+
+  /* Type: one bundled variable font (Inter 4.1, SIL OFL 1.1; ui/fonts/Inter-LICENSE.txt),
+     so every platform renders the same; system fonts only as a fallback. */
+  --font-sans:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans',
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-hero: 52px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --tracking-caps: 0.08em;
+
+  /* Space (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+
+  /* Shape and depth */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 18px 50px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --blur-glass: 18px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 420ms;
+
+  /* Layout */
+  --nav-width: 80px;
+  /* The rail as a bar across the top, on a phone (below 600 px, app/NavRail.module.css). */
+  --nav-bar-height: 56px;
+  --topbar-height: 60px;
+  --playback-height: 72px;
+  --content-max: 1440px;
+  --side-panel-width: 360px;
+
+  /* Layers */
+  --z-scene-overlay: 10;
+  --z-chrome: 20;
+  --z-popover: 40;
+  --z-tooltip: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "ceilingHeightM": 2.4,
+  "furniture": [
+    {
+      "id": "apt-8/bed",
+      "kind": "Bed",
+      "movable": false,
+      "position": [
+        18.25,
+        13.849998
+      ],
+      "sizeM": [
+        2.05,
+        0.95,
+        0.55
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/nightstand",
+      "kind": "Nightstand",
+      "movable": false,
+      "position": [
+        19.08,
+        13.049998
+      ],
+      "sizeM": [
+        0.45,
+        0.4,
+        0.6
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/dock",
+      "kind": "RobotDock",
+      "movable": false,
+      "position": [
+        19.279999,
+        14.899999
+      ],
+      "sizeM": [
+        0.16,
+        0.5,
+        0.12
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/armchair",
+      "kind": "Armchair",
+      "movable": false,
+      "position": [
+        17.199999,
+        16.05
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.95
+      ],
+      "yawRad": -2.3841858e-7
+    },
+    {
+      "id": "apt-8/wardrobe",
+      "kind": "Wardrobe",
+      "movable": false,
+      "position": [
+        16.1,
+        12.879998
+      ],
+      "sizeM": [
+        1.0,
+        0.55,
+        2.0
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/lamp",
+      "kind": "FloorLamp",
+      "movable": false,
+      "position": [
+        19.05,
+        16.249998
+      ],
+      "sizeM": [
+        0.3,
+        0.3,
+        1.6
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/plant",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        15.2,
+        16.3
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.1
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/walker",
+      "kind": "Walker",
+      "movable": true,
+      "position": [
+        16.55,
+        15.449999
+      ],
+      "sizeM": [
+        0.6,
+        0.55,
+        0.85
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/toilet",
+      "kind": "Toilet",
+      "movable": false,
+      "position": [
+        13.049999,
+        13.049998
+      ],
+      "sizeM": [
+        0.4,
+        0.65,
+        0.8
+      ],
+      "yawRad": -2.3841858e-7
+    },
+    {
+      "id": "apt-8/sink",
+      "kind": "Sink",
+      "movable": false,
+      "position": [
+        14.2,
+        12.819999
+      ],
+      "sizeM": [
+        0.55,
+        0.42,
+        0.85
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/sofa",
+      "kind": "Sofa",
+      "movable": false,
+      "position": [
+        13.599999,
+        14.819999
+      ],
+      "sizeM": [
+        1.6,
+        0.8,
+        0.85
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/table",
+      "kind": "Table",
+      "movable": false,
+      "position": [
+        11.799999,
+        14.999998
+      ],
+      "sizeM": [
+        0.8,
+        0.8,
+        0.75
+      ],
+      "yawRad": 3.1415927
+    },
+    {
+      "id": "apt-8/dining-chair",
+      "kind": "DiningChair",
+      "movable": false,
+      "position": [
+        12.45,
+        14.999998
+      ],
+      "sizeM": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "yawRad": -1.5707963
+    },
+    {
+      "id": "apt-8/plant-living",
+      "kind": "Plant",
+      "movable": false,
+      "position": [
+        11.15,
+        14.649999
+      ],
+      "sizeM": [
+        0.35,
+        0.35,
+        1.0
+      ],
+      "yawRad": 3.1415927
+    }
+  ],
+  "name": "Vigil care home, east wing (simulated), Room 8",
+  "openings": [
+    {
+      "heightM": 2.05,
+      "id": "apt-8/door-living",
+      "kind": "Door",
+      "offsetM": 0.5,
+      "sillM": 0.0,
+      "wallId": "apt-8/w-bed-east",
+      "widthM": 0.9
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-8/door-bath",
+      "kind": "Door",
+      "offsetM": 2.6,
+      "sillM": 0.0,
+      "wallId": "apt-8/w-bed-east",
+      "widthM": 0.85
+    },
+    {
+      "heightM": 2.05,
+      "id": "apt-8/door-entry",
+      "kind": "Door",
+      "offsetM": 0.6,
+      "sillM": 0.0,
+      "wallId": "apt-8/w-east",
+      "widthM": 1.0
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-8/win-bedroom",
+      "kind": "Window",
+      "offsetM": 1.2,
+      "sillM": 0.8,
+      "wallId": "apt-8/w-south",
+      "widthM": 1.4
+    },
+    {
+      "heightM": 1.3,
+      "id": "apt-8/win-living",
+      "kind": "Window",
+      "offsetM": 6.2,
+      "sillM": 0.8,
+      "wallId": "apt-8/w-south",
+      "widthM": 1.6
+    }
+  ],
+  "rooms": [
+    {
+      "floor": "Oak",
+      "id": "apt-8/bedroom",
+      "kind": "Bedroom",
+      "name": "Bedroom",
+      "polygon": [
+        [
+          19.4,
+          16.599998
+        ],
+        [
+          14.9,
+          16.599998
+        ],
+        [
+          14.9,
+          12.599998
+        ],
+        [
+          19.4,
+          12.599998
+        ]
+      ]
+    },
+    {
+      "floor": "Tile",
+      "id": "apt-8/bathroom",
+      "kind": "Bathroom",
+      "name": "Bathroom",
+      "polygon": [
+        [
+          14.9,
+          14.399999
+        ],
+        [
+          12.7,
+          14.399999
+        ],
+        [
+          12.7,
+          12.599998
+        ],
+        [
+          14.9,
+          12.599998
+        ]
+      ]
+    },
+    {
+      "floor": "Oak",
+      "id": "apt-8/living",
+      "kind": "Living",
+      "name": "Living room",
+      "polygon": [
+        [
+          14.9,
+          16.599998
+        ],
+        [
+          10.9,
+          16.599998
+        ],
+        [
+          10.9,
+          14.399999
+        ],
+        [
+          14.9,
+          14.399999
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "a": [
+        19.4,
+        16.599998
+      ],
+      "b": [
+        10.9,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        10.9,
+        16.599998
+      ],
+      "b": [
+        10.9,
+        14.399999
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        10.9,
+        14.399999
+      ],
+      "b": [
+        12.7,
+        14.399999
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-living-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        12.7,
+        14.399999
+      ],
+      "b": [
+        12.7,
+        12.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-bath-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        12.7,
+        12.599998
+      ],
+      "b": [
+        19.4,
+        12.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-north",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        19.4,
+        12.599998
+      ],
+      "b": [
+        19.4,
+        16.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-west",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        14.9,
+        16.599998
+      ],
+      "b": [
+        14.9,
+        12.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-bed-east",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        14.9,
+        14.399999
+      ],
+      "b": [
+        12.7,
+        14.399999
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/w-bath-south",
+      "thicknessM": 0.12
+    },
+    {
+      "a": [
+        12.7,
+        12.599998
+      ],
+      "b": [
+        10.9,
+        12.599998
+      ],
+      "heightM": 2.4,
+      "id": "apt-8/notch",
+      "thicknessM": 0.12
+    }
+  ],
+  "zones": [
+    {
+      "id": "apt-8/bed-exit",
+      "kind": "BedExit",
+      "polygon": [
+        [
+          19.0,
+          14.749998
+        ],
+        [
+          17.3,
+          14.749998
+        ],
+        [
+          17.3,
+          14.324999
+        ],
+        [
+          19.0,
+          14.324999
+        ]
+      ]
+    },
+    {
+      "id": "apt-8/bath-door",
+      "kind": "BathroomDoor",
+      "polygon": [
+        [
+          15.299999,
+          13.999998
+        ],
+        [
+          14.5,
+          13.999998
+        ],
+        [
+          14.5,
+          13.149999
+        ],
+        [
+          15.299999,
+          13.149999
+        ]
+      ]
+    },
+    {
+      "id": "apt-8/entry",
+      "kind": "ApartmentExit",
+      "polygon": [
+        [
+          11.4,
+          15.999998
+        ],
+        [
+          10.9,
+          15.999998
+        ],
+        [
+          10.9,
+          14.999998
+        ],
+        [
+          11.4,
+          14.999998
+        ]
+      ]
+    }
+  ]
+}

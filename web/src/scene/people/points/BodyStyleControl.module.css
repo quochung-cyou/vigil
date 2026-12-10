@@ -1,0 +1,31 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Standalone (pages without a control bar of their own): the same glass as the twin's. */
+.glass {
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 0 0 1px var(--hairline);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+}
+
+/* Inside another control bar: a hairline separates it from the controls before it. */
+.inline {
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--hairline-soft);
+}
+
+.caption {
+  font-size: var(--text-2xs);
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding-right: var(--space-1);
+}

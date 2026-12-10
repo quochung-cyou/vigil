@@ -1,0 +1,1312 @@
+{
+ "tool": "tools/radio/export_field.py",
+ "frequencyHz": 869225000.0,
+ "heightsM": [
+  0.15,
+  0.6,
+  1.2
+ ],
+ "grid": {
+  "nx": 212,
+  "ny": 353,
+  "dxM": 0.1,
+  "originM": [
+   -0.9,
+   -6.9
+  ]
+ },
+ "encoding": {
+  "layout": "uint8 pairs [pathGainCode, servingReceiver], height-major, then y, then x",
+  "pathGainDb": "code * 0.5 + (-140.0)",
+  "noData": 255,
+  "reduction": "the worse of the receiver's two polarisations and of the interior-door sets, then the best receiver per 2.5 cm cell, then the minimum over 4 x 4 cells"
+ },
+ "polarisation": {
+  "vertical": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "crossPolar": [
+   0.7071067811865476,
+   0.7071067811865476,
+   0.0
+  ],
+  "rule": "the worse (lower) path gain of the two per cell [D]: the pendant's orientation varies and the receiver's meander antenna is mostly, not purely, vertical (vigil_hw::room)"
+ },
+ "interiorDoors": {
+  "sets": [
+   "open",
+   "closed"
+  ],
+  "rule": "the worse (lower) path gain of the sets per cell [D]: each apartment's en-suite door is open or closed through a night"
+ },
+ "link": {
+  "txDbm": 10.0,
+  "sensitivityDbm": -118.0,
+  "note": "margin = txDbm + pathGainDb - sensitivityDbm, no body loss"
+ },
+ "receivers": [
+  {
+   "apartment": "apt-1",
+   "positionM": [
+    4.38,
+    0.12,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-2",
+   "positionM": [
+    4.38,
+    5.04,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-3",
+   "positionM": [
+    4.38,
+    9.96,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-4",
+   "positionM": [
+    4.38,
+    14.88,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-5",
+   "positionM": [
+    15.02,
+    4.6,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-6",
+   "positionM": [
+    15.02,
+    9.52,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-7",
+   "positionM": [
+    15.02,
+    14.44,
+    2.2
+   ]
+  },
+  {
+   "apartment": "apt-8",
+   "positionM": [
+    15.02,
+    19.36,
+    2.2
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "a": [
+    7.12,
+    4.72
+   ],
+   "b": [
+    8.5,
+    4.72
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.61,
+    2.46
+   ],
+   "b": [
+    4.61,
+    3.16
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.56,
+    2.36
+   ],
+   "b": [
+    5.46,
+    2.36
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    7.12,
+    2.2
+   ],
+   "b": [
+    7.12,
+    4.72
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.5,
+    2.2
+   ],
+   "b": [
+    7.12,
+    2.2
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.5,
+    0.0
+   ],
+   "b": [
+    4.5,
+    4.72
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    8.5,
+    0.0
+   ],
+   "b": [
+    8.5,
+    2.2
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    2.2
+   ],
+   "b": [
+    7.12,
+    2.2
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    4.72
+   ],
+   "b": [
+    0.0,
+    4.72
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    8.5,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    4.72
+   ],
+   "b": [
+    0.0,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    9.64
+   ],
+   "b": [
+    8.5,
+    9.64
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.61,
+    7.38
+   ],
+   "b": [
+    4.61,
+    8.08
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.56,
+    7.28
+   ],
+   "b": [
+    5.46,
+    7.28
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    7.12,
+    7.12
+   ],
+   "b": [
+    7.12,
+    9.64
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.5,
+    7.12
+   ],
+   "b": [
+    7.12,
+    7.12
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.5,
+    4.92
+   ],
+   "b": [
+    4.5,
+    9.64
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    8.5,
+    4.92
+   ],
+   "b": [
+    8.5,
+    7.12
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    7.12
+   ],
+   "b": [
+    7.12,
+    7.12
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    9.64
+   ],
+   "b": [
+    0.0,
+    9.64
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    4.92
+   ],
+   "b": [
+    8.5,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    9.64
+   ],
+   "b": [
+    0.0,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    14.56
+   ],
+   "b": [
+    8.5,
+    14.56
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.61,
+    12.3
+   ],
+   "b": [
+    4.61,
+    13.0
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.56,
+    12.2
+   ],
+   "b": [
+    5.46,
+    12.2
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    7.12,
+    12.04
+   ],
+   "b": [
+    7.12,
+    14.56
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.5,
+    12.04
+   ],
+   "b": [
+    7.12,
+    12.04
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.5,
+    9.84
+   ],
+   "b": [
+    4.5,
+    14.56
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    8.5,
+    9.84
+   ],
+   "b": [
+    8.5,
+    12.04
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    12.04
+   ],
+   "b": [
+    7.12,
+    12.04
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    14.56
+   ],
+   "b": [
+    0.0,
+    14.56
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    9.84
+   ],
+   "b": [
+    8.5,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    14.56
+   ],
+   "b": [
+    0.0,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    19.48
+   ],
+   "b": [
+    8.5,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.61,
+    17.22
+   ],
+   "b": [
+    4.61,
+    17.92
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.56,
+    17.12
+   ],
+   "b": [
+    5.46,
+    17.12
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    7.12,
+    16.96
+   ],
+   "b": [
+    7.12,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    4.5,
+    16.96
+   ],
+   "b": [
+    7.12,
+    16.96
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    4.5,
+    14.76
+   ],
+   "b": [
+    4.5,
+    19.48
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    8.5,
+    14.76
+   ],
+   "b": [
+    8.5,
+    16.96
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    16.96
+   ],
+   "b": [
+    7.12,
+    16.96
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    7.12,
+    19.48
+   ],
+   "b": [
+    0.0,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    14.76
+   ],
+   "b": [
+    8.5,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    19.48
+   ],
+   "b": [
+    0.0,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    0.0
+   ],
+   "b": [
+    10.9,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.79,
+    2.26
+   ],
+   "b": [
+    14.79,
+    1.56
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.84,
+    2.36
+   ],
+   "b": [
+    13.94,
+    2.36
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    12.28,
+    2.52
+   ],
+   "b": [
+    12.28,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.9,
+    2.52
+   ],
+   "b": [
+    12.28,
+    2.52
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.9,
+    4.72
+   ],
+   "b": [
+    14.9,
+    0.0
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    10.9,
+    4.72
+   ],
+   "b": [
+    10.9,
+    2.52
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    2.52
+   ],
+   "b": [
+    12.28,
+    2.52
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    0.0
+   ],
+   "b": [
+    19.4,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    4.72
+   ],
+   "b": [
+    10.9,
+    4.72
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    0.0
+   ],
+   "b": [
+    19.4,
+    4.72
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    4.92
+   ],
+   "b": [
+    10.9,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.79,
+    7.18
+   ],
+   "b": [
+    14.79,
+    6.48
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.84,
+    7.28
+   ],
+   "b": [
+    13.94,
+    7.28
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    12.28,
+    7.44
+   ],
+   "b": [
+    12.28,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.9,
+    7.44
+   ],
+   "b": [
+    12.28,
+    7.44
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.9,
+    9.64
+   ],
+   "b": [
+    14.9,
+    4.92
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    10.9,
+    9.64
+   ],
+   "b": [
+    10.9,
+    7.44
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    7.44
+   ],
+   "b": [
+    12.28,
+    7.44
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    4.92
+   ],
+   "b": [
+    19.4,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    9.64
+   ],
+   "b": [
+    10.9,
+    9.64
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    4.92
+   ],
+   "b": [
+    19.4,
+    9.64
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    9.84
+   ],
+   "b": [
+    10.9,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.79,
+    12.1
+   ],
+   "b": [
+    14.79,
+    11.4
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.84,
+    12.2
+   ],
+   "b": [
+    13.94,
+    12.2
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    12.28,
+    12.36
+   ],
+   "b": [
+    12.28,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.9,
+    12.36
+   ],
+   "b": [
+    12.28,
+    12.36
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.9,
+    14.56
+   ],
+   "b": [
+    14.9,
+    9.84
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    10.9,
+    14.56
+   ],
+   "b": [
+    10.9,
+    12.36
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    12.36
+   ],
+   "b": [
+    12.28,
+    12.36
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    9.84
+   ],
+   "b": [
+    19.4,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    14.56
+   ],
+   "b": [
+    10.9,
+    14.56
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    9.84
+   ],
+   "b": [
+    19.4,
+    14.56
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    14.76
+   ],
+   "b": [
+    10.9,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.79,
+    17.02
+   ],
+   "b": [
+    14.79,
+    16.32
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.84,
+    17.12
+   ],
+   "b": [
+    13.94,
+    17.12
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    12.28,
+    17.28
+   ],
+   "b": [
+    12.28,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    14.9,
+    17.28
+   ],
+   "b": [
+    12.28,
+    17.28
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    14.9,
+    19.48
+   ],
+   "b": [
+    14.9,
+    14.76
+   ],
+   "material": "plasterboard"
+  },
+  {
+   "a": [
+    10.9,
+    19.48
+   ],
+   "b": [
+    10.9,
+    17.28
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    17.28
+   ],
+   "b": [
+    12.28,
+    17.28
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    12.28,
+    14.76
+   ],
+   "b": [
+    19.4,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    19.48
+   ],
+   "b": [
+    10.9,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    14.76
+   ],
+   "b": [
+    19.4,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    19.48
+   ],
+   "b": [
+    10.9,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    0.0
+   ],
+   "b": [
+    10.9,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    4.72
+   ],
+   "b": [
+    10.9,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    9.64
+   ],
+   "b": [
+    10.9,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    10.9,
+    14.56
+   ],
+   "b": [
+    10.9,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    4.72
+   ],
+   "b": [
+    8.5,
+    4.92
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    9.64
+   ],
+   "b": [
+    8.5,
+    9.84
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    8.5,
+    14.56
+   ],
+   "b": [
+    8.5,
+    14.76
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    6.5,
+    19.48
+   ],
+   "b": [
+    6.5,
+    27.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    19.48
+   ],
+   "b": [
+    19.4,
+    27.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    27.48
+   ],
+   "b": [
+    0.0,
+    27.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    13.0,
+    24.48
+   ],
+   "b": [
+    19.4,
+    24.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    13.0,
+    19.48
+   ],
+   "b": [
+    13.0,
+    27.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    27.48
+   ],
+   "b": [
+    0.0,
+    19.48
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    19.4,
+    -6.0
+   ],
+   "b": [
+    19.4,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    -6.0
+   ],
+   "b": [
+    19.4,
+    -6.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    13.9,
+    -6.0
+   ],
+   "b": [
+    13.9,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    5.5,
+    -6.0
+   ],
+   "b": [
+    5.5,
+    0.0
+   ],
+   "material": "concrete"
+  },
+  {
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    0.0,
+    -6.0
+   ],
+   "material": "concrete"
+  }
+ ],
+ "ceilingHeightM": 2.4,
+ "inputs": {
+  "doorSets": [
+   {
+    "interiorDoors": "open",
+    "layoutFingerprint": "014e2156d93e06f487bad04c7e1c6ad79705a5db541d049c5943d6396d73f29a",
+    "channelManifest": "4365d9467ab126be1c962db42c002ec22fef049f9700a47f3dd15b6e6194c124",
+    "crossPolarManifest": "d5e4ce3de1741c6adc37ab094c7c5642f7c180834b93c64848cf9e606e8df368"
+   },
+   {
+    "interiorDoors": "closed",
+    "layoutFingerprint": "a39e029a5d0d5c3a3574b6481a58d1eeb8a754b16e3301822011916cb0ab3ed9",
+    "channelManifest": "a718aade3deb4ac24e8a061825903be17eb25db1a2a2eafd3ecec559129fae39",
+    "crossPolarManifest": "20f61ce7a01b7cf6461bd5459d816a7a9ff5692b64f0866900079a168e316adc"
+   }
+  ]
+ },
+ "binSha256": "9f0cf6fa4e6e0492bf6d46631f1670929bc24b73576bd13fb4188310512970ff"
+}
