@@ -10,6 +10,9 @@ perception/data-v2*/
 perception/runs/
 perception/real/
 hardware/cad/
+docs/
+trailer/
+reference/
 __pycache__/
 *.pyc
 *.swp
